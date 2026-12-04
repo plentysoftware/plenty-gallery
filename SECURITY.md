@@ -31,7 +31,7 @@ can check it against the code.
 - Your Plenty Connect server can read the household's data (that's how its web page shows it). It's encrypted on
   the server's disk, so a copied disk or backup can't be read without its key. See plenty-connect's SECURITY.md.
 
-Receipts and other files are kept in the app's private storage; opening or sending one hands another app a copy from the cache, never the original. A Warracker password is used once to bring warranties across and never kept, and nothing on the Warracker server is changed.
+Plenty Gallery never uploads your photos by itself. Photos you send to family go to your own Plenty Connect server (encrypted on the way and on its disk) and are taken off it once everyone has them; photos sent phone to phone go over the Wi-Fi with a one-time key in the QR code. Where photos were taken is taken out before sending unless you turn that off (for photos that can hold it: JPEG and similar).
 
 ## Reporting a problem
 
