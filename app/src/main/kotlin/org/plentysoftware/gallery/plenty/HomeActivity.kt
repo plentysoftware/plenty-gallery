@@ -50,6 +50,8 @@ import org.plentysoftware.gallery.helpers.RECYCLE_BIN
 import org.plentysoftware.gallery.helpers.SHOW_ALL
 import org.plentysoftware.gallery.helpers.SHOW_FAVORITES
 import org.plentysoftware.gallery.helpers.SHOW_RECYCLE_BIN
+import org.plentysoftware.gallery.helpers.getPermissionsToRequest
+import org.fossify.commons.extensions.hasAllPermissions
 import org.plentysoftware.gallery.models.Medium
 import org.plentysoftware.theme.PlentyTheme
 import org.plentysoftware.ui.PlentyBottomBar
@@ -79,6 +81,7 @@ class HomeActivity : SimpleActivity() {
     private val picked = LinkedHashSet<String>()
     private var loading = false
     private var fetching: GetMediaAsynctask? = null
+    private var asked = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -142,7 +145,12 @@ class HomeActivity : SimpleActivity() {
         window.setStatusBarAppearance(PlentyTheme.shownBarColor(this))
         window.setNavigationBarAppearance(getProperBackgroundColor())
         list.setBackgroundColor(getProperBackgroundColor())
-        requestMediaPermissions(enableRationale = true) { load() }
+        // asked once each time the app opens (Android's own prompt, then a note on how to allow it); never in a loop
+        if (hasAllPermissions(getPermissionsToRequest())) load()
+        else if (!asked) {
+            asked = true
+            requestMediaPermissions(enableRationale = true) { load() }
+        }
         draw()
         PhotoShares.maybeSync(this)
     }

@@ -131,7 +131,7 @@ object PhotoShares {
     fun maybeSync(context: Context, force: Boolean = false, done: ((String?) -> Unit)? = null) {
         val app = context.applicationContext
         val client = Connect.client(app)
-        if (!client.isJoined || !Connect.sends(app, KIND)) {
+        if (!client.isJoined || !Connect.sends(app, KIND) || (!force && System.currentTimeMillis() - Connect.lastSync(app) < 5 * 60 * 1000L)) {
             done?.invoke(null)
             return
         }
