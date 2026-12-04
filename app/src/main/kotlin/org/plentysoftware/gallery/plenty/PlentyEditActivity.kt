@@ -172,7 +172,7 @@ class PlentyEditActivity : SimpleActivity() {
         if (b === src) b = src.copy(Bitmap.Config.ARGB_8888, true)
         if (r.filter in filters.indices) {
             if (!b.isMutable) b = b.copy(Bitmap.Config.ARGB_8888, true)
-            b = filters[r.filter].processFilter(b)
+            b = filters[r.filter].processFilter(b) ?: b
         }
         return Render.light(b, r.light)
     }
