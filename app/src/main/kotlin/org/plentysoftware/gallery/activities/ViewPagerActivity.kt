@@ -422,7 +422,8 @@ class ViewPagerActivity : BaseViewerActivity(), ViewPager.OnPageChangeListener, 
                 mPath = savedPath.ifEmpty { intent.getStringExtra(PATH).orEmpty() }
 
                 // make sure "Open Recycle Bin" works well with "Show all folders content"
-                mShowAll = config.showAll && (mPath.isNotEmpty() && !mPath.startsWith(recycleBinPath))
+                // Plenty Gallery's Photos page opens every photo in one stream, whatever Fossify's "show all" setting is
+                mShowAll = (config.showAll || intent.getBooleanExtra(org.plentysoftware.gallery.plenty.Plenty.ALL, false)) && (mPath.isNotEmpty() && !mPath.startsWith(recycleBinPath))
             } catch (e: Exception) {
                 showErrorToast(e)
                 finish()
