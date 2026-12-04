@@ -56,12 +56,42 @@
 
         <activity
             android:name=".activities.SplashActivity"
+            android:exported="false"
+            android:theme="@style/SplashTheme" />
+
+        <activity
+            android:name=".plenty.HomeActivity"
             android:exported="true"
             android:label="@string/app_home_name"
-            android:theme="@style/SplashTheme">
+            android:launchMode="singleTask"
+            android:resizeableActivity="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".plenty.GallerySettingsActivity"
+            android:exported="true"
+            android:label="@string/settings"
+            android:parentActivityName=".plenty.HomeActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".plenty.PlentyEditActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="true"
+            android:label="@string/pg_editor"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.EDIT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
             </intent-filter>
         </activity>
 
@@ -98,7 +128,7 @@
             android:name=".activities.MediaActivity"
             android:configChanges="orientation"
             android:exported="false"
-            android:parentActivityName=".activities.MainActivity" />
+            android:parentActivityName=".plenty.HomeActivity" />
 
         <activity
             android:name=".activities.SearchActivity"
@@ -141,7 +171,7 @@
             android:configChanges="orientation"
             android:exported="false"
             android:label="@string/about"
-            android:parentActivityName=".activities.MainActivity" />
+            android:parentActivityName=".plenty.HomeActivity" />
 
         <activity
             android:name="org.fossify.commons.activities.CustomizationActivity"
@@ -155,13 +185,7 @@
             android:configChanges="orientation"
             android:exported="true"
             android:label="@string/settings"
-            android:parentActivityName=".activities.MainActivity">
-
-            <intent-filter>
-                <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-        </activity>
+            android:parentActivityName=".plenty.GallerySettingsActivity" />
 
         <activity
             android:name=".activities.PhotoVideoActivity"
@@ -243,14 +267,6 @@
             android:exported="true"
             android:label="@string/basic_editor">
 
-            <intent-filter android:name="foss-editor">
-
-                <action android:name="android.intent.action.EDIT" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-
-                <data android:mimeType="image/*" />
-            </intent-filter>
 
             <intent-filter>
                 <action android:name="com.android.camera.action.CROP" />
