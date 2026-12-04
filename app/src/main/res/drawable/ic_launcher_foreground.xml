@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plenty Gallery app icon. Written by plenty-fdroid/tools/make_icons.py. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:translateX="16.8" android:translateY="16.8" android:scaleX="0.62" android:scaleY="0.62">
+        <group android:scaleX="0.75" android:scaleY="0.75">
+            <path android:pathData="M42,34h62a12,12 0 0 1 12,12v50a12,12 0 0 1 -12,12h-62a12,12 0 0 1 -12,-12v-50a12,12 0 0 1 12,-12z" android:fillColor="#FFE0603F" />
+            <path android:pathData="M48,38h62a12,12 0 0 1 12,12v50a12,12 0 0 1 -12,12h-62a12,12 0 0 1 -12,-12v-50a12,12 0 0 1 12,-12z" android:fillColor="#FF7FA3B8" />
+            <path android:pathData="M54,46h64a12,12 0 0 1 12,12v52a12,12 0 0 1 -12,12h-64a12,12 0 0 1 -12,-12v-52a12,12 0 0 1 12,-12z" android:fillColor="#FFF5F4F2" />
+            <path android:pathData="M56,52h60a8,8 0 0 1 8,8v48a8,8 0 0 1 -8,8h-60a8,8 0 0 1 -8,-8v-48a8,8 0 0 1 8,-8z" android:fillColor="#FFA6C2D6" />
+            <path android:pathData="M98,68a8,8 0 1 0 16,0a8,8 0 1 0 -16,0z" android:fillColor="#FFF5B82E" />
+            <path android:pathData="M48 104l20-22 14 14 10-10 32 28v2H56a8 8 0 0 1-8-8z" android:fillColor="#FF5E7D5A" />
+            <path android:pathData="M68 82l14 14-18 20H48v-12z" android:fillColor="#FF7FA36F" />
+        </group>
+    </group>
+</vector>
