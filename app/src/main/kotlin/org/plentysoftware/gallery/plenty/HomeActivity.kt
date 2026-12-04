@@ -19,11 +19,9 @@ import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.bumptech.glide.signature.ObjectKey
 import org.fossify.commons.extensions.beGone
 import org.fossify.commons.extensions.beVisible
-import org.fossify.commons.extensions.checkManageMediaOrHandleSAFDialogSdk30
 import org.fossify.commons.extensions.deleteFiles
 import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.getProperTextColor
-import org.fossify.commons.extensions.handleSAFDialog
 import org.fossify.commons.extensions.isAccessibleWithSAFSdk30
 import org.fossify.commons.extensions.needsStupidWritePermissions
 import org.fossify.commons.extensions.recycleBinPath
@@ -46,7 +44,7 @@ import org.plentysoftware.gallery.extensions.mediaDB
 import org.plentysoftware.gallery.extensions.movePathsInRecycleBin
 import org.plentysoftware.gallery.extensions.updateFavorite
 import org.plentysoftware.gallery.helpers.DIRECTORY
-import org.plentysoftware.gallery.helpers.FAVORITES
+import org.fossify.commons.helpers.FAVORITES
 import org.plentysoftware.gallery.helpers.PATH
 import org.plentysoftware.gallery.helpers.RECYCLE_BIN
 import org.plentysoftware.gallery.helpers.SHOW_ALL
