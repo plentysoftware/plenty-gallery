@@ -495,7 +495,8 @@ class PlentyVideoEditActivity : SimpleActivity() {
                 val now = edit
                 edit = trimBefore ?: now
                 trimBefore = null
-                change(now)
+                // after the touch is over: the change redraws the panel, this bar included
+                panel.post { change(now) }
             }
         }
         lastStart = edit.startMs

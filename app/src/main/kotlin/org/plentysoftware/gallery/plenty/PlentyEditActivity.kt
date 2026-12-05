@@ -568,7 +568,10 @@ class PlentyEditActivity : SimpleActivity() {
             }
 
             override fun onStartTrackingTouch(s: SeekBar) {}
-            override fun onStopTrackingTouch(s: SeekBar) = onDone()
+            // after the touch is over: what's done can redraw the panel, slider and all
+            override fun onStopTrackingTouch(s: SeekBar) {
+                s.post { onDone() }
+            }
         })
         return listOf(label, bar)
     }

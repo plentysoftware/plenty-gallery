@@ -96,7 +96,8 @@ class GallerySettingsActivity : SimpleActivity() {
             openBin = { a -> a.startActivity(Intent(a, BinActivity::class.java)) },
         )
         // Help is a page in the app, Send feedback asks how (email or GitHub), and the settings file lives in Your
-        // data (Advanced had nothing else in it)
+        // data (Advanced had nothing else in it). Workarounds until the shared code does these for every app (asked
+        // of the Plenty Connect chat, 5 Dec 2026): then pass helpPage and drop this.
         val help = s(org.fossify.commons.R.string.plenty_help)
         val feedback = s(org.fossify.commons.R.string.plenty_send_feedback)
         val advanced = s(org.fossify.commons.R.string.plenty_advanced)
