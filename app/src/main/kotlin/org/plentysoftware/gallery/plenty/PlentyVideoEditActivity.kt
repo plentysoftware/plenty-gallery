@@ -170,7 +170,10 @@ class PlentyVideoEditActivity : SimpleActivity() {
                 }
             }
 
-            override fun onIsPlayingChanged(isPlaying: Boolean) = updatePlay()
+            override fun onIsPlayingChanged(isPlaying: Boolean) {
+                updatePlay()
+                if (isPlaying) tick()
+            }
             override fun onPlayerError(error: androidx.media3.common.PlaybackException) {
                 toast(R.string.pg_video_cant_play)
             }
@@ -178,17 +181,20 @@ class PlentyVideoEditActivity : SimpleActivity() {
         p.volume = if (edit.mute) 0f else 1f
         p.prepare()
         p.seekTo(edit.startMs)
-        tick()
     }
 
-    /** Keeps playing inside the trimmed part (round and round), and moves the frame picker along. */
+    /**
+     * While it plays: keeps it inside the trimmed part (round and round), and moves the frame picker along. Only while
+     * it plays, so the phone (and a screen reader) can rest when it's paused.
+     */
     private fun tick() {
         ticker.removeCallbacksAndMessages(null)
         ticker.postDelayed(object : Runnable {
             override fun run() {
                 val p = player ?: return
+                if (!p.isPlaying) return
                 val end = if (edit.endMs > 0) edit.endMs else durationMs
-                if (p.isPlaying && p.currentPosition >= end) p.seekTo(edit.startMs)
+                if (p.currentPosition >= end) p.seekTo(edit.startMs)
                 if (tab == "frame" || tab == "trim") panelTick?.invoke(p.currentPosition)
                 ticker.postDelayed(this, 60)
             }

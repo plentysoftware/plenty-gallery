@@ -279,9 +279,16 @@ def video_editor_checks():
                 if not made:
                     problems.append("Saving a video frame as a photo didn't make a photo")
         if tab == "Trim":
-            # drag the start handle in a little
-            bar = S.find("Trim")
-            S.shell(f"input swipe {S.x(0.06)} {S.y(0.80)} {S.x(0.25)} {S.y(0.80)} 400")
+            # drag the start handle in a little (the bar's left end)
+            bar = next((n for n in S.nodes(S.dump()) if n.get("package") == PKG and n.get("class") == "android.widget.SeekBar"
+                        and "to" in (n.get("text") or "")), None)
+            if bar is not None:
+                b = S.bounds(bar)
+                yy = (b[1] + b[3]) // 2
+                S.shell(f"input swipe {b[0] + 20} {yy} {b[0] + (b[2] - b[0]) // 4} {yy} 500")
+                time.sleep(1.5)
+                S.shot("video editor: Trim › start moved in")
+                note(f"- Trim: {' · '.join(t for t in visible_texts() if ' to ' in t)[:80]}")
     save = S.find("Save", clickable_only=True)
     if save is not None:
         S.tap(save)
