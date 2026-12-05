@@ -104,7 +104,7 @@ live photo: PXL_20261205_motion.MP.jpg
 ![live photo: SAMSUNG_motion.jpg](shots/019-live-photo-samsung-motion-jpg.png)  
 live photo: SAMSUNG_motion.jpg
 
-- SAMSUNG_motion.jpg: Live button shown, did not play when opened
+- SAMSUNG_motion.jpg: Live button shown, played when opened
 
   - tapping Live: plays
 
@@ -194,86 +194,91 @@ video editor: Trim
 
 - Trim: opened
 
-![video editor: saving](shots/038-video-editor-saving.png)  
+![video editor: Trim › start moved in](shots/038-video-editor-trim-start-moved-in.png)  
+video editor: Trim › start moved in
+
+- Trim: 
+
+![video editor: saving](shots/039-video-editor-saving.png)  
 video editor: saving
 
 - Save: talk_edited.mp4 made
 
-  - ffprobe: codec_type=audio, codec_type=video, duration=5.634292
+  - ffprobe: codec_type=audio, codec_type=video, duration=5.618375
 
 
 ## Settings
 
 
-![settings](shots/039-settings.png)  
+![settings](shots/040-settings.png)  
 settings
 
-![settings: Viewing photos](shots/040-settings-viewing-photos.png)  
+![settings: Viewing photos](shots/041-settings-viewing-photos.png)  
 settings: Viewing photos
 
 - Viewing photos: opened
 
-![settings: Videos and live photos](shots/041-settings-videos-and-live-photos.png)  
+![settings: Videos and live photos](shots/042-settings-videos-and-live-photos.png)  
 settings: Videos and live photos
 
 - Videos and live photos: opened
 
-![settings: Editing](shots/042-settings-editing.png)  
+![settings: Editing](shots/043-settings-editing.png)  
 settings: Editing
 
 - Editing: opened
 
-![settings: Folders and albums](shots/043-settings-folders-and-albums.png)  
+![settings: Folders and albums](shots/044-settings-folders-and-albums.png)  
 settings: Folders and albums
 
 - Folders and albums: opened
 
-![settings: Plenty Connect](shots/044-settings-plenty-connect.png)  
+![settings: Plenty Connect](shots/045-settings-plenty-connect.png)  
 settings: Plenty Connect
 
 - Plenty Connect: opened
 
-![settings: Your data](shots/045-settings-your-data.png)  
+![settings: Your data](shots/046-settings-your-data.png)  
 settings: Your data
 
 - Your data: opened
 
-![settings: Help](shots/046-settings-help.png)  
+![settings: Help](shots/047-settings-help.png)  
 settings: Help
 
 - Help: opened
 
-![settings: About](shots/047-settings-about.png)  
+![settings: About](shots/048-settings-about.png)  
 settings: About
 
 - About: opened
 
 - Advanced: gone (its rows are in Your data)
 
-![settings: Send feedback asks how](shots/048-settings-send-feedback-asks-how.png)  
+![settings: Send feedback asks how](shots/049-settings-send-feedback-asks-how.png)  
 settings: Send feedback asks how
 
 - Send feedback: offers email and GitHub
 
-![recycle bin](shots/049-recycle-bin.png)  
+![recycle bin](shots/050-recycle-bin.png)  
 recycle bin
 
 
 ## The recycle bin
 
 
-![photos with the samples](shots/050-photos-with-the-samples.png)  
+![photos with the samples](shots/051-photos-with-the-samples.png)  
 photos with the samples
 
-![recycle bin with a photo in it](shots/051-recycle-bin-with-a-photo-in-it.png)  
+![recycle bin with a photo in it](shots/052-recycle-bin-with-a-photo-in-it.png)  
 recycle bin with a photo in it
 
 - the deleted photo is in the bin with its days left
 
-![recycle bin: More](shots/052-recycle-bin-more.png)  
+![recycle bin: More](shots/053-recycle-bin-more.png)  
 recycle bin: More
 
-![recycle bin: put back](shots/053-recycle-bin-put-back.png)  
+![recycle bin: put back](shots/054-recycle-bin-put-back.png)  
 recycle bin: put back
 
 - Put back: done
