@@ -7,35 +7,7 @@
 - The video editor has no Sound tool
 - The video editor has no Text tool
 - The video editor has no Frame tool
-- CRASH at **video editor › Save**
-```
-view.View.mViewFlags' on a null object reference in method 'void android.view.ViewGroup.dispatchCollectViewAttributes(android.view.View$AttachInfo, int)'
-12-05 13:04:14.386  4917  4917 E AndroidRuntime: 	at android.view.ViewGroup.dispatchCollectViewAttributes(ViewGroup.java:1667)
-12-05 13:04:14.386  4917  4917 E AndroidRuntime: 	at android.view.ViewGroup.dispatchCollectViewAttributes(ViewGroup.java:1667)
-12-05 13:04:14.386  4917  4917 E AndroidRuntime: 	at android.view.ViewGroup.dispatchCollectViewAttributes(ViewGroup.java:1667)
-12-05 13:04:14.386  4917  4917 E AndroidRuntime: 	at android.view.ViewGroup.dispatchCollectViewAttributes(ViewGroup.java:1667)
-12-05 13:04:14.386  4917  4917 E AndroidRuntime: 	at android.view.ViewGroup.dispatchCollectViewAttributes(ViewGroup.java:1667)
-12-05 13:04:14.386  4917  4917 E AndroidRuntime: 	at android.view.ViewGroup.dispatchCollectViewAttributes(ViewGroup.java:1667)
-12-05 13:04:14.386  4917  4917 E AndroidRuntime: 	at android.view.ViewGroup.dispatchCollectViewAttributes(ViewGroup.java:1667)
-12-05 13:04:14.386  4917  4917 E AndroidRuntime: 	at android.view.ViewRootImpl.collectViewAttributes(ViewRootImpl.java:2494)
-12-05 13:04:14.386  4917  4917 E AndroidRuntime: 	at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:3090)
-12-05 13:04:14.386  4917  4917 E AndroidRuntime: 	at android.view.ViewRootImpl.doTraversal(ViewRootImpl.java:2465)
-12-05 13:04:14.386  4917  4917 E AndroidRuntime: 	at android.view.ViewRootImpl$TraversalRunnable.run(ViewRootImpl.java:9305)
-12-05 13:04:14.386  4917  4917 E AndroidRuntime: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1339)
-12-05 13:04:14.386  4917  4917 E AndroidRuntime: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1348)
-12-05 13:04:14.386  4917  4917 E AndroidRuntime: 	at android.view.Choreographer.doCallbacks(Choreographer.java:952)
-12-05 13:04:14.386  4917  4917 E AndroidRuntime: 	at android.view.Choreographer.doFrame(Choreographer.java:882)
-12-05 13:04:14.386  4917  4917 E AndroidRuntime: 	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:1322)
-12-05 13:04:14.386  4917  4917 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:958)
-12-05 13:04:14.386  4917  4917 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-05 13:04:14.386  4917  4917 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:205)
-12-05 13:04:14.386  4917  4917 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:294)
-12-05 13:04:14.386  4917  4917 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
-12-05 13:04:14.386  4917  4917 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
-12-05 13:04:14.386  4917  4917 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
-12-05 13:04:14.386  4917  4917 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
-
-```
+- The muted video still has sound
 
 - pushed 16 sample files to /storage/emulated/0/DCIM/Camera
 
@@ -222,81 +194,86 @@ video editor: Trim
 
 - Trim: opened
 
-- video editor › Save: **crashed**
+![video editor: saving](shots/038-video-editor-saving.png)  
+video editor: saving
+
+- Save: talk_edited.mp4 made
+
+  - ffprobe: codec_type=audio, codec_type=video, duration=5.634292
 
 
 ## Settings
 
 
-![settings](shots/038-settings.png)  
+![settings](shots/039-settings.png)  
 settings
 
-![settings: Viewing photos](shots/039-settings-viewing-photos.png)  
+![settings: Viewing photos](shots/040-settings-viewing-photos.png)  
 settings: Viewing photos
 
 - Viewing photos: opened
 
-![settings: Videos and live photos](shots/040-settings-videos-and-live-photos.png)  
+![settings: Videos and live photos](shots/041-settings-videos-and-live-photos.png)  
 settings: Videos and live photos
 
 - Videos and live photos: opened
 
-![settings: Editing](shots/041-settings-editing.png)  
+![settings: Editing](shots/042-settings-editing.png)  
 settings: Editing
 
 - Editing: opened
 
-![settings: Folders and albums](shots/042-settings-folders-and-albums.png)  
+![settings: Folders and albums](shots/043-settings-folders-and-albums.png)  
 settings: Folders and albums
 
 - Folders and albums: opened
 
-![settings: Plenty Connect](shots/043-settings-plenty-connect.png)  
+![settings: Plenty Connect](shots/044-settings-plenty-connect.png)  
 settings: Plenty Connect
 
 - Plenty Connect: opened
 
-![settings: Your data](shots/044-settings-your-data.png)  
+![settings: Your data](shots/045-settings-your-data.png)  
 settings: Your data
 
 - Your data: opened
 
-![settings: Help](shots/045-settings-help.png)  
+![settings: Help](shots/046-settings-help.png)  
 settings: Help
 
 - Help: opened
 
-![settings: About](shots/046-settings-about.png)  
+![settings: About](shots/047-settings-about.png)  
 settings: About
 
 - About: opened
 
 - Advanced: gone (its rows are in Your data)
 
-![settings: Send feedback asks how](shots/047-settings-send-feedback-asks-how.png)  
+![settings: Send feedback asks how](shots/048-settings-send-feedback-asks-how.png)  
 settings: Send feedback asks how
 
 - Send feedback: offers email and GitHub
 
-![recycle bin](shots/048-recycle-bin.png)  
+![recycle bin](shots/049-recycle-bin.png)  
 recycle bin
 
 
 ## The recycle bin
 
 
-![photos with the samples](shots/049-photos-with-the-samples.png)  
+![photos with the samples](shots/050-photos-with-the-samples.png)  
 photos with the samples
 
-![recycle bin with a photo in it](shots/050-recycle-bin-with-a-photo-in-it.png)  
+![recycle bin with a photo in it](shots/051-recycle-bin-with-a-photo-in-it.png)  
 recycle bin with a photo in it
 
 - the deleted photo is in the bin with its days left
 
-![recycle bin: More](shots/051-recycle-bin-more.png)  
+![recycle bin: More](shots/052-recycle-bin-more.png)  
 recycle bin: More
 
-![recycle bin: put back](shots/052-recycle-bin-put-back.png)  
+![recycle bin: put back](shots/053-recycle-bin-put-back.png)  
 recycle bin: put back
 
 - Put back: done

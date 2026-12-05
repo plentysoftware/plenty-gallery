@@ -1,16 +1,15 @@
 # tour: success
 
-- commit: 8659b4726fc2b4a52334e9c8793040bb5ebcfacf
+- commit: 37505e0d4e2bc17f7f6801a973b1fdca7fc663b1
 - ref: dev
-- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/47521742368
-- time: 2026-12-05T13:07:41Z
+- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/47523434980
+- time: 2026-12-05T13:27:32Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/extensions/Context.kt:1259:30 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
 w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/extensions/Context.kt:1286:24 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
 w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/extensions/Context.kt:1413:59 'enum entry WEBP: Bitmap.CompressFormat' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/extensions/Player.kt:16:12 This extension is shadowed by a member: 'fun mute(): Unit' defined in 'androidx.media3.common.Player'.
@@ -44,8 +43,8 @@ w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/or
 w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/plenty/PlentyEditActivity.kt:139:16 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/plenty/PlentyVideoEditActivity.kt:112:16 'var statusBarColor: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/plenty/PlentyVideoEditActivity.kt:113:16 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/plenty/PlentyVideoEditActivity.kt:862:27 Unnecessary safe call on a non-null receiver of type 'AlertDialog'.
-w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/plenty/PlentyVideoEditActivity.kt:1069:9 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/plenty/PlentyVideoEditActivity.kt:863:27 Unnecessary safe call on a non-null receiver of type 'AlertDialog'.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/plenty/PlentyVideoEditActivity.kt:1070:9 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/views/MediaSideScroll.kt:35:41 'constructor(): Handler' is deprecated. Deprecated in Java.
 
 > Task :app:compileFossDebugJavaWithJavac
@@ -56,7 +55,7 @@ w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/or
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796475063802.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796476280448.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-gallery/plenty-gallery/build/reports/problems/problems-report.html
 
@@ -66,7 +65,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 3m 43s
+BUILD SUCCESSFUL in 3m 29s
 66 actionable tasks: 66 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 - pushed 16 sample files to /storage/emulated/0/DCIM/Camera
@@ -110,7 +109,8 @@ Consider enabling configuration cache to speed up this build: https://docs.gradl
 ## The video editor
 
 - Trim: opened
-- video editor › Save: **crashed**
+- Save: talk_edited.mp4 made
+  - ffprobe: codec_type=audio, codec_type=video, duration=5.634292
 
 ## Settings
 
