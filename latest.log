@@ -1,20 +1,26 @@
-result=failure branch=dev commit=64f50942 key=true password=true alias=true
+result=cancelled branch=dev commit=d39e7c96 key=true password=true alias=true
 
-> Task :app:compileFossDebugKotlin FAILED
-e: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/plenty/PlentyVideoEditActivity.kt:435:29 Unresolved reference 'editable' on receiver of type 'ViewGroupOverlay'.
-e: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/plenty/VideoExport.kt:52:50 Java type mismatch: expected '(Mutable)List<TextureOverlay>' but found 'ImmutableList<BitmapOverlay!>!'. Use explicit cast.
-> Task :app:compileFossReleaseKotlin FAILED
-e: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/plenty/PlentyVideoEditActivity.kt:435:29 Unresolved reference 'editable' on receiver of type 'ViewGroupOverlay'.
-e: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/plenty/VideoExport.kt:52:50 Java type mismatch: expected '(Mutable)List<TextureOverlay>' but found 'ImmutableList<BitmapOverlay!>!'. Use explicit cast.
-BUILD FAILED in 4m 32s
 
 ---- last 120 lines ----
+      {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}
+      passing in a {@link StartIntentSenderForResult} object for the
+      {@link ActivityResultContract}.
+      which brings increased type safety via an {@link ActivityResultContract} and the prebuilt
       contracts for common intents available in
       {@link androidx.activity.result.contract.ActivityResultContracts}, provides hooks for
       testing, and allow receiving results in separate, testable classes independent from your
       activity. Use
       {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}
-      passing in a {@link StartActivityForResult} object for the {@link ActivityResultContract}.
+      passing in a {@link StartIntentSenderForResult} object for the
+      {@link ActivityResultContract}.
+      which brings increased type safety via an {@link ActivityResultContract} and the prebuilt
+      contracts for common intents available in
+      {@link androidx.activity.result.contract.ActivityResultContracts}, provides hooks for
+      testing, and allow receiving results in separate, testable classes independent from your
+      activity. Use
+      {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}
+      passing in a {@link StartIntentSenderForResult} object for the
+      {@link ActivityResultContract}.
       which brings increased type safety via an {@link ActivityResultContract} and the prebuilt
       contracts for common intents available in
       {@link androidx.activity.result.contract.ActivityResultContracts}, provides hooks for
@@ -92,70 +98,57 @@ BUILD FAILED in 4m 32s
       activity. Use
       {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}
       passing in a {@link StartActivityForResult} object for the {@link ActivityResultContract}.
+      which brings increased type safety via an {@link ActivityResultContract} and the prebuilt
+      contracts for common intents available in
+      {@link androidx.activity.result.contract.ActivityResultContracts}, provides hooks for
+      testing, and allow receiving results in separate, testable classes independent from your
+      activity. Use
+      {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}
+      passing in a {@link StartActivityForResult} object for the {@link ActivityResultContract}.
+      which brings increased type safety via an {@link ActivityResultContract} and the prebuilt
+      contracts for common intents available in
+      {@link androidx.activity.result.contract.ActivityResultContracts}, provides hooks for
+      testing, and allow receiving results in separate, testable classes independent from your
+      activity. Use
+      {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}
+      passing in a {@link StartActivityForResult} object for the {@link ActivityResultContract}.
+      which brings increased type safety via an {@link ActivityResultContract} and the prebuilt
+      contracts for common intents available in
+      {@link androidx.activity.result.contract.ActivityResultContracts}, provides hooks for
+      testing, and allow receiving results in separate, testable classes independent from your
+      activity. Use
+      {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}
+      passing in a {@link StartActivityForResult} object for the {@link ActivityResultContract}.
 
-> Task :plenty-apps:commons:compileDebugJavaWithJavac
-> Task :plenty-apps:commons:compressDebugJavaRes
-> Task :plenty-apps:commons:bundleLibCompileToJarDebug
-> Task :plenty-apps:commons:bundleLibRuntimeToJarDebug
-> Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
-> Task :app:mergeLibDexFossDebug
+> Task :app:compileFossDebugNavigationResources
+> Task :app:createFossDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksFossDebug
 
-> Task :app:kspFossReleaseKotlin
+> Task :app:processFossDebugMainManifest
+/home/runner/work/plenty-gallery/plenty-gallery/app/src/main/AndroidManifest.xml:7:5-10:49 Warning:
+	uses-permission#android.permission.WRITE_EXTERNAL_STORAGE@android:maxSdkVersion was tagged at AndroidManifest.xml:7 to replace other declarations but no other declaration present
+/home/runner/work/plenty-gallery/plenty-gallery/app/src/main/AndroidManifest.xml Warning:
+	uses-permission#com.samsung.android.providers.context.permission.WRITE_USE_APP_FEATURE_SURVEY was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
 
-> Task :app:kspFossDebugKotlin
+> Task :app:processFossDebugManifest
+> Task :app:processFossDebugManifestForPackage
+> Task :app:processFossDebugResources
+> Task :app:mergeFossDebugJniLibFolders
+> Task :app:mergeFossDebugNativeLibs
 
-> Task :app:compileFossDebugKotlin FAILED
-e: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/plenty/PlentyVideoEditActivity.kt:435:29 Unresolved reference 'editable' on receiver of type 'ViewGroupOverlay'.
-e: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/plenty/VideoExport.kt:52:50 Java type mismatch: expected '(Mutable)List<TextureOverlay>' but found 'ImmutableList<BitmapOverlay!>!'. Use explicit cast.
+> Task :app:stripFossDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libNativeImageProcessor.so, libandroidx.graphics.path.so, libavcodec.so, libavif_android.so, libavutil.so, libbrotlicommon.so, libbrotlidec.so, libbrotlienc.so, libglide-webp.so, libjxl.so, libjxl_cms.so, libjxl_threads.so, libjxlcoder.so, libmedia3ext.so, libpl_droidsonroids_gif.so, libswresample.so, libswscale.so. Run with --info option to learn more.
 
-> Task :app:compileFossReleaseKotlin FAILED
-e: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/plenty/PlentyVideoEditActivity.kt:435:29 Unresolved reference 'editable' on receiver of type 'ViewGroupOverlay'.
-e: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/plenty/VideoExport.kt:52:50 Java type mismatch: expected '(Mutable)List<TextureOverlay>' but found 'ImmutableList<BitmapOverlay!>!'. Use explicit cast.
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1796473202883.json
-
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-gallery/plenty-gallery/build/reports/problems/problems-report.html
-
-FAILURE: Build completed with 2 failures.
-
-1: Task failed with an exception.
------------
-* What went wrong:
-Execution failed for task ':app:compileFossDebugKotlin' (registered by plugin 'com.android.internal.application').
-> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
-   > Kotlin compiler: UNRESOLVED_REFERENCE
-       Kotlin compiler error
-         Unresolved reference 'editable' on receiver of type 'ViewGroupOverlay'.
-         Location: /home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/plenty/PlentyVideoEditActivity.kt:435
-
-* Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights from a Build Scan (powered by Develocity).
-> Get more help at https://help.gradle.org.
-==============================================================================
-
-2: Task failed with an exception.
------------
-* What went wrong:
-Execution failed for task ':app:compileFossReleaseKotlin' (registered by plugin 'com.android.internal.application').
-> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
-   > Kotlin compiler: UNRESOLVED_REFERENCE
-       Kotlin compiler error
-         Unresolved reference 'editable' on receiver of type 'ViewGroupOverlay'.
-         Location: /home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/plenty/PlentyVideoEditActivity.kt:435
-
-* Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights from a Build Scan (powered by Develocity).
-> Get more help at https://help.gradle.org.
-==============================================================================
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD FAILED in 4m 32s
-123 actionable tasks: 123 executed
+> Task :plenty-apps:commons:compileReleaseJavaWithJavac
+> Task :plenty-apps:commons:mergeReleaseGeneratedProguardFiles
+> Task :plenty-apps:commons:bundleLibCompileToJarRelease
+> Task :plenty-apps:commons:exportReleaseConsumerProguardFiles
+> Task :plenty-apps:commons:compressReleaseJavaRes
+> Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
+> Task :app:validateSigningFossDebug
+> Task :app:writeFossDebugAppMetadata
+> Task :app:writeFossDebugSigningConfigVersions
+> Task :app:preFossDebugUnitTestBuild UP-TO-DATE
+> Task :app:preFossReleaseBuild UP-TO-DATE
+> Task :app:javaPreCompileFossDebugUnitTest
+> Task :app:mergeFossReleaseJniLibFolders
