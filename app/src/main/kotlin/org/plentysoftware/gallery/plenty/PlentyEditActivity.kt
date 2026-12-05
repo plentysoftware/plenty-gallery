@@ -359,6 +359,15 @@ class PlentyEditActivity : SimpleActivity() {
         ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
             val bars = insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.systemBars() or androidx.core.view.WindowInsetsCompat.Type.ime())
             v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+            // while typing, only the text box shows (fonts and colours come back when the keyboard goes), so the photo
+            // stays big enough to see what you're writing on
+            val typing = insets.isVisible(androidx.core.view.WindowInsetsCompat.Type.ime())
+            if (typing != this.typing) {
+                this.typing = typing
+                textExtras.forEach { it.visibility = if (typing) View.GONE else View.VISIBLE }
+                if (::tabs.isInitialized) tabs.visibility = if (typing) View.GONE else View.VISIBLE
+                if (::panel.isInitialized) panel.minimumHeight = if (typing) 0 else dp(164)
+            }
             insets
         }
         // top: close, undo, redo, compare, Save
@@ -935,6 +944,9 @@ class PlentyEditActivity : SimpleActivity() {
     }
 
     private var focusText = false
+    private var typing = false
+    /** The text tool's rows under the text box (hidden while the keyboard is up). */
+    private val textExtras = ArrayList<View>()
 
     /** Changes the text being written. No undo step for each letter: one for the whole text when it's done. */
     private fun editText(f: (Mark) -> Mark) {
@@ -1013,6 +1025,8 @@ class PlentyEditActivity : SimpleActivity() {
             drawPanel()
         })
         panel.addView(top)
+        textExtras.clear()
+        val before = panel.childCount
         panel.addView(row(*FONTS.map { f ->
             pill(fontName(f), f == m.font) {
                 textFont = f
@@ -1035,6 +1049,7 @@ class PlentyEditActivity : SimpleActivity() {
         slider(getString(R.string.pg_size), ((m.size - 0.004f) / 0.04f).coerceIn(0f, 1f), true, onMove = { v ->
             editText { it.copy(size = 0.004f + v * 0.04f) }
         }, onDone = {}).forEach { panel.addView(it) }
+        for (i in before until panel.childCount) textExtras.add(panel.getChildAt(i).also { if (typing) it.visibility = View.GONE })
         if (focusText) {
             focusText = false
             field.requestFocus()
