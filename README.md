@@ -40,7 +40,7 @@
   <img src="https://apps.plentysoftware.org/gallery/shots/4.webp" width="200" alt="Plenty Gallery: Settings, tab 4 of 4">
 </p>
 
-Plenty Gallery shows every photo and video on your phone, newest first, with memories from this day in earlier years. Edit with crop, light and colour, filters and markup, and share at full quality with your family through your own Plenty Connect server, or phone to phone with a QR code. Nothing is ever uploaded by itself.
+Plenty Gallery shows every photo and video on your phone, newest first, with memories from this day in earlier years. It plays nearly anything (GIFs, live photos from Pixel, Samsung and iPhone, and videos in almost every format), edits photos and videos, and shares at full quality with your family through your own Plenty Connect server, or phone to phone with a QR code. Nothing is ever uploaded by itself.
 
 > **Testing.** Plenty Gallery is in testing (versions 0.x; the badge above shows the newest). It works, but expect rough edges, and back up anything important. Releases marked "(testing)" may not have been tried on a phone yet.
 
@@ -48,15 +48,19 @@ Plenty Gallery shows every photo and video on your phone, newest first, with mem
 
 - **Photos**: Everything by day, newest first, with memories at the top. Photos or videos only, search, and pick several to share, favourite or delete.
 - **Albums and Favourites**: Every folder as an album, Favourites, and a recycle bin that keeps deleted photos for 30 days.
-- **A proper editor**: Crop and turn, light and colour (exposure, contrast, highlights, shadows, warmth and more), filters, and markup: pen, highlighter, arrows, shapes, text, and blur to hide a number plate or a face. Saves a copy unless you say otherwise.
+- **Plays nearly anything**: JPEG, PNG, HEIC, WebP, AVIF, JPEG XL, SVG and camera RAW; GIFs and animated WebP and PNG; MP4, MOV, MKV, WebM, AVI, MPEG, camcorder MTS, FLV and Ogg videos with H.264, HEVC, VP8, VP9, AV1 and nearly any sound (AC-3, E-AC-3, DTS, Opus, FLAC and more). When the phone can't decode something, FFmpeg's decoders do.
+- **GIFs and live photos**: short videos with no sound (most "GIFs") play by themselves and loop. Live photos from Pixel, Samsung and iPhone play when they open; tap Live to play one again with sound.
+- **A proper photo editor**: Crop (turn, flip, straighten, any shape), Adjust (Auto, then light, colour, detail and effects: brightness, exposure, contrast, highlights, shadows, saturation, vibrance, warmth, tint, sharpen, clarity, fade, vignette, grain), Filters with a strength, Draw (pen, highlighter, arrow, line, box, circle, blur for faces and number plates, and an eraser you rub over), and Text (fonts, colours, shadow, outline or a box behind it; drag to move, pinch to size). Saves a copy unless you say otherwise.
+- **Video editing**: Trim, turn, mute, put text on it, and save any moment as a photo. Saved as a new video; the original is never changed.
 - **Share with family**: Full quality through your own Plenty Connect server, to everyone or just some people. They're taken off the server once everyone has them.
 - **Phone to phone**: A QR code, and the photos go straight to a phone next to you over Wi-Fi. No server, no internet.
 - **Your location stays private**: Take out where photos were taken before you send them (on unless you turn it off).
 - **Everything Fossify Gallery does**: The viewer, videos, slideshows, hidden and left-out folders, wallpapers and widgets.
-- **Plenty Connect**: sync and back up with your household's own server, over an encrypted link. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something.
-- **Move your data**: back up to a folder you pick, or send it to another phone by QR code over Wi-Fi.
+- **Plenty Connect**: your household's own server, for two things only: sending photos and videos to your family, and keeping your look and settings so a new phone gets the same Plenty Gallery. It never backs up your photos. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap.
+- **Your data**: favourites, hidden folders and settings to a folder you pick, or to another phone by QR code over Wi-Fi. Your settings as a readable file are there too.
 - **Make it yours** and **Accessibility**: its own colours or the Plenty Apps family colours, any colour from a wheel, corners, spacing, date format, light, dark or true black, text size, contrast and more.
 - **Privacy and security**: App lock (fingerprint, PIN or pattern) and Hide from screenshots.
+- **Help in the app**, and **Send feedback** by email or on GitHub, whichever you prefer.
 - **For tinkerers**: save your settings as a readable JSON file, bring them into another phone, and see exactly what the app stores.
 
 
@@ -81,6 +85,15 @@ real thing (SHA-256):
 - F-Droid repo key: `DA:44:D6:58:27:E4:71:D6:0B:62:37:02:1C:0D:F3:62:D2:08:F9:90:46:6E:1C:71:A3:60:FD:CD:46:9E:2A:87`
 
 ## Help
+
+### Plenty Gallery
+
+- **Editing**: open a photo or video and tap Edit. Photos have Crop, Adjust, Filters, Draw and Text; videos have Trim, Turn, Sound, Text and Frame. Hold the compare button in the photo editor to see the original.
+- **Live photos**: they play once when opened. Tap Live to play one again with sound. An iPhone's live photo (IMG_1234.HEIC with IMG_1234.MOV beside it) shows as one, and deleting it deletes both (Settings › Videos and live photos).
+- **The recycle bin**: deleted things wait 30 days (Albums › Recycle bin), then go for good. Tap one to see it, hold to pick several, then Put back or Delete for good.
+- **A photo is missing**: check Settings › Folders and albums (left-out and hidden folders), or More › Look again for new photos.
+- **Plenty Connect** never backs up your photos. To keep copies, copy your phone's DCIM and Pictures folders somewhere safe.
+- **Something wrong, or an idea?** Settings › Send feedback: email support@plentysoftware.org, or [open an issue](https://github.com/plentysoftware/plenty-gallery/issues/new).
 
 ### Every Plenty app
 
@@ -289,7 +302,9 @@ Built on [Fossify Gallery](https://github.com/FossifyOrg/Gallery), [Fossify Comm
 | Also uses | Licence |
 |---|---|
 | [Glide](https://github.com/bumptech/glide) | BSD, MIT and Apache-2.0 |
-| [Media3 ExoPlayer](https://github.com/androidx/media) | Apache-2.0 |
+| [Media3 ExoPlayer, Transformer and Effect](https://github.com/androidx/media) | Apache-2.0 |
+| [NextLib](https://github.com/anilbeesetti/nextlib) (FFmpeg's decoders for Media3) | GPL-3.0 |
+| [FFmpeg](https://ffmpeg.org) and [dav1d](https://code.videolan.org/videolan/dav1d) (in NextLib) | LGPL-2.1+ and BSD-2-Clause |
 | [Android Image Cropper](https://github.com/CanHub/Android-Image-Cropper) | Apache-2.0 |
 | [AndroidPhotoFilters](https://github.com/Zomato/AndroidPhotoFilters) | Apache-2.0 |
 | [Subsampling Scale Image View](https://github.com/davemorrissey/subsampling-scale-image-view) | Apache-2.0 |
