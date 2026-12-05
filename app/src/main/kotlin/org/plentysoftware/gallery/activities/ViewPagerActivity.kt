@@ -354,7 +354,7 @@ class ViewPagerActivity : BaseViewerActivity(), ViewPager.OnPageChangeListener, 
                 R.id.menu_open_with -> openPath(getCurrentPath(), true)
                 R.id.menu_hide -> toggleFileVisibility(true)
                 R.id.menu_unhide -> toggleFileVisibility(false)
-                R.id.menu_share -> shareMediumPath(getCurrentPath())
+                R.id.menu_share -> plentyShare()
                 R.id.menu_delete -> checkDeleteConfirmation()
                 R.id.menu_rename -> checkMediaManagementAndRename()
                 R.id.menu_print -> printFile()
@@ -935,6 +935,13 @@ class ViewPagerActivity : BaseViewerActivity(), ViewPager.OnPageChangeListener, 
         }
     }
 
+    /** Plenty: share through the Plenty share sheet (family, a QR code, other apps), or Android's for a file from another app. */
+    private fun plentyShare() {
+        val p = getCurrentPath()
+        if (p.startsWith("/") && !p.startsWith(recycleBinPath)) org.plentysoftware.gallery.plenty.ShareSheet.show(this, listOf(p))
+        else shareMediumPath(p)
+    }
+
     private fun initBottomActionsLayout() {
         if (config.bottomActions) {
             binding.bottomActions.root.beVisible()
@@ -961,7 +968,7 @@ class ViewPagerActivity : BaseViewerActivity(), ViewPager.OnPageChangeListener, 
         binding.bottomActions.bottomShare.beVisibleIf(visibleBottomActions and BOTTOM_ACTION_SHARE != 0)
         binding.bottomActions.bottomShare.setOnLongClickListener { toast(org.fossify.commons.R.string.share); true }
         binding.bottomActions.bottomShare.setOnClickListener {
-            shareMediumPath(getCurrentPath())
+            plentyShare()
         }
 
         binding.bottomActions.bottomDelete.beVisibleIf(visibleBottomActions and BOTTOM_ACTION_DELETE != 0)

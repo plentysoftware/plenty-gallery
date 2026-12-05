@@ -93,7 +93,7 @@ class GallerySettingsActivity : SimpleActivity() {
             notifications = false,
             helpUrl = "$REPO#readme",
             aboutPage = ABOUT,
-            openBin = { a -> a.startActivity(Intent(a, MediaActivity::class.java).putExtra(DIRECTORY, RECYCLE_BIN)) },
+            openBin = { a -> a.startActivity(Intent(a, BinActivity::class.java)) },
         )
     }
 

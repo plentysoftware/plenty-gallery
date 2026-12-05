@@ -89,6 +89,7 @@ class HomeActivity : SimpleActivity() {
         super.onCreate(savedInstanceState)
         tab = savedInstanceState?.getString("tab") ?: PHOTOS
         Plenty.firstRun(this)
+        Bin.cleanOld(this)
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         topBar = PlentyTopBar(this)
         bottomBar = PlentyBottomBar(this)
@@ -364,6 +365,10 @@ class HomeActivity : SimpleActivity() {
     }
 
     private fun openAlbum(a: Albums.Album) {
+        if (a.path == RECYCLE_BIN) {
+            startActivity(Intent(this, BinActivity::class.java))
+            return
+        }
         startActivity(Intent(this, MediaActivity::class.java).putExtra(DIRECTORY, a.path))
     }
 
@@ -441,7 +446,7 @@ class HomeActivity : SimpleActivity() {
             org.plentysoftware.share.PlentyScanActivity.start(this, org.plentysoftware.share.PlentyScanActivity.RECEIVE)
         })
         if (config.useRecycleBin) choices.add(PlentyChoice(getString(R.string.pg_recycle_bin)) {
-            startActivity(Intent(this, MediaActivity::class.java).putExtra(DIRECTORY, RECYCLE_BIN))
+            startActivity(Intent(this, BinActivity::class.java))
         })
         choices.add(PlentyChoice(getString(R.string.pg_refresh)) { load() })
         PlentyDialogs.choose(this, getString(R.string.pg_more), null, choices)
