@@ -30,7 +30,7 @@
     <string name="pg_favourite">Favourite</string>
     <string name="pg_favourites">Favourites</string>
     <string name="pg_filter_none">None</string>
-    <string name="pg_flip">Flip</string>
+    <string name="pg_flip">Mirror</string>
     <string name="pg_full_quality">Always full quality: nothing is shrunk or compressed.</string>
     <string name="pg_g_colour">Colour</string>
     <string name="pg_g_effects">Effects</string>
@@ -57,7 +57,7 @@
     <string name="pg_m_box">Box</string>
     <string name="pg_m_circle">Circle</string>
     <string name="pg_m_eraser">Eraser</string>
-    <string name="pg_m_highlighter">Highlighter</string>
+    <string name="pg_m_highlighter">Marker</string>
     <string name="pg_m_pen">Pen</string>
     <string name="pg_m_text">Text</string>
     <string name="pg_memory_x">%1$s: %2$d photos</string>

@@ -248,12 +248,13 @@ class GallerySettingsActivity : SimpleActivity() {
         return SettingsPage(page.id, page.title, page.icon, s(R.string.pg_connect_desc), listOf(note) + page.sections, page.shape)
     }
 
-    /** Your data: moving it (the shared section), then the settings file and what's kept on this phone. */
-    private fun yourData() = SharedPages.yourData(
-        this, listOf(
-            SettingsSection(
-                s(R.string.pg_data_photos_label), listOf(SettingsRow.Note(s(R.string.pg_data_note))),
-            ),
+    /**
+     * Your data: what it's for in Plenty Gallery (photos are just files on the phone), moving it (the shared rows), then
+     * the settings file and what's kept on this phone.
+     */
+    private fun yourData() = SettingsPage(
+        DATA, s(org.fossify.commons.R.string.plenty_your_data), org.fossify.commons.R.drawable.plenty_ic_data, s(R.string.pg_data_desc), listOf(
+            SettingsSection(null, listOf(SettingsRow.Note(s(R.string.pg_data_note))) + SharedPages.moveSection(this).rows.filter { it !is SettingsRow.Note }),
             SettingsSection(
                 s(org.fossify.commons.R.string.plenty_settings_file_label), listOf(
                     SettingsRow.Action(title = s(org.fossify.commons.R.string.plenty_export_settings), info = s(org.fossify.commons.R.string.plenty_export_settings_info), icon = org.fossify.commons.R.drawable.plenty_ic_backup) { a ->
@@ -274,7 +275,7 @@ class GallerySettingsActivity : SimpleActivity() {
                     },
                 )
             ),
-        ), id = DATA
+        ),
     )
 
     // ---------------------------------------------------------------------------------------------- help and about

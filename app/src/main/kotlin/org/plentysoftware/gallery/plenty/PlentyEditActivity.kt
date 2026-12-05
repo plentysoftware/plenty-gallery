@@ -327,25 +327,30 @@ class PlentyEditActivity : SimpleActivity() {
         })
     }
 
-    /** A tool with its picture and name under it (Draw's tools). */
+    /** A tool with its picture and name under it (Draw's and Crop's tools), all the same width. */
     private fun toolCell(icon: Int, label: String, on: Boolean, onClick: () -> Unit) = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
         gravity = Gravity.CENTER
         background = PlentyUi.rounded(this@PlentyEditActivity, if (on) accent else CHIP, 16)
-        setPadding(dp(8), dp(8), dp(8), dp(6))
-        minimumWidth = dp(64)
+        setPadding(dp(4), dp(8), dp(4), dp(6))
+        minimumHeight = dp(64)
         val tint = if (on) Render.onColour(accent) else INK
         addView(ImageView(this@PlentyEditActivity).apply {
             setImageResource(icon)
             imageTintList = ColorStateList.valueOf(tint)
         }, LinearLayout.LayoutParams(dp(22), dp(22)))
-        addView(text(label, 0.78f, tint, on).apply { gravity = Gravity.CENTER; maxLines = 1; setPadding(0, dp(3), 0, 0) })
+        addView(text(label, 0.74f, tint, on).apply {
+            gravity = Gravity.CENTER
+            maxLines = 2
+            ellipsize = android.text.TextUtils.TruncateAt.END
+            setPadding(0, dp(3), 0, 0)
+        }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
         contentDescription = label
         selectedState(this, on)
         isClickable = true
         isFocusable = true
         setOnClickListener { onClick() }
-        layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginEnd = dp(8) }
+        layoutParams = LinearLayout.LayoutParams(dp(72), ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginEnd = dp(6) }
     }
 
     @SuppressLint("ClickableViewAccessibility")
@@ -835,12 +840,20 @@ class PlentyEditActivity : SimpleActivity() {
     }
 
     private fun drawPanelTools() {
-        panel.addView(row(*DRAW_TOOLS.map { t ->
+        // the drawing tools scroll; the eraser stays in sight at the end, always one tap away
+        val tools = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        tools.addView(row(*DRAW_TOOLS.filter { it != "eraser" }.map { t ->
             toolCell(toolIcon(t), toolName(t), t == tool) {
                 tool = t
                 drawPanel()
             }
-        }.toTypedArray()))
+        }.toTypedArray()), LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        tools.addView(View(this).apply { setBackgroundColor(0xFF3A4048.toInt()) }, LinearLayout.LayoutParams(dp(1), dp(48)).apply { setMargins(dp(4), 0, dp(8), 0) })
+        tools.addView(toolCell(toolIcon("eraser"), toolName("eraser"), tool == "eraser") {
+            tool = "eraser"
+            drawPanel()
+        }.apply { (layoutParams as LinearLayout.LayoutParams).marginEnd = 0 })
+        panel.addView(tools)
         if (tool != "blur" && tool != "eraser") panel.addView(colourRow(colour) { colour = it; drawPanel() })
         if (tool != "eraser") {
             slider(getString(R.string.pg_size), (size - 0.002f) / 0.03f, true, onMove = { v -> size = 0.002f + v * 0.03f }, onDone = {}).forEach { panel.addView(it) }
