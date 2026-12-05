@@ -33,6 +33,13 @@
 </p>
 
 
+<p align="center">
+  <img src="https://apps.plentysoftware.org/gallery/shots/1.webp" width="200" alt="Plenty Gallery: main screen">
+  <img src="https://apps.plentysoftware.org/gallery/shots/2.webp" width="200" alt="Plenty Gallery: Albums, tab 2 of 4">
+  <img src="https://apps.plentysoftware.org/gallery/shots/3.webp" width="200" alt="Plenty Gallery: Favourites, tab 3 of 4">
+  <img src="https://apps.plentysoftware.org/gallery/shots/4.webp" width="200" alt="Plenty Gallery: Settings, tab 4 of 4">
+</p>
+
 Plenty Gallery shows every photo and video on your phone, newest first, with memories from this day in earlier years. Edit with crop, light and colour, filters and markup, and share at full quality with your family through your own Plenty Connect server, or phone to phone with a QR code. Nothing is ever uploaded by itself.
 
 > **Testing.** Plenty Gallery is in testing (versions 0.x; the badge above shows the newest). It works, but expect rough edges, and back up anything important. Releases marked "(testing)" may not have been tried on a phone yet.
