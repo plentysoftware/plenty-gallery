@@ -181,4 +181,5 @@
     <string name="pg_feedback_subject">Plenty Gallery %1$s</string>
     <string name="pg_feedback_no_app">No email app</string>
     <string name="pg_feedback_no_app_info">There\'s no email app on this phone. Our address, %1$s, is copied: paste it into any email.</string>
+    <string name="pg_pick">Pick</string>
 </resources>

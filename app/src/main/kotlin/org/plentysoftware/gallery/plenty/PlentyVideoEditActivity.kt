@@ -94,7 +94,7 @@ class PlentyVideoEditActivity : SimpleActivity() {
 
     private lateinit var stage: FrameLayout
     private lateinit var texture: TextureView
-    private lateinit var overlay: TextOverlayView
+    private lateinit var textOverlay: TextOverlayView
     private lateinit var playBtn: ImageView
     private lateinit var panel: LinearLayout
     private lateinit var tabs: LinearLayout
@@ -230,8 +230,8 @@ class PlentyVideoEditActivity : SimpleActivity() {
         val th = (videoH * scale).toInt()
         texture.layoutParams = FrameLayout.LayoutParams(tw, th, Gravity.CENTER)
         texture.rotation = 90f * edit.turns
-        overlay.layoutParams = FrameLayout.LayoutParams((shownW * scale).toInt(), (shownH * scale).toInt(), Gravity.CENTER)
-        overlay.invalidate()
+        textOverlay.layoutParams = FrameLayout.LayoutParams((shownW * scale).toInt(), (shownH * scale).toInt(), Gravity.CENTER)
+        textOverlay.invalidate()
     }
 
     // ---------------------------------------------------------------------------------------------- the screen
@@ -354,7 +354,7 @@ class PlentyVideoEditActivity : SimpleActivity() {
 
             override fun onSurfaceTextureUpdated(st: SurfaceTexture) {}
         }
-        overlay = TextOverlayView(this)
+        textOverlay = TextOverlayView(this)
         playBtn = ImageView(this).apply {
             setImageResource(R.drawable.pg_ic_play)
             imageTintList = ColorStateList.valueOf(0xFFFFFFFF.toInt())
@@ -366,7 +366,7 @@ class PlentyVideoEditActivity : SimpleActivity() {
             setOnClickListener { togglePlay() }
         }
         stage.addView(texture, FrameLayout.LayoutParams(1, 1, Gravity.CENTER))
-        stage.addView(overlay, FrameLayout.LayoutParams(1, 1, Gravity.CENTER))
+        stage.addView(textOverlay, FrameLayout.LayoutParams(1, 1, Gravity.CENTER))
         stage.addView(playBtn, FrameLayout.LayoutParams(dp(64), dp(64), Gravity.CENTER))
         stage.setOnClickListener { togglePlay() }
         stage.addOnLayoutChangeListener { _, l, t, r, b, ol, ot, or, ob -> if (r - l != or - ol || b - t != ob - ot) fit() }
@@ -432,7 +432,7 @@ class PlentyVideoEditActivity : SimpleActivity() {
                 setOnClickListener {
                     if (tab == "text" && id != "text") finishText()
                     tab = id
-                    overlay.editable = id == "text"
+                    textOverlay.editable = id == "text"
                     drawTabs()
                     drawPanel()
                 }
@@ -469,7 +469,7 @@ class PlentyVideoEditActivity : SimpleActivity() {
     private fun applied() {
         player?.volume = if (edit.mute) 0f else 1f
         fit()
-        overlay.invalidate()
+        textOverlay.invalidate()
         updateUndo()
         drawTabs()
         drawPanel()
@@ -612,7 +612,7 @@ class PlentyVideoEditActivity : SimpleActivity() {
         textBefore = edit
         edit = edit.copy(texts = edit.texts + Mark("text", textColour, 0.012f, listOf(at), getString(R.string.pg_text_new), textFont, textStyle))
         editing = edit.texts.size - 1
-        overlay.invalidate()
+        textOverlay.invalidate()
         focusText = true
         drawPanel()
     }
@@ -624,7 +624,7 @@ class PlentyVideoEditActivity : SimpleActivity() {
         if (i !in edit.texts.indices) return
         if (textBefore == null) textBefore = edit
         edit = edit.copy(texts = edit.texts.mapIndexed { j, m -> if (j == i) f(m) else m })
-        overlay.invalidate()
+        textOverlay.invalidate()
     }
 
     private fun finishText() {
@@ -634,7 +634,7 @@ class PlentyVideoEditActivity : SimpleActivity() {
         val b = textBefore ?: return
         textBefore = null
         if (b != edit) undo.add(b)
-        overlay.invalidate()
+        textOverlay.invalidate()
         if (::undoBtn.isInitialized) updateUndo()
         PlentyUi.hideKeyboard(panel)
     }
@@ -677,7 +677,7 @@ class PlentyVideoEditActivity : SimpleActivity() {
                 if (b != edit) undo.add(b)
             }
             PlentyUi.hideKeyboard(panel)
-            overlay.invalidate()
+            textOverlay.invalidate()
             updateUndo()
             drawPanel()
         })
