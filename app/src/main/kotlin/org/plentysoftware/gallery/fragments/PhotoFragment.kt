@@ -115,6 +115,7 @@ class PhotoFragment : ViewPagerFragment() {
 
     var mCurrentRotationDegrees = 0
     private var mIsFragmentVisible = false
+    private var mMotion: org.plentysoftware.gallery.plenty.MotionOverlay? = null
     private var mIsFullscreen = false
     private var mWasInit = false
     private var mIsPanorama = false
@@ -154,6 +155,12 @@ class PhotoFragment : ViewPagerFragment() {
 
         mMedium = arguments.getSerializable(MEDIUM) as Medium
         mOriginalPath = mMedium.path
+        // Plenty: the Live button and video of a live photo (Pixel, Samsung, iPhone)
+        if (mMedium.isImage() && !mMedium.path.startsWith("content://")) {
+            mMotion = org.plentysoftware.gallery.plenty.MotionOverlay(context, mMedium.path).also {
+                binding.root.addView(it, android.widget.RelativeLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+            }
+        }
 
         binding.apply {
             subsamplingView.setOnClickListener { photoClicked() }
@@ -262,6 +269,7 @@ class PhotoFragment : ViewPagerFragment() {
 
     override fun onPause() {
         super.onPause()
+        mMotion?.stop()
         activity?.window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         storeStateVariables()
     }
@@ -353,6 +361,7 @@ class PhotoFragment : ViewPagerFragment() {
     override fun setMenuVisibility(menuVisible: Boolean) {
         super.setMenuVisibility(menuVisible)
         mIsFragmentVisible = menuVisible
+        mMotion?.visibleNow = menuVisible
         if (mWasInit) {
             val isNotAnimatedContent =
                 !mMedium.isGIF() && !mMedium.isApng() && !mMedium.isAvif() && !mMedium.isWebP()
@@ -951,6 +960,7 @@ class PhotoFragment : ViewPagerFragment() {
 
     override fun fullscreenToggled(isFullscreen: Boolean) {
         this.mIsFullscreen = isFullscreen
+        mMotion?.setFullscreen(isFullscreen)
         binding.apply {
             photoDetails.apply {
                 if (mStoredShowExtendedDetails && isVisible() && context != null && resources != null) {

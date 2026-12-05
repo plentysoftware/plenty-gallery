@@ -5,6 +5,7 @@ gradlePlugins-agp = "9.5.1"
 commons = "7.1.3"
 room = "2.8.4"
 glide = "5.0.7"
+media3 = "1.10.1"
 animationAndroid = "3.0.5"
 app-build-compileSDKVersion = "36"
 app-build-targetSDK = "36"
@@ -16,7 +17,12 @@ app-build-kotlinJVMTarget = "17"
 fossify-commons = { module = "org.fossify:commons", version.ref = "commons" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version = "1.11.0" }
 androidx-lifecycle-runtime = { module = "androidx.lifecycle:lifecycle-runtime", version = "2.10.0" }
-androidx-media3-exoplayer = { module = "androidx.media3:media3-exoplayer", version = "1.10.1" }
+androidx-media3-exoplayer = { module = "androidx.media3:media3-exoplayer", version.ref = "media3" }
+androidx-media3-transformer = { module = "androidx.media3:media3-transformer", version.ref = "media3" }
+androidx-media3-effect = { module = "androidx.media3:media3-effect", version.ref = "media3" }
+androidx-media3-common = { module = "androidx.media3:media3-common", version.ref = "media3" }
+# FFmpeg's decoders for Media3 (H.264, HEVC, VP8, VP9, AV1 and AC-3, E-AC-3, DTS, TrueHD, FLAC, Opus... audio), GPL-3.0
+nextlib-media3ext = { module = "io.github.anilbeesetti:nextlib-media3ext", version = "1.10.1-0.13.0" }
 androidx-swiperefreshlayout = { module = "androidx.swiperefreshlayout:swiperefreshlayout", version = "1.2.0" }
 androidx-constraintlayout = { module = "androidx.constraintlayout:constraintlayout", version = "2.2.2" }
 androidx-print = { module = "androidx.print:print", version = "1.1.0" }
