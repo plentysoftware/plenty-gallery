@@ -522,11 +522,14 @@ class HomeActivity : SimpleActivity() {
     /** One photo in the grid: square, softly rounded, a tick when picked, a heart for favourites, a video's length. */
     inner class Tile(c: Context) : FrameLayout(c) {
         private val img = ImageView(c).apply { scaleType = ImageView.ScaleType.CENTER_CROP }
+        // white on a dark pill, so it reads on any photo (WCAG 2.2: at least 4.5 to 1)
         private val badge = TextView(c).apply {
             textSize = 11f
             setTextColor(0xFFFFFFFF.toInt())
-            setShadowLayer(4f, 0f, 1f, 0xAA000000.toInt())
-            setPadding(Plenty.dp(c, 6), 0, Plenty.dp(c, 6), Plenty.dp(c, 4))
+            setTypeface(typeface, Typeface.BOLD)
+            background = PlentyUi.rounded(c, 0xB3000000.toInt(), 8)
+            setPadding(Plenty.dp(c, 6), Plenty.dp(c, 1), Plenty.dp(c, 6), Plenty.dp(c, 1))
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
         }
         private val heart = ImageView(c).apply { setImageResource(R.drawable.pg_ic_heart_filled); imageTintList = android.content.res.ColorStateList.valueOf(0xFFFFFFFF.toInt()) }
         private val tick = ImageView(c).apply { setImageResource(org.fossify.commons.R.drawable.ic_check_circle_vector) }
@@ -538,7 +541,7 @@ class HomeActivity : SimpleActivity() {
             img.background = PlentyUi.rounded(c, PlentyTheme.mix(getProperTextColor(), getProperBackgroundColor(), 0.9f), 6)
             img.clipToOutline = true
             addView(img, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
-            addView(badge, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.BOTTOM or Gravity.END))
+            addView(badge, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.BOTTOM or Gravity.END).apply { setMargins(0, 0, Plenty.dp(c, 5), Plenty.dp(c, 5)) })
             addView(heart, LayoutParams(Plenty.dp(c, 16), Plenty.dp(c, 16), Gravity.BOTTOM or Gravity.START).apply { setMargins(Plenty.dp(c, 6), 0, 0, Plenty.dp(c, 6)) })
             addView(tick, LayoutParams(Plenty.dp(c, 24), Plenty.dp(c, 24), Gravity.TOP or Gravity.END).apply { setMargins(0, Plenty.dp(c, 6), Plenty.dp(c, 6), 0) })
             isClickable = true
@@ -549,10 +552,27 @@ class HomeActivity : SimpleActivity() {
 
         override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) = super.onMeasure(widthMeasureSpec, widthMeasureSpec)
 
+        private var pickingNow = false
+        private var pickedNow = false
+
+        // while picking, a screen reader hears a tick box (picked or not); otherwise a button that opens it
+        override fun onInitializeAccessibilityNodeInfo(info: android.view.accessibility.AccessibilityNodeInfo) {
+            super.onInitializeAccessibilityNodeInfo(info)
+            if (pickingNow) {
+                info.className = android.widget.CheckBox::class.java.name
+                info.isCheckable = true
+                info.isChecked = pickedNow
+            } else info.className = android.widget.Button::class.java.name
+            info.addAction(android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_LONG_CLICK, getString(R.string.pg_pick)))
+        }
+
         fun bind(medium: Medium, isPicked: Boolean, isFav: Boolean, picking: Boolean) {
             m = medium
             thumb(img, medium, resources.displayMetrics.widthPixels / prefs.columns)
-            badge.text = if (medium.isVideo() && medium.videoDuration > 0) Plenty.duration(medium.videoDuration) else if (medium.isVideo()) "▶" else if (medium.isGIF()) "GIF" else ""
+            badge.text = if (medium.isVideo() && medium.videoDuration > 0) Plenty.duration(medium.videoDuration) else if (medium.isVideo()) "▶" else if (medium.isGIF()) "GIF" else if (medium.path.substringBeforeLast('.').lowercase() in livePairs) getString(R.string.pg_live) else ""
+            badge.visibility = if (badge.text.isEmpty()) View.GONE else View.VISIBLE
+            pickingNow = picking
+            pickedNow = isPicked
             heart.visibility = if (isFav) View.VISIBLE else View.GONE
             tick.visibility = if (picking) View.VISIBLE else View.GONE
             tick.alpha = if (isPicked) 1f else 0.45f
@@ -561,6 +581,9 @@ class HomeActivity : SimpleActivity() {
             img.scaleY = if (isPicked) 0.86f else 1f
             contentDescription = listOfNotNull(
                 getString(if (medium.isVideo()) R.string.pg_video else R.string.pg_photo),
+                if (medium.isVideo() && medium.videoDuration > 0) Plenty.duration(medium.videoDuration) else null,
+                if (medium.isGIF()) "GIF" else null,
+                if (medium.path.substringBeforeLast('.').lowercase() in livePairs) getString(R.string.pg_live) else null,
                 Plenty.dayTitle(context, Plenty.whenTaken(medium)),
                 if (isFav) getString(R.string.pg_favourite) else null,
                 if (isPicked) getString(R.string.pg_selected) else null,

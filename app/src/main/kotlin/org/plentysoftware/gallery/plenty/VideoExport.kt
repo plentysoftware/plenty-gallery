@@ -49,7 +49,7 @@ class VideoExport(
         val video = ArrayList<Effect>()
         // Media3 turns anticlockwise; a turn here is clockwise
         if (edit.turns % 4 != 0) video.add(ScaleAndRotateTransformation.Builder().setRotationDegrees(360f - 90f * (edit.turns % 4)).build())
-        textLayer?.let { video.add(OverlayEffect(ImmutableList.of(BitmapOverlay.createStaticBitmapOverlay(it)))) }
+        textLayer?.let { video.add(OverlayEffect(ImmutableList.of<androidx.media3.effect.TextureOverlay>(BitmapOverlay.createStaticBitmapOverlay(it)))) }
         val edited = EditedMediaItem.Builder(item)
             .setRemoveAudio(edit.mute)
             .setEffects(Effects(ImmutableList.of(), ImmutableList.copyOf(video)))
