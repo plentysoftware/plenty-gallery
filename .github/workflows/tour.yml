@@ -6,7 +6,7 @@ name: Tour
 on:
   workflow_dispatch:
   push:
-    branches: [dev, main]
+    branches: [dev]
     paths-ignore: ['**.md', 'docs/**']
 concurrency:
   group: tour-${{ github.ref }}
