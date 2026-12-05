@@ -159,6 +159,8 @@ class PhotoFragment : ViewPagerFragment() {
         if (mMedium.isImage() && !mMedium.path.startsWith("content://")) {
             mMotion = org.plentysoftware.gallery.plenty.MotionOverlay(context, mMedium.path).also {
                 binding.root.addView(it, android.widget.RelativeLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+                // the photo you opened is already showing: it plays as soon as its video is found
+                it.visibleNow = mIsFragmentVisible || isMenuVisible
             }
         }
 
