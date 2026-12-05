@@ -96,6 +96,18 @@
         </activity>
 
         <activity
+            android:name=".plenty.PlentyVideoEditActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="false"
+            android:label="@string/pg_video_edit"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".plenty.BinActivity"
+            android:exported="false"
+            android:label="@string/pg_recycle_bin" />
+
+        <activity
             android:name=".activities.MainActivity"
             android:configChanges="orientation"
             android:exported="true"

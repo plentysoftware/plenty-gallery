@@ -29,6 +29,21 @@ object Saver {
         "webm" -> "video/webm"
         "3gp" -> "video/3gpp"
         "mkv" -> "video/x-matroska"
+        "m4v" -> "video/x-m4v"
+        "avi" -> "video/x-msvideo"
+        "mpg", "mpeg", "mpe", "m2v", "vob" -> "video/mpeg"
+        "mts", "m2ts" -> "video/mp2t"
+        "flv", "f4v" -> "video/x-flv"
+        "ogv" -> "video/ogg"
+        "3g2" -> "video/3gpp2"
+        "3gpp" -> "video/3gpp"
+        "apng" -> "image/apng"
+        "jxl" -> "image/jxl"
+        "bmp" -> "image/bmp"
+        "svg" -> "image/svg+xml"
+        "heics", "hif" -> "image/heic"
+        "jfif", "jpe" -> "image/jpeg"
+        "arw", "cr2", "cr3", "nef", "nrw", "orf", "raf", "rw2", "pef", "srw" -> "image/x-raw"
         else -> "application/octet-stream"
     }
 
@@ -49,7 +64,12 @@ object Saver {
             }
             val collection = if (video) MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY) else MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
             val cr = context.contentResolver
-            val uri = cr.insert(collection, values) ?: return null
+            // Android refuses a kind it doesn't know (a camera RAW, say): then it fails here, not with a crash
+            val uri = try {
+                cr.insert(collection, values)
+            } catch (_: Exception) {
+                null
+            } ?: return null
             try {
                 cr.openOutputStream(uri)?.use { input.copyTo(it, 256 * 1024) } ?: throw java.io.IOException("no output")
                 cr.update(uri, ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }, null, null)

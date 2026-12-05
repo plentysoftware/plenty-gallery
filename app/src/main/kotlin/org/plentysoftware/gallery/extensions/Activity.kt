@@ -100,8 +100,10 @@ fun Activity.openEditor(path: String, forceChooser: Boolean = false) {
     val newPath = path.removePrefix("file://")
     // Plenty Gallery's own editor, unless "Edit with" asked for another app
     if (!forceChooser && newPath.startsWith("/")) {
+        // videos have their own editor (trim, turn, mute, text, save a frame)
+        val video = org.plentysoftware.gallery.plenty.Formats.isVideo(newPath)
         startActivity(
-            Intent(this, org.plentysoftware.gallery.plenty.PlentyEditActivity::class.java)
+            Intent(this, if (video) org.plentysoftware.gallery.plenty.PlentyVideoEditActivity::class.java else org.plentysoftware.gallery.plenty.PlentyEditActivity::class.java)
                 .setData(android.net.Uri.fromFile(java.io.File(newPath)))
                 .putExtra(org.plentysoftware.gallery.helpers.PATH, newPath)
         )
