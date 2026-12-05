@@ -446,6 +446,10 @@ class PlentyEditActivity : SimpleActivity() {
         stage.addView(markup, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
         stage.addView(cropper, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
         root.addView(stage, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f).apply { setMargins(dp(8), dp(4), dp(8), dp(8)) })
+        // drawing, cropping and moving text near the screen's edges isn't taken as Android's back gesture
+        stage.addOnLayoutChangeListener { v, _, _, _, _, _, _, _, _ ->
+            ViewCompat.setSystemGestureExclusionRects(v, listOf(Rect(0, 0, v.width, v.height)))
+        }
 
         // the tool's own controls, then the tools
         panel = LinearLayout(this).apply {
