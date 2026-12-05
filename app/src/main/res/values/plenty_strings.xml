@@ -17,7 +17,7 @@
     <string name="pg_colour">Colour</string>
     <string name="pg_columns">Photos across</string>
     <string name="pg_compare">Hold to see the original</string>
-    <string name="pg_credits">Plenty Gallery is built on Fossify Gallery (GPL-3.0) and the Plenty apps\' shared code, with the Android Image Cropper and photo filters libraries. Its editor does what Image Toolbox does best, written again for Plenty. Thank you to everyone who works on them.</string>
+    <string name="pg_credits">Plenty Gallery is built on Fossify Gallery (GPL-3.0) and the Plenty apps\' shared code. Videos play and are edited with AndroidX Media3, and FFmpeg\'s decoders come through NextLib (GPL-3.0). Cropping is the Android Image Cropper, filters are the photo filters library, and the editor does what Image Toolbox does best, written again for Plenty. Thank you to everyone who works on them.</string>
     <string name="pg_crop_cleared_marks">Markup is cleared when the crop changes</string>
     <string name="pg_delete">Delete</string>
     <string name="pg_delete_bin_info">They go to the recycle bin for 30 days, and you can put them back from there.</string>
@@ -60,7 +60,6 @@
     <string name="pg_m_highlighter">Highlighter</string>
     <string name="pg_m_pen">Pen</string>
     <string name="pg_m_text">Text</string>
-    <string name="pg_markup_hint">Draw on the photo. Blur hides number plates and faces; the eraser takes away the mark you touch.</string>
     <string name="pg_memory_x">%1$s: %2$d photos</string>
     <string name="pg_more">More</string>
     <string name="pg_n_photos_from_gallery">Photos from Plenty Gallery (%1$d)</string>
@@ -89,8 +88,6 @@
     <string name="pg_refresh">Look again for new photos</string>
     <string name="pg_removed_favourites">Taken out of Favourites</string>
     <string name="pg_reset">Start again</string>
-    <string name="pg_s_all_options">Every viewing option</string>
-    <string name="pg_s_all_options_info">Slideshows, gestures, the viewer\'s buttons, and more</string>
     <string name="pg_s_autoplay">Play videos when they open</string>
     <string name="pg_s_black_background">Black behind photos</string>
     <string name="pg_s_edit_copy">Save a copy</string>
@@ -98,11 +95,11 @@
     <string name="pg_s_edit_save">When you save an edit</string>
     <string name="pg_s_edit_save_info">A copy keeps the original as it was, beside it (or in Pictures › Plenty Gallery › Edited).</string>
     <string name="pg_s_editing">Editing</string>
-    <string name="pg_s_editing_desc">How edits are saved</string>
+    <string name="pg_s_editing_desc">How edited photos and videos are saved</string>
     <string name="pg_s_exclude">Left out folders</string>
     <string name="pg_s_exclude_info">Folders Plenty Gallery doesn\'t show (other apps still do)</string>
     <string name="pg_s_folders">Folders and albums</string>
-    <string name="pg_s_folders_desc">Which folders show, and the recycle bin</string>
+    <string name="pg_s_folders_desc">Which folders show, moving files, and the recycle bin</string>
     <string name="pg_s_hidden">Hidden folders</string>
     <string name="pg_s_hidden_info">Hidden from every gallery app, with a .nomedia file</string>
     <string name="pg_s_include">Extra folders</string>
@@ -111,14 +108,13 @@
     <string name="pg_s_max_brightness">Full brightness for photos</string>
     <string name="pg_s_memories">Memories</string>
     <string name="pg_s_memories_info">Photos from this day in earlier years, at the top of Photos</string>
-    <string name="pg_s_open_bin">Open the recycle bin</string>
     <string name="pg_s_show_hidden">Show hidden folders</string>
     <string name="pg_s_show_hidden_info">Folders with a .nomedia file in them, shown here too</string>
     <string name="pg_s_use_bin">Use the recycle bin</string>
     <string name="pg_s_use_bin_info">Deleted photos wait 30 days before they\'re gone for good</string>
     <string name="pg_s_viewer">Viewing a photo</string>
     <string name="pg_s_viewing">Viewing photos</string>
-    <string name="pg_s_viewing_desc">Photos, memories and the viewer</string>
+    <string name="pg_s_viewing_desc">The photo grid, memories, and looking at a photo</string>
     <string name="pg_save">Save</string>
     <string name="pg_saved_copy">Saved as a copy</string>
     <string name="pg_search">Search photos and albums</string>
@@ -127,7 +123,7 @@
     <string name="pg_sending">Sending</string>
     <string name="pg_sending_n">Sending %1$d of %2$d…</string>
     <string name="pg_settings">Settings</string>
-    <string name="pg_settings_desc">Folders, viewing, editing and sharing</string>
+    <string name="pg_settings_desc">Viewing, videos, editing, folders and sharing</string>
     <string name="pg_share">Share</string>
     <string name="pg_share_apps">Another app</string>
     <string name="pg_share_apps_info">Messages, email, a cloud…</string>
@@ -149,7 +145,6 @@
     <string name="pg_tab_adjust">Adjust</string>
     <string name="pg_tab_crop">Crop</string>
     <string name="pg_tab_filters">Filters</string>
-    <string name="pg_tab_markup">Markup</string>
     <string name="pg_text_hint">What should it say?</string>
     <string name="pg_thanks">Thanks</string>
     <string name="pg_today">Today</string>
