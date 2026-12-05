@@ -1,16 +1,15 @@
 # tour: success
 
-- commit: b398998edf1d5159fb12ed5fede745082af99763
+- commit: 8659b4726fc2b4a52334e9c8793040bb5ebcfacf
 - ref: dev
-- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/47519686427
-- time: 2026-12-05T12:46:35Z
+- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/47521742368
+- time: 2026-12-05T13:07:41Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/extensions/Context.kt:1258:49 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
 w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/extensions/Context.kt:1259:30 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
 w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/extensions/Context.kt:1286:24 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
 w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/extensions/Context.kt:1413:59 'enum entry WEBP: Bitmap.CompressFormat' is deprecated. Deprecated in Java.
@@ -57,7 +56,7 @@ w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/or
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796473707910.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796475063802.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-gallery/plenty-gallery/build/reports/problems/problems-report.html
 
@@ -67,33 +66,33 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 4m 40s
+BUILD SUCCESSFUL in 3m 43s
 66 actionable tasks: 66 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-- pushed 16 sample files to /sdcard/DCIM/Camera
+- pushed 16 sample files to /storage/emulated/0/DCIM/Camera
 
 ## The viewer
 
-- anim.gif: still (WRONG)
-- anim.webp: still (WRONG)
-- anim.apng: still (WRONG)
+- anim.gif: moving (right)
+- anim.webp: moving (right)
+- anim.apng: moving (right)
 - photo.jpg: still (right)
-- clip_silent.mp4: does NOT play by itself, does NOT loop
-- talk.mp4: does NOT play
-- hevc_ac3.mkv: does NOT play
-- vp9_opus.webm: does NOT play
-- av1.mp4: does NOT play
-- mpeg4_mp3.avi: does NOT play
-- mpeg2.mpg: does NOT play
-- camcorder.mts: does NOT play
+- clip_silent.mp4: plays by itself, loops
+- talk.mp4: plays
+- hevc_ac3.mkv: plays
+- vp9_opus.webm: plays
+- av1.mp4: plays
+- mpeg4_mp3.avi: plays
+- mpeg2.mpg: does NOT play — shows: Unsupported format. · 00:00 · 00:00 · mpeg2.mpg · Properties · Hide · More options · Toggle favorite · Edit · Share · Delete
+- camcorder.mts: plays
 
 ## Live photos
 
-- PXL_20261205_motion.MP.jpg: Live button shown, did not play when opened
+- PXL_20261205_motion.MP.jpg: Live button shown, played when opened
   - tapping Live: plays
 - SAMSUNG_motion.jpg: Live button shown, did not play when opened
   - tapping Live: plays
-- IMG_0001.JPG: Live button shown, did not play when opened
+- IMG_0001.JPG: Live button shown, played when opened
   - tapping Live: plays
 
 ## The photo editor
@@ -103,14 +102,15 @@ Consider enabling configuration cache to speed up this build: https://docs.gradl
 - Adjust: opened
 - Filters: opened
 - Draw: opened
+- Draw › Eraser: used
 - Text: opened
-- Text: added
+- Text: typed (shows Plenty Gallery)
 - Save: a copy was made (photo_edited.jpg)
 
 ## The video editor
 
-- Text: opened
-- Save: NOT made in 90 seconds
+- Trim: opened
+- video editor › Save: **crashed**
 
 ## Settings
 
@@ -121,7 +121,7 @@ Consider enabling configuration cache to speed up this build: https://docs.gradl
 - Plenty Connect: opened
 - Your data: opened
 - Help: opened
-- About Plenty Gallery: **missing**
+- About: opened
 - Advanced: gone (its rows are in Your data)
 - Send feedback: offers email and GitHub
 
@@ -129,5 +129,5 @@ Consider enabling configuration cache to speed up this build: https://docs.gradl
 
 - the deleted photo is in the bin with its days left
 - Put back: done
-18 problems
+6 problems
 ```
