@@ -24,7 +24,8 @@ sys.argv = ["screens.py", APK, OUT]
 import screens as S  # noqa: E402
 
 PKG = S.PKG
-CAM = "/sdcard/DCIM/Camera"
+# the real path (Gallery knows photos by it; /sdcard is only a link to it)
+CAM = "/storage/emulated/0/DCIM/Camera"
 problems = S.problems
 
 
@@ -198,16 +199,25 @@ def editor_checks():
             add = S.find("Add text", clickable_only=True)
             if add is not None:
                 S.tap(add)
-                time.sleep(1.5)
-                S.shell("input keyevent KEYCODE_MOVE_END")
-                S.shell("input text 'Plenty%sGallery'")
-                time.sleep(1)
-                S.shot("editor: Text › writing")
+                time.sleep(2)
+                S.shot("editor: Text › added")
+                field = next((n for n in S.nodes(S.dump()) if n.get("package") == PKG and n.get("class") == "android.widget.EditText"), None)
+                if field is None:
+                    problems.append("Add text didn't show a box to type in")
+                else:
+                    S.tap(field)
+                    S.shell("input keyevent KEYCODE_MOVE_END")
+                    for _ in range(12):
+                        S.shell("input keyevent KEYCODE_DEL")
+                    S.shell("input text 'Plenty%sGallery'")
+                    time.sleep(1)
+                    S.shot("editor: Text › writing")
+                    texts = " ".join(visible_texts())
+                    note(f"- Text: typed ({'shows Plenty Gallery' if 'Plenty Gallery' in texts else 'typing did NOT show'})")
                 done = S.find("Done", clickable_only=True)
                 if done is not None:
                     S.tap(done)
                 S.shot("editor: Text › done")
-                note("- Text: added")
             else:
                 problems.append("Text has no Add text button")
             check_crash("editor › Text")
@@ -303,7 +313,7 @@ def settings_checks():
     S.shell(f"am start -a android.intent.action.APPLICATION_PREFERENCES -p {PKG}")
     time.sleep(2.5)
     S.shot("settings")
-    for page in ("Viewing photos", "Videos and live photos", "Editing", "Folders and albums", "Plenty Connect", "Your data", "Help", "About Plenty Gallery"):
+    for page in ("Viewing photos", "Videos and live photos", "Editing", "Folders and albums", "Plenty Connect", "Your data", "Help", "About"):
         n = S.find_scrolling(page)
         if n is None:
             problems.append(f"Settings has no {page}")
