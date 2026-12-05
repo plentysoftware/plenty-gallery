@@ -973,6 +973,12 @@ class RangeBar(
         }
     }
 
+    // the handles sit near the screen's edges: a drag there moves them, not Android's back gesture
+    override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
+        super.onLayout(changed, left, top, right, bottom)
+        ViewCompat.setSystemGestureExclusionRects(this, listOf(android.graphics.Rect(0, 0, width, height)))
+    }
+
     private fun xOf(ms: Long) = handleW + (width - 2 * handleW) * (ms / max(1f, duration.toFloat()))
     private fun msOf(x: Float) = (((x - handleW) / max(1f, width - 2 * handleW)) * duration).toLong().coerceIn(0L, duration)
 
