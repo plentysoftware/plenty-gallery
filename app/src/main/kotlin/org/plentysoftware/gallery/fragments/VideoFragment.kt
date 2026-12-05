@@ -130,6 +130,12 @@ class VideoFragment : ViewPagerFragment(), TextureView.SurfaceTextureListener,
     private var mOriginalPlaybackSpeed = 1f
     private var mIsLongPressActive = false
     private var mHasAudio = true
+    /** A short clip with no sound (most "GIFs" are): plays on its own and loops, like a GIF (Plenty). */
+    private var mIsClip = false
+
+    private fun loops() = (mConfig.loopVideos || mIsClip) && listener?.isSlideShowActive() == false
+
+    private fun autoplays() = mConfig.autoplayVideos || mIsClip
 
     private val mTouchHoldRunnable = Runnable {
         mView.parent.requestDisallowInterceptTouchEvent(true)
@@ -349,7 +355,7 @@ class VideoFragment : ViewPagerFragment(), TextureView.SurfaceTextureListener,
                     })
 
                 videoSurface.onGlobalLayout {
-                    if (mIsFragmentVisible && mConfig.autoplayVideos && !mConfig.gestureVideoPlayer) {
+                    if (mIsFragmentVisible && autoplays() && !mConfig.gestureVideoPlayer) {
                         playVideo()
                     }
                 }
@@ -404,7 +410,7 @@ class VideoFragment : ViewPagerFragment(), TextureView.SurfaceTextureListener,
         }
 
         mIsFragmentVisible = menuVisible
-        val shouldPlayVideo = mWasFragmentInit && menuVisible && mConfig.autoplayVideos && !mConfig.gestureVideoPlayer
+        val shouldPlayVideo = mWasFragmentInit && menuVisible && autoplays() && !mConfig.gestureVideoPlayer
         if (shouldPlayVideo) playVideo()
     }
 
@@ -511,13 +517,13 @@ class VideoFragment : ViewPagerFragment(), TextureView.SurfaceTextureListener,
             .setPrioritizeTimeOverSizeThresholds(true)
             .build()
 
-        mExoPlayer = ExoPlayer.Builder(requireContext())
+        mExoPlayer = ExoPlayer.Builder(requireContext(), org.plentysoftware.gallery.plenty.Formats.renderers(requireContext()))
             .setMediaSourceFactory(DefaultMediaSourceFactory(requireContext()))
             .setSeekParameters(SeekParameters.EXACT)
             .setLoadControl(loadControl)
             .build()
             .apply {
-                if (mConfig.loopVideos && listener?.isSlideShowActive() == false) {
+                if (loops()) {
                     repeatMode = Player.REPEAT_MODE_ONE
                 }
                 setPlaybackSpeed(mConfig.playbackSpeed)
@@ -586,6 +592,11 @@ class VideoFragment : ViewPagerFragment(), TextureView.SurfaceTextureListener,
                 super.onTracksChanged(tracks)
                 mHasAudio = tracks.containsType(C.TRACK_TYPE_AUDIO)
                 updatePlayerMuteState()
+                val d = mExoPlayer?.duration ?: 0L
+                if (!mIsClip && d > 0 && org.plentysoftware.gallery.plenty.Formats.isClip(d, mHasAudio)) {
+                    mIsClip = true
+                    if (loops()) mExoPlayer?.repeatMode = Player.REPEAT_MODE_ONE
+                }
             }
         })
     }
@@ -816,7 +827,7 @@ class VideoFragment : ViewPagerFragment(), TextureView.SurfaceTextureListener,
             restoreLastVideoSavedPosition()
         }
 
-        if (!wasEnded || !mConfig.loopVideos) {
+        if (!wasEnded || !loops()) {
             mPlayPauseButton.setImageResource(org.fossify.commons.R.drawable.ic_pause_outline_vector)
         }
 
@@ -871,10 +882,16 @@ class VideoFragment : ViewPagerFragment(), TextureView.SurfaceTextureListener,
     private fun setupVideoDuration() {
         ensureBackgroundThread {
             mDuration = context?.getDuration(mMedium.path)?.times(1000L)?.coerceAtLeast(0L) ?: 0L
+            val clip = context?.let { org.plentysoftware.gallery.plenty.Motion.isSilentClip(it, mMedium.path) } ?: false
 
             activity?.runOnUiThread {
                 setupTimeHolder()
                 setPosition(0)
+                if (clip && !mIsClip) {
+                    mIsClip = true
+                    if (loops()) mExoPlayer?.repeatMode = Player.REPEAT_MODE_ONE
+                    if (mWasFragmentInit && mIsFragmentVisible && !mIsPlaying && !mConfig.gestureVideoPlayer) playVideo()
+                }
             }
         }
     }
@@ -885,7 +902,7 @@ class VideoFragment : ViewPagerFragment(), TextureView.SurfaceTextureListener,
             setupTimeHolder()
             setPosition(mCurrTime)
 
-            if (mIsFragmentVisible && (mConfig.autoplayVideos)) {
+            if (mIsFragmentVisible && autoplays()) {
                 playVideo()
             }
         }
@@ -914,7 +931,7 @@ class VideoFragment : ViewPagerFragment(), TextureView.SurfaceTextureListener,
         }
 
         mCurrTime = mExoPlayer!!.duration
-        if (listener?.videoEnded() == false && mConfig.loopVideos) {
+        if (listener?.videoEnded() == false && loops()) {
             playVideo()
         } else {
             mSeekBar.progress = mSeekBar.max

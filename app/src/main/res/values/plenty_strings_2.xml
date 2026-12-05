@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plenty Gallery's own words, added in 0.2.0 -->
+<resources>
+    <string name="pg_live">Live</string>
+    <string name="pg_live_play">Play the live photo</string>
+</resources>

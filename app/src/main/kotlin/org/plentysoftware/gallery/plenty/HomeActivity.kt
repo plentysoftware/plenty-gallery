@@ -75,6 +75,8 @@ class HomeActivity : SimpleActivity() {
     private val prefs by lazy { PlentyPrefs(this) }
     private var tab = PHOTOS
     private var all: List<Medium> = emptyList()
+    /** iPhone live photos' videos, by their photo's path without its extension (lower case). */
+    private var livePairs: Map<String, Medium> = emptyMap()
     private var favourites: Set<String> = emptySet()
     private var query = ""
     private var kind = "all"
@@ -212,7 +214,15 @@ class HomeActivity : SimpleActivity() {
     }
 
     private fun shown(media: List<Medium>) {
-        all = media.filter { !it.path.startsWith(recycleBinPath) }.sortedByDescending { Plenty.whenTaken(it) }
+        val kept = media.filter { !it.path.startsWith(recycleBinPath) }
+        // an iPhone live photo's video plays with its photo, so it isn't shown on its own as well
+        val paths = kept.mapTo(HashSet()) { it.path.lowercase() }
+        livePairs = if (prefs.hideLiveVideos) kept.filter { m ->
+            m.isVideo() && m.path.endsWith(".mov", true) && m.size < 60_000_000L &&
+                listOf(".heic", ".jpg", ".jpeg").any { paths.contains(m.path.substring(0, m.path.length - 4).lowercase() + it) }
+        }.associateBy { it.path.substring(0, it.path.length - 4).lowercase() } else emptyMap()
+        val hidden = livePairs.values.mapTo(HashSet()) { it.path }
+        all = kept.filter { it.path !in hidden }.sortedByDescending { Plenty.whenTaken(it) }
         ensureBackgroundThread {
             val fav = getFavoritePaths().toSet()
             runOnUiThread {
@@ -386,9 +396,11 @@ class HomeActivity : SimpleActivity() {
     private fun delete() {
         val paths = ArrayList(picked)
         if (paths.isEmpty()) return
+        // a live photo's video goes with it
+        picked.forEach { p -> livePairs[p.substringBeforeLast('.').lowercase()]?.let { if (it.path !in paths) paths.add(it.path) } }
         val toBin = config.useRecycleBin
         val ask = if (toBin) R.plurals.pg_delete_bin_q else R.plurals.pg_delete_q
-        PlentyDialogs.show(this, resources.getQuantityString(ask, paths.size, paths.size), getString(if (toBin) R.string.pg_delete_bin_info else R.string.pg_delete_info),
+        PlentyDialogs.show(this, resources.getQuantityString(ask, picked.size, picked.size), getString(if (toBin) R.string.pg_delete_bin_info else R.string.pg_delete_info),
             getString(R.string.pg_delete), {
                 val saf = paths.firstOrNull { needsStupidWritePermissions(it) } ?: paths.first()
                 handleSAFDialog(saf) { ok ->
@@ -671,22 +683,58 @@ object Plenty {
     }
 }
 
-/** Plenty Gallery's own settings (Fossify's are in its config). */
+/**
+ * Plenty Gallery's own settings. They live in the same settings file as everything else (named plenty_gallery_…), so a
+ * settings file, Move your data and Plenty Connect take them along with the rest; Fossify's own are in its config.
+ */
 class PlentyPrefs(c: Context) {
-    private val p = c.getSharedPreferences("plenty_gallery", Context.MODE_PRIVATE)
+    private val p = c.getSharedPreferences("Prefs", Context.MODE_PRIVATE)
+
+    init {
+        // before 0.2.0 they had a file of their own: moved over once
+        val old = c.getSharedPreferences("plenty_gallery", Context.MODE_PRIVATE)
+        if (!p.getBoolean(MOVED, false)) {
+            val e = p.edit()
+            if (old.contains("columns")) e.putInt(COLUMNS, old.getInt("columns", 4))
+            if (old.contains("edit_copy")) e.putBoolean(EDIT_COPY, old.getBoolean("edit_copy", true))
+            if (old.contains("memories")) e.putBoolean(MEMORIES, old.getBoolean("memories", true))
+            if (old.contains("strip_location")) e.putBoolean(STRIP_LOCATION, old.getBoolean("strip_location", true))
+            e.putBoolean(MOVED, true).apply()
+        }
+    }
+
     var columns: Int
-        get() = p.getInt("columns", 4).coerceIn(2, 6)
-        set(v) = p.edit().putInt("columns", v).apply()
+        get() = p.getInt(COLUMNS, 4).coerceIn(2, 6)
+        set(v) = p.edit().putInt(COLUMNS, v.coerceIn(2, 6)).apply()
     /** Edits: a new copy beside the original (true), or the original changed. */
     var editCopy: Boolean
-        get() = p.getBoolean("edit_copy", true)
-        set(v) = p.edit().putBoolean("edit_copy", v).apply()
+        get() = p.getBoolean(EDIT_COPY, true)
+        set(v) = p.edit().putBoolean(EDIT_COPY, v).apply()
     var memories: Boolean
-        get() = p.getBoolean("memories", true)
-        set(v) = p.edit().putBoolean("memories", v).apply()
+        get() = p.getBoolean(MEMORIES, true)
+        set(v) = p.edit().putBoolean(MEMORIES, v).apply()
     var stripLocation: Boolean
-        get() = p.getBoolean("strip_location", true)
-        set(v) = p.edit().putBoolean("strip_location", v).apply()
+        get() = p.getBoolean(STRIP_LOCATION, true)
+        set(v) = p.edit().putBoolean(STRIP_LOCATION, v).apply()
+    /** Live photos play once, without sound, when you open them. */
+    var livePhotos: Boolean
+        get() = p.getBoolean(LIVE, true)
+        set(v) = p.edit().putBoolean(LIVE, v).apply()
+    /** An iPhone live photo's video (IMG_1234.MOV beside IMG_1234.HEIC) is kept out of Photos: it plays with the photo. */
+    var hideLiveVideos: Boolean
+        get() = p.getBoolean(HIDE_LIVE_VIDEOS, true)
+        set(v) = p.edit().putBoolean(HIDE_LIVE_VIDEOS, v).apply()
+
+    companion object {
+        const val COLUMNS = "plenty_gallery_columns"
+        const val EDIT_COPY = "plenty_gallery_edit_copy"
+        const val MEMORIES = "plenty_gallery_memories"
+        const val STRIP_LOCATION = "plenty_gallery_strip_location"
+        const val LIVE = "plenty_gallery_live_photos"
+        const val HIDE_LIVE_VIDEOS = "plenty_gallery_hide_live_videos"
+        // "was_" keeps it on this phone (never in a settings file or synced)
+        private const val MOVED = "was_plenty_gallery_prefs_moved"
+    }
 }
 
 /** The albums: each folder with photos in it, newest first, after Favourites and the recycle bin. */

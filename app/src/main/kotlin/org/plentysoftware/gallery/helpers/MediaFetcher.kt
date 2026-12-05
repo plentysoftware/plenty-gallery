@@ -179,7 +179,7 @@ class MediaFetcher(val context: Context) {
     private fun getSelectionQuery(filterMedia: Int): String {
         val query = StringBuilder()
         if (filterMedia and TYPE_IMAGES != 0) {
-            photoExtensions.forEach {
+            org.plentysoftware.gallery.plenty.Formats.photo.forEach {
                 query.append("${Images.Media.DATA} LIKE ? OR ")
             }
         }
@@ -190,7 +190,7 @@ class MediaFetcher(val context: Context) {
         }
 
         if (filterMedia and TYPE_VIDEOS != 0) {
-            videoExtensions.forEach {
+            org.plentysoftware.gallery.plenty.Formats.video.forEach {
                 query.append("${Images.Media.DATA} LIKE ? OR ")
             }
         }
@@ -200,7 +200,7 @@ class MediaFetcher(val context: Context) {
         }
 
         if (filterMedia and TYPE_RAWS != 0) {
-            rawExtensions.forEach {
+            org.plentysoftware.gallery.plenty.Formats.raw.forEach {
                 query.append("${Images.Media.DATA} LIKE ? OR ")
             }
         }
@@ -215,7 +215,7 @@ class MediaFetcher(val context: Context) {
     private fun getSelectionArgsQuery(filterMedia: Int): ArrayList<String> {
         val args = ArrayList<String>()
         if (filterMedia and TYPE_IMAGES != 0) {
-            photoExtensions.forEach {
+            org.plentysoftware.gallery.plenty.Formats.photo.forEach {
                 args.add("%$it")
             }
         }
@@ -226,7 +226,7 @@ class MediaFetcher(val context: Context) {
         }
 
         if (filterMedia and TYPE_VIDEOS != 0) {
-            videoExtensions.forEach {
+            org.plentysoftware.gallery.plenty.Formats.video.forEach {
                 args.add("%$it")
             }
         }
@@ -236,7 +236,7 @@ class MediaFetcher(val context: Context) {
         }
 
         if (filterMedia and TYPE_RAWS != 0) {
-            rawExtensions.forEach {
+            org.plentysoftware.gallery.plenty.Formats.raw.forEach {
                 args.add("%$it")
             }
         }
@@ -318,10 +318,10 @@ class MediaFetcher(val context: Context) {
 
             var path = file.absolutePath
             var isPortrait = false
-            val isImage = path.isImageFast()
-            val isVideo = if (isImage) false else path.isVideoFast()
+            val isImage = path.let { org.plentysoftware.gallery.plenty.Formats.isPhoto(it) }
+            val isVideo = if (isImage) false else path.let { org.plentysoftware.gallery.plenty.Formats.isVideo(it) }
             val isGif = if (isImage || isVideo) false else path.isGif()
-            val isRaw = if (isImage || isVideo || isGif) false else path.isRawFast()
+            val isRaw = if (isImage || isVideo || isGif) false else path.let { org.plentysoftware.gallery.plenty.Formats.isRaw(it) }
             val isSvg = if (isImage || isVideo || isGif || isRaw) false else path.isSvg()
 
             if (!isImage && !isVideo && !isGif && !isRaw && !isSvg) {
@@ -467,10 +467,10 @@ class MediaFetcher(val context: Context) {
                 }
 
                 val isPortrait = false
-                val isImage = path.isImageFast()
-                val isVideo = if (isImage) false else path.isVideoFast()
+                val isImage = path.let { org.plentysoftware.gallery.plenty.Formats.isPhoto(it) }
+                val isVideo = if (isImage) false else path.let { org.plentysoftware.gallery.plenty.Formats.isVideo(it) }
                 val isGif = if (isImage || isVideo) false else path.isGif()
-                val isRaw = if (isImage || isVideo || isGif) false else path.isRawFast()
+                val isRaw = if (isImage || isVideo || isGif) false else path.let { org.plentysoftware.gallery.plenty.Formats.isRaw(it) }
                 val isSvg = if (isImage || isVideo || isGif || isRaw) false else path.isSvg()
 
                 if (!isImage && !isVideo && !isGif && !isRaw && !isSvg) {
@@ -554,10 +554,10 @@ class MediaFetcher(val context: Context) {
             }
 
             val filename = file.name ?: continue
-            val isImage = filename.isImageFast()
-            val isVideo = if (isImage) false else filename.isVideoFast()
+            val isImage = filename.let { org.plentysoftware.gallery.plenty.Formats.isPhoto(it) }
+            val isVideo = if (isImage) false else filename.let { org.plentysoftware.gallery.plenty.Formats.isVideo(it) }
             val isGif = if (isImage || isVideo) false else filename.isGif()
-            val isRaw = if (isImage || isVideo || isGif) false else filename.isRawFast()
+            val isRaw = if (isImage || isVideo || isGif) false else filename.let { org.plentysoftware.gallery.plenty.Formats.isRaw(it) }
             val isSvg = if (isImage || isVideo || isGif || isRaw) false else filename.isSvg()
 
             if (!isImage && !isVideo && !isGif && !isRaw && !isSvg)
