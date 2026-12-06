@@ -414,6 +414,11 @@ class ViewPagerActivity : BaseViewerActivity(), ViewPager.OnPageChangeListener, 
     }
 
     private fun initViewPager(savedPath: String) {
+        // Plenty: another app's link or path never opens Gallery's own files (the bin opens from Gallery itself)
+        if (!org.plentysoftware.gallery.plenty.Inbound.check(this)) {
+            finish()
+            return
+        }
         val uri = intent.data
         if (uri != null) {
             mPath = savedPath.ifEmpty { getDataColumn(uri).orEmpty() }
@@ -435,7 +440,7 @@ class ViewPagerActivity : BaseViewerActivity(), ViewPager.OnPageChangeListener, 
             mPath = intent.extras!!.getString(REAL_FILE_PATH)!!
         }
 
-        if (mPath.isEmpty()) {
+        if (mPath.isEmpty() || !org.plentysoftware.gallery.plenty.Inbound.pathOk(this, mPath)) {
             toast(org.fossify.commons.R.string.unknown_error_occurred)
             finish()
             return
@@ -882,7 +887,7 @@ class ViewPagerActivity : BaseViewerActivity(), ViewPager.OnPageChangeListener, 
             val path = medium.path
             val drawable = resources.getDrawable(R.drawable.shortcut_image).mutate()
             getShortcutImage(path, drawable) {
-                val intent = Intent(this, ViewPagerActivity::class.java).apply {
+                val intent = org.plentysoftware.security.PlentyInside.mark(Intent(this, ViewPagerActivity::class.java)).apply {
                     putExtra(PATH, path)
                     putExtra(SHOW_ALL, config.showAll)
                     putExtra(SHOW_FAVORITES, path == FAVORITES)

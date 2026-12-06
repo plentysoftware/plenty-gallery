@@ -184,6 +184,11 @@ class EditActivity : BaseCropActivity() {
     }
 
     private fun initEditActivity() {
+        // Plenty: another app's link, path or save-to link never points at Gallery's own files
+        if (!org.plentysoftware.gallery.plenty.Inbound.check(this)) {
+            finish()
+            return
+        }
         if (intent.data == null) {
             toast(R.string.invalid_image_path)
             finish()
@@ -210,6 +215,11 @@ class EditActivity : BaseCropActivity() {
             (getRealPathFromURI(uri!!))?.apply {
                 uri = Uri.fromFile(File(this))
             }
+        }
+
+        if (uri?.scheme == "file" && !org.plentysoftware.gallery.plenty.Inbound.pathOk(this, uri?.path)) {
+            finish()
+            return
         }
 
         saveUri = when {

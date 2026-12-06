@@ -23,7 +23,7 @@ import org.plentysoftware.share.PlentyLan
 import org.plentysoftware.share.SendOnce
 import org.plentysoftware.theme.PlentyTheme
 import org.plentysoftware.ui.PlentyUi
-import org.plentysoftware.ui.showPlenty
+import org.plentysoftware.ui.PlentyAlertBuilder
 import java.io.File
 import java.util.zip.CRC32
 import java.util.zip.ZipEntry
@@ -97,7 +97,9 @@ object ShareSheet {
                         addView(PlentyUi.avatar(a, if (id.isEmpty()) "∗" else name, null, 48, ring = if (on) PlentyTheme.buttonColor(a) else 0))
                         addView(PlentyUi.text(a, name, 0.8f, bold = on).apply { gravity = Gravity.CENTER; maxLines = 1 })
                         contentDescription = name + if (on) ", " + a.getString(R.string.pg_selected) else ""
+                        isSelected = on
                         isClickable = true
+                        isFocusable = true
                         setOnClickListener {
                             if (id.isEmpty()) picked.clear() else if (!picked.remove(id)) picked.add(id)
                             draw()
@@ -139,15 +141,15 @@ object ShareSheet {
         box.addView(strip, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(12) })
         box.addView(PlentyUi.text(a, a.getString(R.string.pg_full_quality), 0.8f).apply { alpha = 0.7f; setPadding(dp(4), dp(2), 0, 0) })
 
-        dialog = AlertDialog.Builder(a)
+        dialog = PlentyAlertBuilder(a)
             .setTitle(a.resources.getQuantityString(R.plurals.pg_share_n, paths.size, paths.size))
             .setView(ScrollView(a).apply { addView(box) })
             .setNegativeButton(org.fossify.commons.R.string.cancel, null)
-            .showPlenty(a)
+            .show()
     }
 
     private fun sendFamily(a: Activity, paths: List<String>, to: List<String>, strip: Boolean) {
-        val progress = AlertDialog.Builder(a).setTitle(R.string.pg_sending).setMessage(a.getString(R.string.pg_sending_n, 0, paths.size)).setCancelable(false).showPlenty(a)
+        val progress = PlentyAlertBuilder(a).setTitle(R.string.pg_sending).setMessage(a.getString(R.string.pg_sending_n, 0, paths.size)).setCancelable(false).show()
         ensureBackgroundThread {
             val out = PhotoShares.send(a, paths, to, strip) { done, total ->
                 a.runOnUiThread { progress.setMessage(a.getString(R.string.pg_sending_n, done, total)) }
@@ -204,10 +206,10 @@ object ShareSheet {
                     addView(ImageView(a).apply { setImageBitmap(qr); adjustViewBounds = true; contentDescription = a.getString(R.string.pg_qr_desc) })
                     addView(PlentyUi.text(a, a.getString(R.string.pg_nearby_hint), 0.9f).apply { setPadding(0, pad / 2, 0, 0) })
                 }
-                AlertDialog.Builder(a).setTitle(R.string.pg_share_qr).setView(box)
+                PlentyAlertBuilder(a).setTitle(R.string.pg_share_qr).setView(box)
                     .setPositiveButton(org.fossify.commons.R.string.plenty_done, null)
                     .setOnDismissListener { sender.stop() }
-                    .showPlenty(a)
+                    .show()
             }
         }
     }

@@ -1,0 +1,24 @@
+name: Screens
+# The shared screen check (plentysoftware/plenty-apps .github/workflows/screens.yml): first open, every tab, and every
+# settings page and button, on a normal phone (light and dark) and with the largest text. Screenshots and a report go
+# to the ci-results branch ("screens", "screens-large-text"; "screens-<branch>" and "screens-<branch>-large-text" for
+# the round's work branches p1-.../p2-...). Runs on every push to main and those branches, or start it by hand.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'p1-*', 'p2-*']
+    paths-ignore: ['**.md', 'docs/**']
+concurrency:
+  group: screens-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  screens:
+    uses: plentysoftware/plenty-apps/.github/workflows/screens.yml@main
+    with:
+      build: ':app:assembleFossDebug'
+      apk: 'app/build/outputs/apk/foss/debug'
+      dir: '.'
+      variants: '["normal", "large-text"]'
+      name: ${{ github.ref_name == 'main' && 'screens' || format('screens-{0}', github.ref_name) }}

@@ -174,6 +174,11 @@ open class PhotoVideoActivity : BaseViewerActivity(), ViewPagerFragment.Fragment
             return
         }
 
+        // Plenty: another app's link never opens Gallery's own files
+        if (!org.plentysoftware.gallery.plenty.Inbound.check(this)) {
+            finish()
+            return
+        }
         mUri = intent.data ?: return
         val uri = mUri.toString()
         if (uri.startsWith("content:/") && uri.contains("/storage/") && !intent.getBooleanExtra(IS_IN_RECYCLE_BIN, false)) {

@@ -43,8 +43,11 @@ object GallerySync {
 
     private fun prefs(c: Context) = c.getSharedPreferences("plenty_gallery_sync", Context.MODE_PRIVATE)
 
-    /** A setting changed here: sent at the next sync (a few seconds from now if joined). */
-    fun changed(c: Context) = org.plentysoftware.connect.ConnectSync.soon(c)
+    /** A setting changed here: sent at the next sync (a few seconds from now if joined, or to a paired phone). */
+    fun changed(c: Context) {
+        org.plentysoftware.connect.ConnectSync.soon(c)
+        org.plentysoftware.sync.PlentySync.soon(c)
+    }
 
     /** Same settings, same number: whether this phone's settings are what the server already has. */
     private fun hashOf(c: Context) = settingsToSend(c).toString().hashCode()

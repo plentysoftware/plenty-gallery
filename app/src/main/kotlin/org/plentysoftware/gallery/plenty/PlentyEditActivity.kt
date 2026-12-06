@@ -127,8 +127,17 @@ class PlentyEditActivity : SimpleActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // another app's link or path never opens (or overwrites) Gallery's own files
+        if (!Inbound.check(this)) {
+            finish()
+            return
+        }
         uri = intent.data
         path = intent.getStringExtra(PATH) ?: uri?.takeIf { it.scheme == "file" }?.path ?: uri?.let { realPath(it) }
+        if (!Inbound.pathOk(this, path)) {
+            finish()
+            return
+        }
         if (uri == null && path != null) uri = Uri.fromFile(File(path!!))
         if (uri == null) {
             toast(org.fossify.commons.R.string.unknown_error_occurred)
@@ -989,8 +998,9 @@ class PlentyEditActivity : SimpleActivity() {
             setText(m.text)
             setSelection(text.length)
             setTextColor(INK)
-            setHintTextColor(MUTED)
             hint = getString(R.string.pg_text_hint)
+            // at least 4.5 to 1 against the box (WCAG 2.2 AA)
+            PlentyUi.readableHint(this, CHIP)
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
             maxLines = 3
             imeOptions = EditorInfo.IME_ACTION_DONE

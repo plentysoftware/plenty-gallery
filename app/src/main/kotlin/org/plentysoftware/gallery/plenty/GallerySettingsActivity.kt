@@ -1,14 +1,8 @@
 package org.plentysoftware.gallery.plenty
 
-import android.app.Activity
 import android.content.Intent
-import android.net.Uri
-import android.os.Build
 import android.os.Bundle
-import org.fossify.commons.extensions.toast
-import org.fossify.commons.helpers.ensureBackgroundThread
 import org.plentysoftware.connect.Connect
-import org.plentysoftware.gallery.BuildConfig
 import org.plentysoftware.gallery.R
 import org.plentysoftware.gallery.activities.ExcludedFoldersActivity
 import org.plentysoftware.gallery.activities.HiddenFoldersActivity
@@ -19,15 +13,12 @@ import org.plentysoftware.gallery.helpers.ROTATE_BY_ASPECT_RATIO
 import org.plentysoftware.gallery.helpers.ROTATE_BY_DEVICE_ROTATION
 import org.plentysoftware.gallery.helpers.ROTATE_BY_SYSTEM_SETTING
 import org.plentysoftware.settings.ConnectPage
-import org.plentysoftware.settings.PlentySettingsFile
+import org.plentysoftware.settings.PlentyPermissions
 import org.plentysoftware.settings.PlentySettingsScreen
 import org.plentysoftware.settings.SettingsPage
 import org.plentysoftware.settings.SettingsRow
 import org.plentysoftware.settings.SettingsSection
 import org.plentysoftware.settings.SharedPages
-import org.plentysoftware.ui.PlentyChoice
-import org.plentysoftware.ui.PlentyDialogs
-import org.plentysoftware.ui.choose
 
 /**
  * Plenty Gallery's settings: the same pages, names and order as every Plenty app, with Gallery's own first, each in
@@ -57,61 +48,83 @@ class GallerySettingsActivity : SimpleActivity() {
         EDITING -> editing()
         FOLDERS -> folders()
         NOTIFY -> notify()
-        DATA -> yourData()
+        // Your data with Gallery's own note (Plenty Connect keeps only its settings); an old link to Advanced opens it too
+        SharedPages.YOUR_DATA, SharedPages.ADVANCED, OLD_DATA -> SharedPages.yourData(this, note = s(R.string.pg_data_note), description = s(R.string.pg_data_desc))
+        SharedPages.PRIVACY -> SharedPages.privacy(this, { screen.draw() }, listOf(SettingsSection(s(R.string.pg_privacy_title), listOf(SettingsRow.Note(s(R.string.pg_privacy))))))
         HELP -> help()
-        ABOUT -> about()
         ConnectPage.ID -> connect()
         else -> SharedPages.shared(this, id) { screen.draw() }
     }
 
     private fun main(): SettingsPage {
         SharedPages.issuesUrl = "$REPO/issues"
-        val page = SharedPages.main(
+        SharedPages.makeItYoursExtras = { c -> GalleryWidgets.sections(c) }
+        return SharedPages.main(
             context = this,
             icon = R.drawable.pg_ic_photos,
             description = s(R.string.pg_settings_desc),
             appSections = listOf(
                 SettingsSection(
                     s(R.string.pg_gallery), listOf(
-                        SettingsRow.Page(s(R.string.pg_s_viewing), R.drawable.pg_ic_photos, VIEWING, summary = { resources.getQuantityString(R.plurals.pg_n_across, prefs.columns, prefs.columns) }),
-                        SettingsRow.Page(s(R.string.pg_s_videos), R.drawable.pg_ic_video, VIDEOS, summary = { s(if (prefs.livePhotos) R.string.pg_s_videos_live_on else R.string.pg_s_videos_live_off) }),
-                        SettingsRow.Page(s(R.string.pg_s_editing), R.drawable.pg_ic_edit, EDITING, summary = { s(if (prefs.editCopy) R.string.pg_s_edit_copy else R.string.pg_s_edit_original) }),
-                        SettingsRow.Page(s(R.string.pg_s_folders), R.drawable.pg_ic_albums, FOLDERS, summary = {
-                            val n = config.excludedFolders.size
-                            if (n == 0) null else resources.getQuantityString(R.plurals.pg_n_left_out, n, n)
-                        }),
-                        SettingsRow.Action(s(R.string.pg_s_hidden), s(R.string.pg_s_hidden_info), icon = org.fossify.commons.R.drawable.plenty_ic_lock) { a ->
+                        SettingsRow.Page(s(R.string.pg_s_viewing), R.drawable.pg_ic_photos, VIEWING),
+                        SettingsRow.Page(s(R.string.pg_s_videos), R.drawable.pg_ic_video, VIDEOS),
+                        SettingsRow.Page(s(R.string.pg_s_editing), R.drawable.pg_ic_edit, EDITING),
+                        SettingsRow.Page(s(R.string.pg_s_folders), R.drawable.pg_ic_albums, FOLDERS),
+                        SettingsRow.Action(s(R.string.pg_s_hidden), icon = org.fossify.commons.R.drawable.plenty_ic_lock) { a ->
                             a.startActivity(Intent(a, HiddenFoldersActivity::class.java))
                         },
                     )
                 ),
             ),
-            notificationRows = listOf(
-                SettingsRow.Page(s(R.string.pg_notification_settings), org.fossify.commons.R.drawable.plenty_ic_bell, NOTIFY),
+            notificationsPage = NOTIFY,
+            permissions = permissions(),
+            helpUrl = "$REPO#help",
+            helpPage = HELP,
+            about = SharedPages.AboutInfo(
+                sourceUrl = REPO,
+                whatsNewUrl = "$REPO/releases",
+                credits = listOf(
+                    "Fossify Gallery" to "https://github.com/FossifyOrg/Gallery",
+                    "AndroidX Media3" to "https://developer.android.com/media/media3",
+                    "NextLib (FFmpeg)" to "https://github.com/anilbeesetti/nextlib",
+                    "Android Image Cropper" to "https://github.com/CanHub/Android-Image-Cropper",
+                    "Image Toolbox" to "https://github.com/T8RIN/ImageToolbox",
+                ),
+                extra = listOf(
+                    SettingsRow.Action(s(R.string.pg_privacy_policy)) { a -> SharedPages.openLink(a, org.plentysoftware.welcome.PlentyWelcome.PRIVACY_URL) },
+                ),
             ),
-            notifications = false,
-            dataPage = DATA,
-            helpUrl = "$REPO#readme",
-            aboutPage = ABOUT,
             openBin = { a -> a.startActivity(Intent(a, BinActivity::class.java)) },
         )
-        // Help is a page in the app, Send feedback asks how (email or GitHub), and the settings file lives in Your
-        // data (Advanced had nothing else in it). Workarounds until the shared code does these for every app (asked
-        // of the Plenty Connect chat, 5 Dec 2026): then pass helpPage and drop this.
-        val help = s(org.fossify.commons.R.string.plenty_help)
-        val feedback = s(org.fossify.commons.R.string.plenty_send_feedback)
-        val advanced = s(org.fossify.commons.R.string.plenty_advanced)
-        val sections = page.sections.map { sec ->
-            SettingsSection(sec.label, sec.rows.mapNotNull { row ->
-                when (row.title) {
-                    help -> SettingsRow.Page(help, org.fossify.commons.R.drawable.plenty_ic_help, HELP)
-                    feedback -> SettingsRow.Action(feedback, icon = org.fossify.commons.R.drawable.plenty_ic_feedback) { a -> Feedback.ask(a) }
-                    advanced -> if (row is SettingsRow.Page) null else row
-                    else -> row
+    }
+
+    /**
+     * The Permissions page: what the manifest asks for, in Gallery's words, and the two Gallery needs that Android
+     * keeps elsewhere: where photos were taken, and changing photos without asking each time.
+     */
+    private fun permissions(): List<PlentyPermissions.Need> {
+        PlentyPermissions.why = mapOf(
+            PlentyPermissions.PHOTOS to s(R.string.pg_perm_photos_why),
+            PlentyPermissions.ALL_FILES to s(R.string.pg_perm_all_files_why),
+            PlentyPermissions.NOTIFICATIONS to s(R.string.pg_perm_notifications_why),
+        )
+        val out = ArrayList(PlentyPermissions.declared(this))
+        if (android.os.Build.VERSION.SDK_INT >= 29) out.add(
+            PlentyPermissions.runtime(this, "media_location", listOf(android.Manifest.permission.ACCESS_MEDIA_LOCATION), s(R.string.pg_perm_location), s(R.string.pg_perm_location_why))
+        )
+        if (android.os.Build.VERSION.SDK_INT >= 31) out.add(
+            PlentyPermissions.Need(
+                "manage_media", s(R.string.pg_perm_manage_media), s(R.string.pg_perm_manage_media_why),
+                { c -> android.provider.MediaStore.canManageMedia(c) },
+            ) { a ->
+                try {
+                    a.startActivity(Intent(android.provider.Settings.ACTION_REQUEST_MANAGE_MEDIA, android.net.Uri.fromParts("package", a.packageName, null)))
+                } catch (_: Exception) {
+                    SharedPages.openAppDetails(a)
                 }
-            })
-        }
-        return SettingsPage(page.id, page.title, page.icon, page.description, sections, page.shape)
+            }
+        )
+        return out
     }
 
     // ---------------------------------------------------------------------------------------------- Gallery's own
@@ -211,76 +224,33 @@ class GallerySettingsActivity : SimpleActivity() {
         )
     )
 
-    private fun notify() = SettingsPage(
-        NOTIFY, s(R.string.pg_notification_settings), org.fossify.commons.R.drawable.plenty_ic_bell, s(R.string.pg_notify_desc), listOf(
-            SettingsSection(
-                null, listOf(
-                    SettingsRow.Note(s(if (Connect.client(this).isJoined) R.string.pg_notify_note else R.string.pg_notify_note_not_joined)),
-                    SettingsRow.Action(s(R.string.pg_android_notifications), s(R.string.pg_android_notifications_info), icon = org.fossify.commons.R.drawable.plenty_ic_bell) { a ->
-                        SharedPages.openNotificationSettings(a)
-                    },
-                )
-            ),
-        )
+    /** Notifications: what Gallery tells you about (photos from your family), then Android's settings for it. */
+    private fun notify() = SharedPages.notifications(
+        this, NOTIFY, s(R.string.pg_notify_desc), listOf(
+            SettingsSection(null, listOf(SettingsRow.Note(s(if (Connect.client(this).isJoined) R.string.pg_notify_note else R.string.pg_notify_note_not_joined)))),
+        ),
     )
 
     // ---------------------------------------------------------------------------------------------- Plenty Connect and your data
 
-    /** The shared Plenty Connect page, with what it does (and doesn't do) for Plenty Gallery at the top. */
-    private fun connect(): SettingsPage {
-        val page = ConnectPage.page(
-            activity = this,
-            kinds = listOf(PhotoShares.KIND to s(R.string.pg_sync_kind), GallerySync.SETTINGS to s(R.string.pg_sync_settings_kind)),
-            syncNow = {
-                toast(org.fossify.commons.R.string.plenty_connect_syncing)
-                PhotoShares.maybeSync(this, force = true) { problem ->
-                    ensureBackgroundThread {
-                        val settings = GallerySync.syncOnce(this, force = true)
-                        runOnUiThread {
-                            toast(problem ?: settings ?: s(org.fossify.commons.R.string.plenty_connect_sync_done))
-                            if (!isDestroyed) screen.draw()
-                        }
-                    }
-                }
-            },
-            redraw = { screen.draw() },
-        )
-        val note = SettingsSection(s(R.string.pg_connect_label), listOf(SettingsRow.Note(s(R.string.pg_connect_note))))
-        return SettingsPage(page.id, page.title, page.icon, s(R.string.pg_connect_desc), listOf(note) + page.sections, page.shape)
-    }
-
     /**
-     * Your data: what it's for in Plenty Gallery (photos are just files on the phone), moving it (the shared rows), then
-     * the settings file and what's kept on this phone.
+     * The shared Plenty Connect page, with what it does (and doesn't do) for Plenty Gallery: it never backs up photos,
+     * it only sends the ones you share to your family, and keeps your look and settings. Sync now runs the sync the
+     * app registered with ConnectSync (photos sent to you, then your settings) and shows how it went.
      */
-    private fun yourData() = SettingsPage(
-        DATA, s(org.fossify.commons.R.string.plenty_your_data), org.fossify.commons.R.drawable.plenty_ic_data, s(R.string.pg_data_desc), listOf(
-            SettingsSection(null, listOf(SettingsRow.Note(s(R.string.pg_data_note))) + SharedPages.moveSection(this).rows.filter { it !is SettingsRow.Note }),
-            SettingsSection(
-                s(org.fossify.commons.R.string.plenty_settings_file_label), listOf(
-                    SettingsRow.Action(title = s(org.fossify.commons.R.string.plenty_export_settings), info = s(org.fossify.commons.R.string.plenty_export_settings_info), icon = org.fossify.commons.R.drawable.plenty_ic_backup) { a ->
-                        PlentySettingsFile.export(a)
-                    },
-                    SettingsRow.Action(title = s(org.fossify.commons.R.string.plenty_import_settings), info = s(org.fossify.commons.R.string.plenty_import_settings_info), icon = org.fossify.commons.R.drawable.plenty_ic_import) { a ->
-                        PlentySettingsFile.import(a)
-                    },
-                )
-            ),
-            SettingsSection(
-                s(org.fossify.commons.R.string.plenty_storage_label), listOf(
-                    SettingsRow.Action(title = s(org.fossify.commons.R.string.plenty_whats_stored), info = s(org.fossify.commons.R.string.plenty_whats_stored_info)) { a ->
-                        PlentySettingsFile.showStored(a)
-                    },
-                    SettingsRow.Action(title = s(org.fossify.commons.R.string.plenty_reset_settings), info = s(org.fossify.commons.R.string.plenty_reset_settings_info), danger = true) { a ->
-                        PlentySettingsFile.reset(a)
-                    },
-                )
-            ),
-        ),
+    private fun connect(): SettingsPage = ConnectPage.page(
+        activity = this,
+        kinds = listOf(PhotoShares.KIND to s(R.string.pg_sync_kind), GallerySync.SETTINGS to s(R.string.pg_sync_settings_kind)),
+        // only if the shared Sync now can't start this time: a sync a few seconds from now
+        syncNow = { org.plentysoftware.connect.ConnectSync.soon(this) },
+        redraw = { screen.draw() },
+        description = s(R.string.pg_connect_desc),
+        note = s(R.string.pg_connect_note),
     )
 
-    // ---------------------------------------------------------------------------------------------- help and about
+    // ---------------------------------------------------------------------------------------------- help
 
+    /** Help: questions and answers, then Send feedback (email or GitHub, the shared one) and the README. */
     private fun help() = SettingsPage(
         HELP, s(org.fossify.commons.R.string.plenty_help), org.fossify.commons.R.drawable.plenty_ic_help, s(R.string.pg_help_desc), listOf(
             SettingsSection(s(R.string.pg_help_photos_q), listOf(SettingsRow.Note(s(R.string.pg_help_photos_a)))),
@@ -294,36 +264,12 @@ class GallerySettingsActivity : SimpleActivity() {
             SettingsSection(
                 s(R.string.pg_help_more_q), listOf(
                     SettingsRow.Note(s(R.string.pg_help_more_a)),
-                    SettingsRow.Action(s(org.fossify.commons.R.string.plenty_send_feedback), icon = org.fossify.commons.R.drawable.plenty_ic_feedback) { a -> Feedback.ask(a) },
-                    SettingsRow.Action(s(R.string.pg_help_readme), icon = org.fossify.commons.R.drawable.plenty_ic_help) { a -> link(a, "$REPO#readme") },
+                    SettingsRow.Action(s(org.fossify.commons.R.string.plenty_send_feedback), icon = org.fossify.commons.R.drawable.plenty_ic_feedback) { a -> SharedPages.sendFeedback(a) },
+                    SettingsRow.Action(s(R.string.pg_help_readme), icon = org.fossify.commons.R.drawable.plenty_ic_help) { a -> SharedPages.openLink(a, "$REPO#readme") },
                 )
             ),
         )
     )
-
-    private fun about() = SettingsPage(
-        ABOUT, s(R.string.pg_about), org.fossify.commons.R.drawable.plenty_ic_about, s(R.string.pg_about_desc), listOf(
-            SettingsSection(
-                null, listOf(
-                    SettingsRow.Action(s(R.string.pg_version), value = { BuildConfig.VERSION_NAME }) {},
-                    SettingsRow.Action(s(R.string.pg_whats_new)) { link(it, "$REPO/releases/tag/v${BuildConfig.VERSION_NAME}") },
-                    SettingsRow.Action(s(R.string.pg_made_by), value = { "Plenty Software" }) { link(it, "https://apps.plentysoftware.org") },
-                    SettingsRow.Action(s(R.string.pg_licence), value = { "GPL-3.0" }) { link(it, "$REPO/blob/main/LICENSE") },
-                    SettingsRow.Action(s(R.string.pg_source_code), value = { REPO.removePrefix("https://") }) { link(it, REPO) },
-                    SettingsRow.Action(s(R.string.pg_privacy_policy)) { link(it, org.plentysoftware.welcome.PlentyWelcome.PRIVACY_URL) },
-                )
-            ),
-            SettingsSection(s(R.string.pg_thanks), listOf(SettingsRow.Note(s(R.string.pg_credits)))),
-            SettingsSection(s(R.string.pg_privacy_title), listOf(SettingsRow.Note(s(R.string.pg_privacy)))),
-        )
-    )
-
-    private fun link(activity: Activity, url: String) {
-        try {
-            activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
-        } catch (_: Exception) {
-        }
-    }
 
     companion object {
         const val VIEWING = "viewing"
@@ -331,46 +277,31 @@ class GallerySettingsActivity : SimpleActivity() {
         const val EDITING = "editing"
         const val FOLDERS = "folders"
         const val NOTIFY = "notify"
-        const val DATA = "gallery_data"
+        /** Gallery's own Your data page before 0.20.0: an old link opens the shared one. */
+        const val OLD_DATA = "gallery_data"
         const val HELP = "help"
-        const val ABOUT = "about"
         const val REPO = "https://github.com/plentysoftware/plenty-gallery"
     }
 }
 
-/** Send feedback: an email (what most people have) or a GitHub issue (for people with an account). */
-object Feedback {
-    const val EMAIL = "support@plentysoftware.org"
+/** Make it yours › Widgets: the folder widget, put on the home screen from here (or from the home screen's own list). */
+object GalleryWidgets {
+    fun sections(c: android.content.Context): List<SettingsSection> = listOf(
+        SettingsSection(
+            c.getString(R.string.pg_widgets), listOf(
+                SettingsRow.Action(c.getString(R.string.pg_widget_add), c.getString(R.string.pg_widget_add_info), icon = R.drawable.pg_ic_albums) { a -> add(a) },
+            )
+        )
+    )
 
-    fun ask(a: Activity) {
-        PlentyDialogs.choose(a, a.getString(org.fossify.commons.R.string.plenty_send_feedback), a.getString(R.string.pg_feedback_how), listOf(
-            PlentyChoice(a.getString(R.string.pg_feedback_email), EMAIL) { email(a) },
-            PlentyChoice(a.getString(R.string.pg_feedback_github), a.getString(R.string.pg_feedback_github_info)) {
-                try {
-                    a.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(GallerySettingsActivity.REPO + "/issues/new")))
-                } catch (_: Exception) {
-                    a.toast(org.fossify.commons.R.string.no_app_found)
-                }
-            },
-        ))
-    }
-
-    /** What helps with a problem: which version, which phone, which Android. Nothing else is added. */
-    fun details() = "Plenty Gallery ${BuildConfig.VERSION_NAME} · ${Build.MANUFACTURER} ${Build.MODEL} · Android ${Build.VERSION.RELEASE}"
-
-    private fun email(a: Activity) {
-        val i = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:")).apply {
-            putExtra(Intent.EXTRA_EMAIL, arrayOf(EMAIL))
-            putExtra(Intent.EXTRA_SUBJECT, a.getString(R.string.pg_feedback_subject, BuildConfig.VERSION_NAME))
-            putExtra(Intent.EXTRA_TEXT, "\n\n\n— " + details())
-        }
-        try {
-            a.startActivity(i)
+    private fun add(a: android.app.Activity) {
+        val manager = android.appwidget.AppWidgetManager.getInstance(a)
+        val provider = android.content.ComponentName(a, org.plentysoftware.gallery.helpers.MyWidgetProvider::class.java)
+        val asked = try {
+            manager.isRequestPinAppWidgetSupported && manager.requestPinAppWidget(provider, null, null)
         } catch (_: Exception) {
-            // no email app: the address, ready to paste
-            val cm = a.getSystemService(android.content.ClipboardManager::class.java)
-            cm?.setPrimaryClip(android.content.ClipData.newPlainText(EMAIL, EMAIL))
-            PlentyDialogs.show(a, a.getString(R.string.pg_feedback_no_app), a.getString(R.string.pg_feedback_no_app_info, EMAIL), a.getString(org.fossify.commons.R.string.ok), {})
+            false
         }
+        if (!asked) org.plentysoftware.ui.PlentyDialogs.show(a, a.getString(R.string.pg_widget_add), a.getString(R.string.pg_widget_by_hand), a.getString(org.fossify.commons.R.string.plenty_got_it), {})
     }
 }

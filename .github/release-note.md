@@ -1,12 +1,14 @@
-Plenty Gallery 0.2.0 plays nearly anything, edits videos, and has a reworked photo editor.
+Plenty Gallery 0.20.0 is the first beta. It joins the rest of the Plenty Apps family on 0.20.0, with the same settings, the same look, and a new way to keep your phones the same.
 
-- **Plays nearly anything**: FFmpeg's decoders join the phone's own, so videos in HEVC, VP9 and AV1, with AC-3, E-AC-3, DTS, Opus or FLAC sound, play even when the phone can't decode them. More kinds of file show too: camcorder MTS and M2TS, MPEG, FLV, Ogg, and Fujifilm, Pentax and Samsung RAW.
-- **GIFs and live photos**: short videos with no sound (most "GIFs" from keyboards and websites) play by themselves and loop. Live photos from Pixel, Samsung and iPhone play when they open, with a Live button to play them again with sound. An iPhone's live video shows as part of its photo, not on its own.
-- **Photo editor, reworked**: five tools along the bottom: Crop (now with straighten, flip upside down and more shapes), Adjust (Auto, and new brightness, vibrance, sharpen, clarity and grain, in Light, Colour, Detail and Effects), Filters with a strength, Draw (a line, and an eraser you rub over what you drew), and Text on its own (fonts, colours, shadow, outline or a box behind it; drag to move, pinch to size).
-- **Video editor**: trim, turn, mute, put text on it, and save any moment as a photo. Saved as a new video beside the original.
-- **Recycle bin**: a Plenty one, with the days each thing has left, Put back, Delete for good and Empty. Things over 30 days old are now deleted by themselves, as promised.
-- **Sharing from the viewer** goes through the Plenty share sheet (your family, a QR code, or another app).
-- **Settings**: Gallery's own pages in a logical order (Viewing photos, Videos and live photos, Editing, Folders and albums), with more of the viewer's options brought in. Help is in the app, Send feedback asks whether to email or use GitHub, the settings file is in Your data (no more Advanced), and the Plenty Connect page says plainly what it does here: sends photos to your family and keeps your look and settings, never backs up your photos.
-- **Accessibility**: the editors' buttons are at least 48dp, picked tools and colours are read out as selected, the trim bar works with a screen reader, and the grid's badges read on any photo.
+- **Your other phone**: Settings › Plenty Connect › Other ways to sync keeps your favourites and settings the same on your other phone. Pair the two phones once with a QR code and they keep each other up to date over your Wi-Fi, encrypted, no server needed. Or keep them in step through a folder. Your photos themselves never go this way: only the ones you share.
+- **Settings in the same order as every Plenty app**: Plenty Connect first, then Your data, Backups and the Recycle bin, Gallery's own pages, Notifications, Permissions, Make it yours, Privacy and security, then Help and About. Settings is now the cog at the top right, so the bottom bar has Photos, Albums and Favourites.
+- **Permissions in one place**: each one Plenty Gallery uses, what it's for, and whether it's allowed, with a tap to allow it. This includes where photos were taken and changing photos without Android asking each time.
+- **Your data**: choose what to export and what to bring back with tick boxes, and move everything to a new phone. Gallery's own note says plainly that your photos are files in your phone's folders and are never backed up by the app.
+- **Widgets** are under Make it yours: add a folder widget to your home screen from there.
+- **Send feedback** asks how: email us, or report it on GitHub if you have an account.
+- **Recycle bin**: the first time you delete something, Plenty Gallery says where it went and for how long. Empty bin is on the bin's top bar, like every Plenty app. Emptying the bin now removes only what's in it (before, it could also clear what Plenty Gallery keeps for Plenty Connect and its own recycle bin list). Putting a photo back no longer leaves a hidden copy taking up space.
+- **More kinds of file in every Plenty app**: the extra video, RAW and photo kinds Plenty Gallery added in 0.2.0 are now shared, so Plenty Files and the share sheet know them too.
+- **Safer**: other apps can no longer get Plenty Gallery to open, edit or save over its own private files through a link, and the settings screen can only be opened at its start from outside the app.
+- **Easier to read and use**: the text box hints in the photo and video editors are easier to read, menus are the same rounded card as every Plenty app, and the last photos are never hidden under the bottom bar.
 
-Needs Plenty Connect 0.15.0 or newer for sending photos.
+To send photos to your family you need Plenty Connect 0.15.0 or newer. Update your Plenty Connect server to 0.20.0 too: it's the version this beta is checked against, and phones that joined before Plenty Connect 0.2.0 must join again.
