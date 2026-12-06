@@ -12,7 +12,7 @@ Fossify Gallery with the Plenty look: folders and albums, editor (photos and vid
 
 - The hidden-folder lock (protection, hash, type), temporary and path keys are `phoneOnly` in the shared Prefs file (before, only GallerySync's own filter kept them off the server; Move and phone sync carried them).
 - A refused settings record gives the server's reason.
-- Shared code 807f0c0; Screens and Household run on p3-* branches.
+- Shared code 807f0c0; Screens (now all six variants, not only normal and large text) and Household run on p3-* branches.
 
 ## Held (waiting for Declan's go)
 
