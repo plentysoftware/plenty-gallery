@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plenty Gallery 0.20.0: the shared settings pages, permissions, widgets, the recycle bin and phone-to-phone sync -->
+<resources>
+    <!-- Settings › Permissions, in Gallery's words -->
+    <string name="pg_perm_photos_why">To show your photos and videos, and to edit, move and delete them when you ask.</string>
+    <string name="pg_perm_all_files_why">Lets Plenty Gallery edit, move and delete photos in any folder without asking each time, and find photos outside the usual folders.</string>
+    <string name="pg_perm_notifications_why">To tell you when someone in your family sends you photos.</string>
+    <string name="pg_perm_location">Where photos were taken</string>
+    <string name="pg_perm_location_why">To show where a photo was taken in its details, and to take the place out when you share it. Plenty Gallery never sends it anywhere by itself.</string>
+    <string name="pg_perm_manage_media">Change photos without asking</string>
+    <string name="pg_perm_manage_media_why">Lets Plenty Gallery move photos to the recycle bin, put them back and save edits without Android asking you each time.</string>
+
+    <!-- Settings › Make it yours › Widgets -->
+    <string name="pg_widgets">Widgets</string>
+    <string name="pg_widget_add">Add a folder widget</string>
+    <string name="pg_widget_add_info">A photo from a folder you pick, on your home screen. Tap it to open the folder.</string>
+    <string name="pg_widget_by_hand">Your home screen can\'t add it from here. Hold an empty spot on your home screen, tap Widgets, then find Plenty Gallery.</string>
+
+    <!-- The recycle bin -->
+    <string name="pg_bin_explain">Photos and videos you delete are kept here for 30 days, then deleted for good. Tap one to see it, hold to pick several, then put them back or delete them for good.</string>
+
+    <!-- Settings › Your data › Choose what to export: Plenty Gallery's card -->
+    <plurals name="pg_n_favourites">
+        <item quantity="one">%1$d favourite</item>
+        <item quantity="other">%1$d favourites</item>
+    </plurals>
+    <plurals name="pg_n_left_out_folders">
+        <item quantity="one">%1$d left-out folder</item>
+        <item quantity="other">%1$d left-out folders</item>
+    </plurals>
+</resources>

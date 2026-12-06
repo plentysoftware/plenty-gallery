@@ -401,7 +401,7 @@ class MediaActivity : SimpleActivity(), MediaOperationsListener {
     private fun startSlideshow() {
         if (mMedia.isNotEmpty()) {
             hideKeyboard()
-            Intent(this, ViewPagerActivity::class.java).apply {
+            org.plentysoftware.security.PlentyInside.mark(Intent(this, ViewPagerActivity::class.java)).apply {
                 val item = mMedia.firstOrNull { it is Medium } as? Medium ?: return
                 putExtra(SKIP_AUTHENTICATION, shouldSkipAuthentication())
                 putExtra(PATH, item.path)
@@ -980,7 +980,7 @@ class MediaActivity : SimpleActivity(), MediaOperationsListener {
     }
 
     private fun openInViewPager(path: String) {
-        Intent(this, ViewPagerActivity::class.java).apply {
+        org.plentysoftware.security.PlentyInside.mark(Intent(this, ViewPagerActivity::class.java)).apply {
             putExtra(SKIP_AUTHENTICATION, shouldSkipAuthentication())
             putExtra(PATH, path)
             putExtra(SHOW_ALL, mShowAll)

@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/plentysoftware/plenty-gallery/releases"><img alt="Testing version" src="https://img.shields.io/github/v/release/plentysoftware/plenty-gallery?include_prereleases&label=testing&color=ffcd00"></a>
+  <a href="https://github.com/plentysoftware/plenty-gallery/releases"><img alt="Beta version" src="https://img.shields.io/github/v/release/plentysoftware/plenty-gallery?include_prereleases&label=beta&color=ffcd00"></a>
   <img alt="Android 8.0 or newer" src="https://img.shields.io/badge/Android-8.0%2B-0B6E4F">
   <img alt="Licence: GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-0F1F3A">
   <img alt="No account, no ads, no tracking" src="https://img.shields.io/badge/no%20account%20·%20no%20ads%20·%20no%20tracking-grey">
@@ -35,14 +35,14 @@
 
 <p align="center">
   <img src="https://apps.plentysoftware.org/gallery/shots/1.webp" width="200" alt="Plenty Gallery: main screen">
-  <img src="https://apps.plentysoftware.org/gallery/shots/2.webp" width="200" alt="Plenty Gallery: Albums, tab 2 of 4">
-  <img src="https://apps.plentysoftware.org/gallery/shots/3.webp" width="200" alt="Plenty Gallery: Favourites, tab 3 of 4">
-  <img src="https://apps.plentysoftware.org/gallery/shots/4.webp" width="200" alt="Plenty Gallery: Settings, tab 4 of 4">
+  <img src="https://apps.plentysoftware.org/gallery/shots/2.webp" width="200" alt="Plenty Gallery: Albums, tab 2 of 3">
+  <img src="https://apps.plentysoftware.org/gallery/shots/3.webp" width="200" alt="Plenty Gallery: Favourites, tab 3 of 3">
+  <img src="https://apps.plentysoftware.org/gallery/shots/4.webp" width="200" alt="Plenty Gallery: Settings">
 </p>
 
 Plenty Gallery shows every photo and video on your phone, newest first, with memories from this day in earlier years. It plays nearly anything (GIFs, live photos from Pixel, Samsung and iPhone, and videos in almost every format), edits photos and videos, and shares at full quality with your family through your own Plenty Connect server, or phone to phone with a QR code. Nothing is ever uploaded by itself.
 
-> **Testing.** Plenty Gallery is in testing (versions 0.x; the badge above shows the newest). It works, but expect rough edges, and back up anything important. Releases marked "(testing)" may not have been tried on a phone yet.
+> **Beta.** Plenty Gallery is in beta (versions 0.x; the badge above shows the newest). It works, but expect rough edges, and back up anything important. Releases marked "(beta)" may not have been tried on a phone yet.
 
 ## What it does
 
@@ -57,6 +57,7 @@ Plenty Gallery shows every photo and video on your phone, newest first, with mem
 - **Your location stays private**: Take out where photos were taken before you send them (on unless you turn it off).
 - **Everything Fossify Gallery does**: The viewer, videos, slideshows, hidden and left-out folders, wallpapers and widgets.
 - **Plenty Connect**: your household's own server, for two things only: sending photos and videos to your family, and keeping your look and settings so a new phone gets the same Plenty Gallery. It never backs up your photos. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap.
+- **Your other phone**: Settings › Plenty Connect › Other ways to sync keeps your favourites and settings the same on your other phone (paired with a QR code, encrypted, over your Wi-Fi) or through a folder, without a server. Never the photos themselves.
 - **Your data**: favourites, hidden folders and settings to a folder you pick, or to another phone by QR code over Wi-Fi. Your settings as a readable file are there too.
 - **Make it yours** and **Accessibility**: its own colours or the Plenty Apps family colours, any colour from a wheel, corners, spacing, date format, light, dark or true black, text size, contrast and more.
 - **Privacy and security**: App lock (fingerprint, PIN or pattern) and Hide from screenshots.
@@ -93,7 +94,7 @@ real thing (SHA-256):
 - **The recycle bin**: deleted things wait 30 days (Albums › Recycle bin), then go for good. Tap one to see it, hold to pick several, then Put back or Delete for good.
 - **A photo is missing**: check Settings › Folders and albums (left-out and hidden folders), or More › Look again for new photos.
 - **Plenty Connect** never backs up your photos. To keep copies, copy your phone's DCIM and Pictures folders somewhere safe.
-- **Something wrong, or an idea?** Settings › Send feedback: email support@plentysoftware.org, or [open an issue](https://github.com/plentysoftware/plenty-gallery/issues/new).
+- **Something wrong, or an idea?** Settings (the cog at the top) › Send feedback: email support@plentysoftware.org, or [open an issue](https://github.com/plentysoftware/plenty-gallery/issues/new).
 
 ### Every Plenty app
 
@@ -130,9 +131,9 @@ If you installed from the [Plenty F-Droid repo](https://apps.plentysoftware.org/
 </details>
 
 <details>
-<summary><b>Why is it called "testing"?</b></summary>
+<summary><b>Why is it called "beta"?</b></summary>
 
-Versions starting with 0 (like 0.9.0) are testing releases: they work, and people use them every day, but expect the odd rough edge and keep a backup of anything important. Version 1.0 means the app is finished and checked on real phones.
+Versions starting with 0 (like 0.9.0) are beta releases: they work, and people use them every day, but expect the odd rough edge and keep a backup of anything important. Version 1.0 means the app is finished and checked on real phones.
 
 </details>
 

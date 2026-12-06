@@ -89,7 +89,8 @@ class SetWallpaperActivity : BaseCropActivity() {
 
     private fun handleImage(intent: Intent) {
         uri = intent.data!!
-        if (uri.scheme != "file" && uri.scheme != "content") {
+        // Plenty: never one of Gallery's own files, from another app's link
+        if ((uri.scheme != "file" && uri.scheme != "content") || !org.plentysoftware.security.PlentyInbound.allowed(this, uri)) {
             toast(R.string.unknown_file_location)
             finish()
             return

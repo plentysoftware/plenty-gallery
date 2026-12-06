@@ -38,6 +38,18 @@ object GalleryData : PlentyDataSource {
         return PlentyExport(name, "application/json", o.toString(2).toByteArray())
     }
 
+    /** Export everything's card: how many favourites and left-out folders go (the photos themselves never do). */
+    override fun partLine(context: Context, part: String): String? = try {
+        val fav = context.getFavoritePaths().size
+        val out = context.config.excludedFolders.size
+        listOf(
+            context.resources.getQuantityString(R.plurals.pg_n_favourites, fav, fav),
+            context.resources.getQuantityString(R.plurals.pg_n_left_out_folders, out, out),
+        ).joinToString(", ")
+    } catch (_: Exception) {
+        null
+    }
+
     override fun import(context: Context, bytes: ByteArray, name: String?): String = importStream(context, bytes.inputStream())
 
     override fun importFile(context: Context, file: File, name: String?): String = file.inputStream().use { importStream(context, it) }

@@ -1,12 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Plenty Gallery's own words (the Fossify Gallery ones are in strings.xml) -->
 <resources>
-    <string name="pg_about">About Plenty Gallery</string>
-    <string name="pg_about_desc">Version, licence, source code and thanks</string>
     <string name="pg_added_favourites">Added to Favourites</string>
     <string name="pg_albums">Albums</string>
-    <string name="pg_android_notifications">Android\'s notification settings</string>
-    <string name="pg_android_notifications_info">Sounds and showing on the lock screen.</string>
     <string name="pg_aspect_free">Free</string>
     <string name="pg_aspect_square">Square</string>
     <string name="pg_channel_received">Photos from your family</string>
@@ -17,7 +13,6 @@
     <string name="pg_colour">Colour</string>
     <string name="pg_columns">Photos across</string>
     <string name="pg_compare">Hold to see the original</string>
-    <string name="pg_credits">Plenty Gallery is built on Fossify Gallery (GPL-3.0) and the Plenty apps\' shared code. Videos play and are edited with AndroidX Media3, and FFmpeg\'s decoders come through NextLib (GPL-3.0). Cropping is the Android Image Cropper, filters are the photo filters library, and the editor does what Image Toolbox does best, written again for Plenty. Thank you to everyone who works on them.</string>
     <string name="pg_crop_cleared_marks">Markup is cleared when the crop changes</string>
     <string name="pg_delete">Delete</string>
     <string name="pg_delete_bin_info">They go to the recycle bin for 30 days, and you can put them back from there.</string>
@@ -51,7 +46,6 @@
     <string name="pg_l_value">%1$s %2$s</string>
     <string name="pg_l_vignette">Vignette</string>
     <string name="pg_l_warmth">Warmth</string>
-    <string name="pg_licence">Licence</string>
     <string name="pg_m_arrow">Arrow</string>
     <string name="pg_m_blur">Blur</string>
     <string name="pg_m_box">Box</string>
@@ -67,7 +61,6 @@
     <string name="pg_nearby_hint">On the other phone, open Plenty Gallery, then More › Receive photos, and scan this. Both phones need to be on the same Wi-Fi.</string>
     <string name="pg_no_favourites">No favourites yet. Hold a photo, then tap the heart.</string>
     <string name="pg_no_photos">No photos here yet</string>
-    <string name="pg_notification_settings">Notification settings</string>
     <string name="pg_notify_desc">When Plenty Gallery tells you about something</string>
     <string name="pg_notify_note">Plenty Gallery tells you when someone in your family sends you photos through your Plenty Connect server. That\'s all.</string>
     <string name="pg_notify_note_not_joined">Plenty Gallery only tells you when someone in your family sends you photos, once you\'ve joined a Plenty Connect server.</string>
@@ -101,7 +94,6 @@
     <string name="pg_s_folders">Folders and albums</string>
     <string name="pg_s_folders_desc">Which folders show, moving files, and the recycle bin</string>
     <string name="pg_s_hidden">Hidden folders</string>
-    <string name="pg_s_hidden_info">Hidden from every gallery app, with a .nomedia file</string>
     <string name="pg_s_include">Extra folders</string>
     <string name="pg_s_include_info">Folders to show that Android doesn\'t list as photos</string>
     <string name="pg_s_loop">Play videos again when they end</string>
@@ -139,21 +131,18 @@
     <string name="pg_share_size">Full quality · %1$s</string>
     <string name="pg_size">Size</string>
     <string name="pg_someone">Someone</string>
-    <string name="pg_source_code">Source code</string>
     <string name="pg_strip_location">Take out where they were taken</string>
     <string name="pg_sync_kind">Photos you send to your family (nothing is backed up)</string>
     <string name="pg_tab_adjust">Adjust</string>
     <string name="pg_tab_crop">Crop</string>
     <string name="pg_tab_filters">Filters</string>
     <string name="pg_text_hint">What should it say?</string>
-    <string name="pg_thanks">Thanks</string>
     <string name="pg_today">Today</string>
     <string name="pg_turn_left">Turn left</string>
     <string name="pg_turn_right">Turn right</string>
     <string name="pg_undo">Undo</string>
     <string name="pg_unfavourite">Take out of Favourites</string>
     <string name="pg_unsaved">Save the edit?</string>
-    <string name="pg_version">Version</string>
     <string name="pg_video">Video</string>
     <string name="pg_yesterday">Yesterday</string>
     <plurals name="pg_delete_bin_q">
@@ -179,10 +168,6 @@
     <plurals name="pg_n_items">
         <item quantity="one">%d item</item>
         <item quantity="other">%d items</item>
-    </plurals>
-    <plurals name="pg_n_left_out">
-        <item quantity="one">%d left out</item>
-        <item quantity="other">%d left out</item>
     </plurals>
     <plurals name="pg_picked">
         <item quantity="one">%d picked</item>

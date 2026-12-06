@@ -500,7 +500,7 @@ class MediaAdapter(
             val path = getSelectedPaths().first()
             val drawable = resources.getDrawable(R.drawable.shortcut_image).mutate()
             activity.getShortcutImage(path, drawable) {
-                val intent = Intent(activity, ViewPagerActivity::class.java).apply {
+                val intent = org.plentysoftware.security.PlentyInside.mark(Intent(activity, ViewPagerActivity::class.java)).apply {
                     putExtra(PATH, path)
                     putExtra(SHOW_ALL, config.showAll)
                     putExtra(SHOW_FAVORITES, path == FAVORITES)

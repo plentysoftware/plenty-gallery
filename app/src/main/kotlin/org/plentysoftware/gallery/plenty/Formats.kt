@@ -9,25 +9,21 @@ import org.fossify.commons.helpers.rawExtensions
 import org.fossify.commons.helpers.videoExtensions
 
 /**
- * Which files Plenty Gallery shows and plays. On top of the list every Plenty app shares, it shows more video
- * containers (camcorder .mts/.m2ts, .mpg, .flv, .ogv) and more camera RAW files (Fujifilm, Pentax, Samsung, Nikon
- * Coolpix; Android draws their built-in preview). Videos play with the phone's own decoders first, then FFmpeg's
- * (H.264, HEVC, VP8, VP9 and AV1 video; AC-3, E-AC-3, DTS, TrueHD, FLAC, Opus, Vorbis, ALAC and more audio), so a
- * film from a camera or the internet plays even when the phone can't decode it itself.
+ * Which files Plenty Gallery shows and plays: the kinds every Plenty app shares (which now include camcorder .mts/.m2ts,
+ * .mpg, .flv, .ogv and more camera RAW files: Fujifilm, Pentax, Samsung, Nikon Coolpix; Android draws their built-in
+ * preview). Videos play with the phone's own decoders first, then FFmpeg's (H.264, HEVC, VP8, VP9 and AV1 video; AC-3,
+ * E-AC-3, DTS, TrueHD, FLAC, Opus, Vorbis, ALAC and more audio), so a film from a camera or the internet plays even when
+ * the phone can't decode it itself.
  */
 object Formats {
-    /** Videos the shared list doesn't have yet (".ts" is left out: it's also a TypeScript file). */
-    val extraVideo = arrayOf(".mts", ".m2ts", ".mpg", ".mpeg", ".m2v", ".flv", ".f4v", ".ogv", ".3g2", ".mpe", ".vob")
+    /** Kinds Gallery shows on top of the shared lists: none now, the shared lists have them all (".ts" stays out). */
+    val extraVideo = emptyArray<String>()
+    val extraRaw = emptyArray<String>()
+    val extraPhoto = emptyArray<String>()
 
-    /** Camera RAW files the shared list doesn't have yet. */
-    val extraRaw = arrayOf(".raf", ".pef", ".srw", ".nrw", ".rwl", ".srf", ".sr2", ".erf", ".kdc", ".mrw", ".x3f", ".3fr", ".iiq")
-
-    /** Still images the shared list doesn't have yet (Android draws these itself). */
-    val extraPhoto = arrayOf(".jfif", ".jpe", ".heics", ".hif", ".ico", ".wbmp")
-
-    val photo: Array<String> = photoExtensions + extraPhoto
-    val video: Array<String> = videoExtensions + extraVideo
-    val raw: Array<String> = rawExtensions + extraRaw
+    val photo: Array<String> = (photoExtensions + extraPhoto).distinct().toTypedArray()
+    val video: Array<String> = (videoExtensions + extraVideo).distinct().toTypedArray()
+    val raw: Array<String> = (rawExtensions + extraRaw).distinct().toTypedArray()
 
     fun isPhoto(path: String) = photo.any { path.endsWith(it, true) }
     fun isVideo(path: String) = video.any { path.endsWith(it, true) }

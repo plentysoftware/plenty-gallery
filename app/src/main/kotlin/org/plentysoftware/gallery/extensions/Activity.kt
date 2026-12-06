@@ -103,9 +103,11 @@ fun Activity.openEditor(path: String, forceChooser: Boolean = false) {
         // videos have their own editor (trim, turn, mute, text, save a frame)
         val video = org.plentysoftware.gallery.plenty.Formats.isVideo(newPath)
         startActivity(
-            Intent(this, if (video) org.plentysoftware.gallery.plenty.PlentyVideoEditActivity::class.java else org.plentysoftware.gallery.plenty.PlentyEditActivity::class.java)
-                .setData(android.net.Uri.fromFile(java.io.File(newPath)))
-                .putExtra(org.plentysoftware.gallery.helpers.PATH, newPath)
+            org.plentysoftware.security.PlentyInside.mark(
+                Intent(this, if (video) org.plentysoftware.gallery.plenty.PlentyVideoEditActivity::class.java else org.plentysoftware.gallery.plenty.PlentyEditActivity::class.java)
+                    .setData(android.net.Uri.fromFile(java.io.File(newPath)))
+                    .putExtra(org.plentysoftware.gallery.helpers.PATH, newPath)
+            )
         )
         return
     }
@@ -410,6 +412,8 @@ fun BaseSimpleActivity.movePathsInRecycleBin(paths: ArrayList<String>, callback:
                 }
             }
         }
+        // Plenty: the first time, "It's in the recycle bin" (30 days, put back, empty it) shows on the next screen
+        if (pathsCnt < paths.size) org.plentysoftware.bin.PlentyBin.markDeleted(this)
         callback?.invoke(pathsCnt == 0)
     }
 }
@@ -472,6 +476,10 @@ fun BaseSimpleActivity.restoreRecycleBinPaths(paths: ArrayList<String>, callback
 
                 if (File(source).length() == copiedSize) {
                     mediaDB.updateDeleted(destination.removePrefix(recycleBinPath), 0, "$RECYCLE_BIN${source.removePrefix(recycleBinPath)}")
+                    // Plenty: put back whole, so the bin's copy goes (it used to stay, taking space, until the bin was emptied)
+                    out?.close()
+                    out = null
+                    File(source).delete()
                 }
                 newPaths.add(destination)
 
@@ -499,9 +507,8 @@ fun BaseSimpleActivity.restoreRecycleBinPaths(paths: ArrayList<String>, callback
 fun BaseSimpleActivity.emptyTheRecycleBin(callback: (() -> Unit)? = null) {
     ensureBackgroundThread {
         try {
-            recycleBin.deleteRecursively()
-            mediaDB.clearRecycleBin()
-            directoryDB.deleteRecycleBin()
+            // Plenty: only what's in the bin goes (the bin lives in the app's files folder, beside its other files)
+            org.plentysoftware.gallery.plenty.Bin.emptyAll(this)
             toast(org.fossify.commons.R.string.recycle_bin_emptied)
             callback?.invoke()
         } catch (e: Exception) {

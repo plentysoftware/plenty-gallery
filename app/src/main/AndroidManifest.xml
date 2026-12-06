@@ -73,14 +73,21 @@
 
         <activity
             android:name=".plenty.GallerySettingsActivity"
+            android:exported="false"
+            android:label="@string/settings"
+            android:parentActivityName=".plenty.HomeActivity" />
+
+        <!-- Android's "App settings" link opens Settings through this, at its main page only -->
+        <activity-alias
+            android:name=".activities.SettingsEntry"
             android:exported="true"
             android:label="@string/settings"
-            android:parentActivityName=".plenty.HomeActivity">
+            android:targetActivity=".plenty.GallerySettingsActivity">
             <intent-filter>
                 <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
-        </activity>
+        </activity-alias>
 
         <activity
             android:name=".plenty.PlentyEditActivity"
@@ -195,7 +202,7 @@
         <activity
             android:name=".activities.SettingsActivity"
             android:configChanges="orientation"
-            android:exported="true"
+            android:exported="false"
             android:label="@string/settings"
             android:parentActivityName=".plenty.GallerySettingsActivity" />
 

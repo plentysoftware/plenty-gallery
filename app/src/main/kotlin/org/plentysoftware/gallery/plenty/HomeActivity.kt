@@ -57,6 +57,8 @@ import org.plentysoftware.theme.PlentyTheme
 import org.plentysoftware.ui.PlentyBottomBar
 import org.plentysoftware.ui.PlentyChoice
 import org.plentysoftware.ui.PlentyDialogs
+import org.plentysoftware.ui.PlentyListItem
+import org.plentysoftware.ui.PlentyMenu
 import org.plentysoftware.ui.PlentyTopBar
 import org.plentysoftware.ui.PlentyUi
 import org.plentysoftware.ui.choose
@@ -87,7 +89,8 @@ class HomeActivity : SimpleActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        tab = savedInstanceState?.getString("tab") ?: PHOTOS
+        // Settings was a tab before 0.20.0: it's the cog at the top now
+        tab = savedInstanceState?.getString("tab")?.takeIf { it in setOf(PHOTOS, ALBUMS, FAVOURITES) } ?: PHOTOS
         Plenty.firstRun(this)
         Bin.cleanOld(this)
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
@@ -96,7 +99,7 @@ class HomeActivity : SimpleActivity() {
         val content = FrameLayout(this)
         list = RecyclerView(this).apply {
             clipToPadding = false
-            setPadding(Plenty.dp(this@HomeActivity, 4), Plenty.dp(this@HomeActivity, 4), Plenty.dp(this@HomeActivity, 4), Plenty.dp(this@HomeActivity, 24))
+            setPadding(Plenty.dp(this@HomeActivity, 4), Plenty.dp(this@HomeActivity, 4), Plenty.dp(this@HomeActivity, 4), Plenty.dp(this@HomeActivity, 8))
             itemAnimator = null
         }
         empty = LinearLayout(this).apply {
@@ -117,21 +120,16 @@ class HomeActivity : SimpleActivity() {
                 PlentyBottomBar.Tab(PHOTOS, R.drawable.pg_ic_photos, getString(R.string.pg_photos)),
                 PlentyBottomBar.Tab(ALBUMS, R.drawable.pg_ic_albums, getString(R.string.pg_albums)),
                 PlentyBottomBar.Tab(FAVOURITES, R.drawable.pg_ic_heart, getString(R.string.pg_favourites)),
-                PlentyBottomBar.Tab(SETTINGS, org.fossify.commons.R.drawable.ic_settings_cog_vector, getString(R.string.pg_settings)),
             ),
             tab,
         )
         bottomBar.onSelect = { id ->
-            if (id == SETTINGS) {
-                startActivity(Intent(this, GallerySettingsActivity::class.java))
-                // Settings is its own screen: the tab you were on stays picked
-                bottomBar.post { bottomBar.select(tab) }
-            } else {
-                picked.clear()
-                tab = id
-                draw()
-            }
+            picked.clear()
+            tab = id
+            draw()
         }
+        // the last photos clear of the bottom bar, the navigation bar and a tablet's taskbar
+        PlentyUi.padForBottomBar(list, bottomBar)
         bottomBar.onReselect = { list.smoothScrollToPosition(0) }
         org.plentysoftware.welcome.PlentyWelcome.maybeShow(this)
     }
@@ -251,7 +249,11 @@ class HomeActivity : SimpleActivity() {
                 else -> R.string.pg_photos
             }))
             topBar.setSubtitle(null)
-            topBar.addAction(R.drawable.pg_ic_more, getString(R.string.pg_more)) { more() }
+            topBar.addAction(R.drawable.pg_ic_more, getString(R.string.pg_more)) { v -> more(v) }
+            // Settings: the cog at the top right, as in every Plenty app
+            topBar.addAction(org.fossify.commons.R.drawable.ic_settings_cog_vector, getString(R.string.pg_settings)) {
+                startActivity(Intent(this, GallerySettingsActivity::class.java))
+            }
             if (topBar.searchField == null) topBar.enableSearch(getString(R.string.pg_search)) { q -> if (q != query) { query = q; draw() } }.also { if (query.isNotEmpty()) it.setText(query) }
             if (tab == PHOTOS) topBar.setChips(listOf("all" to getString(R.string.pg_chip_all), "photos" to getString(R.string.pg_chip_photos), "videos" to getString(R.string.pg_chip_videos)), kind) { kind = it; draw() }
         }
@@ -356,7 +358,7 @@ class HomeActivity : SimpleActivity() {
     // ---------------------------------------------------------------------------------------------- actions
 
     private fun open(m: Medium) {
-        val i = Intent(this, ViewPagerActivity::class.java).putExtra(PATH, m.path)
+        val i = org.plentysoftware.security.PlentyInside.mark(Intent(this, ViewPagerActivity::class.java).putExtra(PATH, m.path))
         when (tab) {
             FAVOURITES -> i.putExtra(SHOW_FAVORITES, true)
             else -> i.putExtra(Plenty.ALL, true)
@@ -388,6 +390,8 @@ class HomeActivity : SimpleActivity() {
                 }
             }
             val fav = getFavoritePaths().toSet()
+            // favourites are what's kept of an album on your other phone (Other ways to sync)
+            org.plentysoftware.sync.PlentySync.soon(applicationContext)
             runOnUiThread {
                 favourites = fav
                 picked.clear()
@@ -422,6 +426,8 @@ class HomeActivity : SimpleActivity() {
                                     all = all.filter { it.path !in paths }
                                     picked.clear()
                                     draw()
+                                    // the first time: where it went, for how long, and how to empty the bin
+                                    if (toBin) org.plentysoftware.bin.PlentyBin.tellIfPending(this)
                                 }
                             }
                         }
@@ -432,24 +438,25 @@ class HomeActivity : SimpleActivity() {
             }, getString(org.fossify.commons.R.string.cancel))
     }
 
-    private fun more() {
-        val choices = ArrayList<PlentyChoice>()
-        if (tab != ALBUMS) choices.add(PlentyChoice(getString(R.string.pg_pick_several), getString(R.string.pg_pick_several_info)) {
+    /** ⋮: the shared menu card under the button. */
+    private fun more(anchor: View) {
+        val items = ArrayList<PlentyListItem>()
+        if (tab != ALBUMS) items.add(PlentyListItem(getString(R.string.pg_pick_several), getString(R.string.pg_pick_several_info)) {
             toast(R.string.pg_hold_to_pick)
         })
-        choices.add(PlentyChoice(getString(R.string.pg_columns), resources.getQuantityString(R.plurals.pg_n_across, prefs.columns, prefs.columns)) {
+        items.add(PlentyListItem(getString(R.string.pg_columns), resources.getQuantityString(R.plurals.pg_n_across, prefs.columns, prefs.columns)) {
             PlentyDialogs.choose(this, getString(R.string.pg_columns), null, (2..6).map { n ->
                 PlentyChoice(resources.getQuantityString(R.plurals.pg_n_across, n, n)) { prefs.columns = n; draw() }
-            })
+            }, picked = prefs.columns - 2)
         })
-        choices.add(PlentyChoice(getString(R.string.pg_receive), getString(R.string.pg_receive_info)) {
+        items.add(PlentyListItem(getString(R.string.pg_receive), getString(R.string.pg_receive_info), icon = R.drawable.pg_ic_qr) {
             org.plentysoftware.share.PlentyScanActivity.start(this, org.plentysoftware.share.PlentyScanActivity.RECEIVE)
         })
-        if (config.useRecycleBin) choices.add(PlentyChoice(getString(R.string.pg_recycle_bin)) {
+        if (config.useRecycleBin) items.add(PlentyListItem(getString(R.string.pg_recycle_bin), icon = org.fossify.commons.R.drawable.plenty_ic_bin) {
             startActivity(Intent(this, BinActivity::class.java))
         })
-        choices.add(PlentyChoice(getString(R.string.pg_refresh)) { load() })
-        PlentyDialogs.choose(this, getString(R.string.pg_more), null, choices)
+        items.add(PlentyListItem(getString(R.string.pg_refresh)) { load() })
+        PlentyMenu.show(anchor, items)
     }
 
     // ---------------------------------------------------------------------------------------------- the grid
@@ -762,6 +769,34 @@ class PlentyPrefs(c: Context) {
         const val HIDE_LIVE_VIDEOS = "plenty_gallery_hide_live_videos"
         // "was_" keeps it on this phone (never in a settings file or synced)
         private const val MOVED = "was_plenty_gallery_prefs_moved"
+
+        /**
+         * Every setting people can change in Plenty Gallery's own Settings pages, with its default (Gallery's own and
+         * Fossify's, all in the shared "Prefs" file). Registered at start, so a new phone gets each one.
+         */
+        val DEFAULTS: Map<String, Any> = mapOf(
+            COLUMNS to 4, EDIT_COPY to true, MEMORIES to true, STRIP_LOCATION to true, LIVE to true, HIDE_LIVE_VIDEOS to true,
+            // Viewing photos
+            org.plentysoftware.gallery.helpers.BLACK_BACKGROUND to true,
+            org.plentysoftware.gallery.helpers.MAX_BRIGHTNESS to false,
+            org.plentysoftware.gallery.helpers.HIDE_SYSTEM_UI to false,
+            org.plentysoftware.gallery.helpers.SHOW_EXTENDED_DETAILS to false,
+            org.plentysoftware.gallery.helpers.KEEP_SCREEN_ON to true,
+            org.plentysoftware.gallery.helpers.SCREEN_ROTATION to org.plentysoftware.gallery.helpers.ROTATE_BY_SYSTEM_SETTING,
+            org.plentysoftware.gallery.helpers.SHOW_HIGHEST_QUALITY to false,
+            org.plentysoftware.gallery.helpers.ALLOW_ONE_TO_ONE_ZOOM to false,
+            org.plentysoftware.gallery.helpers.ALLOW_DOWN_GESTURE to true,
+            // Videos
+            org.plentysoftware.gallery.helpers.AUTOPLAY_VIDEOS to false,
+            org.plentysoftware.gallery.helpers.LOOP_VIDEOS to false,
+            org.plentysoftware.gallery.helpers.REMEMBER_LAST_VIDEO_POSITION to false,
+            org.plentysoftware.gallery.helpers.ALLOW_VIDEO_GESTURES to true,
+            // Folders and albums
+            org.plentysoftware.gallery.helpers.SHOW_HIDDEN_MEDIA to false,
+            org.fossify.commons.helpers.KEEP_LAST_MODIFIED to true,
+            org.plentysoftware.gallery.helpers.DELETE_EMPTY_FOLDERS to false,
+            org.plentysoftware.gallery.helpers.USE_RECYCLE_BIN to true,
+        )
     }
 }
 

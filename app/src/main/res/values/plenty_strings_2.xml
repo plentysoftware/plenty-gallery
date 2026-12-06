@@ -77,11 +77,8 @@
     <string name="pg_bin_restore_all">Put everything back</string>
     <string name="pg_bin_delete">Delete for good</string>
     <string name="pg_bin_delete_info">They can\'t be brought back after this.</string>
-    <string name="pg_bin_empty_now">Empty the recycle bin</string>
-    <string name="pg_bin_empty_q">Empty the recycle bin?</string>
     <string name="pg_bin_empty">The recycle bin is empty</string>
     <string name="pg_bin_empty_info">Photos and videos you delete wait here for 30 days, so you can put them back.</string>
-    <string name="pg_bin_note">Kept for 30 days, then deleted for good. Tap one to see it, hold to pick several.</string>
     <string name="pg_bin_note_picking">Put them back where they were, or delete them for good.</string>
     <string name="pg_bin_turn_off">Turn off the recycle bin</string>
     <string name="pg_bin_turn_off_info">Deleting is then for good straight away</string>
@@ -109,8 +106,6 @@
     <string name="pg_s_videos">Videos and live photos</string>
     <string name="pg_s_videos_desc">How videos, GIFs and live photos play</string>
     <string name="pg_s_videos_label">Videos</string>
-    <string name="pg_s_videos_live_on">Live photos play</string>
-    <string name="pg_s_videos_live_off">Live photos stay still</string>
     <string name="pg_s_remember">Pick up where you left off</string>
     <string name="pg_s_remember_info">A video you stopped part way starts again from there.</string>
     <string name="pg_s_video_gestures">Slide for brightness and volume</string>
@@ -164,7 +159,7 @@
     <string name="pg_help_share_q">Sharing</string>
     <string name="pg_help_share_a">Tap Share on a photo (or on several you\'ve picked). Your family gets them through your own Plenty Connect server at full quality. Someone next to you scans a QR code, and they go phone to phone over Wi-Fi with no server. Anything else goes to another app, like Messages or email. Turn on \"Take out where they were taken\" to remove the location first.</string>
     <string name="pg_help_connect_q">Plenty Connect</string>
-    <string name="pg_help_connect_a">Plenty Gallery never backs up your photos. Plenty Connect, your household\'s own server, only carries photos you send to your family (until they have them, or 30 days) and keeps your look and settings for a new phone. To keep copies of your photos, copy your phone\'s DCIM and Pictures folders somewhere safe, with the Plenty Files app or a computer.</string>
+    <string name="pg_help_connect_a">Plenty Gallery never backs up your photos. Plenty Connect, your household\'s own server, only carries photos you send to your family (until they have them, or 30 days) and keeps your look and settings for a new phone. Your other phone can keep the same favourites and settings without a server, in Settings › Plenty Connect › Other ways to sync (never the photos themselves). To keep copies of your photos, copy your phone\'s DCIM and Pictures folders somewhere safe, with the Plenty Files app or a computer.</string>
     <string name="pg_help_bin_q">Deleting and the recycle bin</string>
     <string name="pg_help_bin_a">What you delete waits in the recycle bin for 30 days (Albums › Recycle bin, or Settings), and you can put it back. After 30 days it\'s gone for good. You can empty it sooner, or turn it off in Settings › Folders and albums.</string>
     <string name="pg_help_missing_q">A photo isn\'t showing</string>
@@ -172,14 +167,5 @@
     <string name="pg_help_more_q">Still stuck, or have an idea?</string>
     <string name="pg_help_more_a">We\'d like to hear it. Email us, or report it on GitHub if you have an account.</string>
     <string name="pg_help_readme">Read more on GitHub</string>
-    <string name="pg_whats_new">What\'s new in this version</string>
-    <string name="pg_made_by">Made by</string>
-    <string name="pg_feedback_how">How would you like to get in touch?</string>
-    <string name="pg_feedback_email">Email us</string>
-    <string name="pg_feedback_github">Report it on GitHub</string>
-    <string name="pg_feedback_github_info">If you have a GitHub account. Everyone can see what\'s written there.</string>
-    <string name="pg_feedback_subject">Plenty Gallery %1$s</string>
-    <string name="pg_feedback_no_app">No email app</string>
-    <string name="pg_feedback_no_app_info">There\'s no email app on this phone. Our address, %1$s, is copied: paste it into any email.</string>
     <string name="pg_pick">Pick</string>
 </resources>

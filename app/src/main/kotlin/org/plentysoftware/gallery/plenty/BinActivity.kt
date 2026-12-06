@@ -33,6 +33,7 @@ import org.plentysoftware.gallery.activities.ViewPagerActivity
 import org.plentysoftware.gallery.asynctasks.GetMediaAsynctask
 import org.plentysoftware.gallery.extensions.config
 import org.plentysoftware.gallery.extensions.deleteDBPath
+import org.plentysoftware.gallery.extensions.directoryDB
 import org.plentysoftware.gallery.extensions.emptyTheRecycleBin
 import org.plentysoftware.gallery.extensions.mediaDB
 import org.plentysoftware.gallery.extensions.restoreRecycleBinPaths
@@ -41,11 +42,11 @@ import org.plentysoftware.gallery.helpers.RECYCLE_BIN
 import org.plentysoftware.gallery.helpers.SHOW_RECYCLE_BIN
 import org.plentysoftware.gallery.models.Medium
 import org.plentysoftware.theme.PlentyTheme
-import org.plentysoftware.ui.PlentyChoice
 import org.plentysoftware.ui.PlentyDialogs
+import org.plentysoftware.ui.PlentyListItem
+import org.plentysoftware.ui.PlentyMenu
 import org.plentysoftware.ui.PlentyTopBar
 import org.plentysoftware.ui.PlentyUi
-import org.plentysoftware.ui.choose
 import java.io.File
 
 /**
@@ -83,11 +84,8 @@ class BinActivity : SimpleActivity() {
         root.addView(content, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
         setContentView(root)
         androidx.core.view.WindowCompat.setDecorFitsSystemWindows(window, false)
-        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(list) { v, insets ->
-            val b = insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.navigationBars())
-            v.setPadding(v.paddingLeft, v.paddingTop, v.paddingRight, PlentyUi.dp(this, 24) + b.bottom)
-            insets
-        }
+        // the last row clear of the navigation bar and a tablet's taskbar
+        PlentyUi.padForBottomBar(list)
         topBar.showBack { onBackPressedDispatcher.onBackPressed() }
         onBackPressedDispatcher.addCallback(this, object : androidx.activity.OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
@@ -135,7 +133,9 @@ class BinActivity : SimpleActivity() {
         } else {
             topBar.setTitle(getString(R.string.pg_recycle_bin))
             topBar.setSubtitle(if (items.isEmpty()) null else resources.getQuantityString(R.plurals.pg_n_items, items.size, items.size))
-            topBar.addAction(R.drawable.pg_ic_more, getString(R.string.pg_more)) { more() }
+            // the same as every Plenty app's bin: Empty bin on the bar, the rest under ⋮
+            if (items.isNotEmpty()) topBar.addAction(org.fossify.commons.R.drawable.plenty_ic_bin, getString(org.fossify.commons.R.string.plenty_bin_empty)) { emptyBin() }
+            topBar.addAction(R.drawable.pg_ic_more, getString(R.string.pg_more)) { v -> more(v) }
         }
         topBar.colour()
         if (items.isEmpty()) {
@@ -164,13 +164,10 @@ class BinActivity : SimpleActivity() {
         (list.adapter as? Adapter ?: Adapter().also { list.adapter = it }).notifyDataSetChanged()
     }
 
-    private fun more() {
-        val choices = ArrayList<PlentyChoice>()
-        if (items.isNotEmpty()) {
-            choices.add(PlentyChoice(getString(R.string.pg_bin_restore_all)) { restore(items.map { it.path }) })
-            choices.add(PlentyChoice(getString(R.string.pg_bin_empty_now), danger = true) { emptyBin() })
-        }
-        choices.add(PlentyChoice(getString(R.string.pg_bin_turn_off), getString(R.string.pg_bin_turn_off_info), danger = true) {
+    private fun more(anchor: View) {
+        val items = ArrayList<PlentyListItem>()
+        if (this.items.isNotEmpty()) items.add(PlentyListItem(getString(R.string.pg_bin_restore_all), icon = R.drawable.pg_ic_restore) { restore(this.items.map { it.path }) })
+        items.add(PlentyListItem(getString(R.string.pg_bin_turn_off), getString(R.string.pg_bin_turn_off_info), danger = true) {
             PlentyDialogs.show(this, getString(R.string.pg_bin_turn_off_q), getString(R.string.pg_bin_turn_off_more), getString(R.string.pg_bin_turn_off), {
                 emptyTheRecycleBin {
                     config.useRecycleBin = false
@@ -181,7 +178,7 @@ class BinActivity : SimpleActivity() {
                 }
             }, getString(org.fossify.commons.R.string.cancel))
         })
-        PlentyDialogs.choose(this, getString(R.string.pg_more), null, choices)
+        PlentyMenu.show(anchor, items)
     }
 
     private fun restore(paths: List<String>) {
@@ -213,20 +210,17 @@ class BinActivity : SimpleActivity() {
             }, getString(org.fossify.commons.R.string.cancel))
     }
 
+    /** "Empty bin": the shared question, then only what's in the bin goes. */
     private fun emptyBin() {
-        PlentyDialogs.show(this, getString(R.string.pg_bin_empty_q), getString(R.string.pg_bin_delete_info), getString(R.string.pg_bin_empty_now), {
-            emptyTheRecycleBin {
-                runOnUiThread {
-                    items = emptyList()
-                    picked.clear()
-                    draw()
-                }
-            }
-        }, getString(org.fossify.commons.R.string.cancel))
+        org.plentysoftware.bin.PlentyBin.askEmpty(this) {
+            items = emptyList()
+            picked.clear()
+            draw()
+        }
     }
 
     private fun open(m: Medium) {
-        startActivity(Intent(this, ViewPagerActivity::class.java).putExtra(PATH, m.path).putExtra(SHOW_RECYCLE_BIN, true))
+        startActivity(org.plentysoftware.security.PlentyInside.mark(Intent(this, ViewPagerActivity::class.java).putExtra(PATH, m.path).putExtra(SHOW_RECYCLE_BIN, true)))
     }
 
     private fun pick(m: Medium) {
@@ -250,7 +244,7 @@ class BinActivity : SimpleActivity() {
 
         override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
             if (position == 0) {
-                (holder.itemView as TextView).text = getString(if (picked.isEmpty()) R.string.pg_bin_note else R.string.pg_bin_note_picking)
+                (holder.itemView as TextView).text = getString(if (picked.isEmpty()) R.string.pg_bin_explain else R.string.pg_bin_note_picking)
                 return
             }
             val m = items[position - 1]
@@ -317,6 +311,36 @@ object Bin {
         val left = DAYS - ((now - deletedAt) / DAY).toInt()
         return left.coerceIn(1, DAYS)
     }
+
+    /**
+     * Empties the bin: every photo and video in it is deleted for good, and nothing else. The bin keeps them in the
+     * app's files folder, in a copy of where they were (storage/emulated/0/DCIM/...), beside the app's own files, which
+     * stay. Call away from the main thread.
+     */
+    fun emptyAll(context: Context) {
+        val inBin = try {
+            context.mediaDB.getDeletedMedia()
+        } catch (_: Exception) {
+            emptyList()
+        }
+        val tops = HashSet(MIRRORS)
+        inBin.forEach { m ->
+            val rel = m.path.removePrefix(RECYCLE_BIN).trimStart('/')
+            File(context.recycleBinPath, rel).delete()
+            rel.substringBefore('/').takeIf { MIRROR.matches(it) }?.let { tops.add(it) }
+        }
+        // what's left in those folders is the bin's too (a put-back copy from before 0.20.0)
+        tops.forEach { File(context.filesDir, it).deleteRecursively() }
+        try {
+            context.mediaDB.clearRecycleBin()
+            context.directoryDB.deleteRecycleBin()
+        } catch (_: Exception) {
+        }
+    }
+
+    /** The folders the bin's copies are kept in, inside the app's files folder (never the app's own files). */
+    private val MIRRORS = setOf("storage", "mnt", "sdcard")
+    private val MIRROR = Regex("^(storage|mnt|sdcard|otg.*)$")
 
     /** Once a day: what's been in the bin over 30 days is deleted for good. */
     fun cleanOld(context: Context) {

@@ -47,7 +47,7 @@ import org.plentysoftware.ui.PlentyChoice
 import org.plentysoftware.ui.PlentyDialogs
 import org.plentysoftware.ui.PlentyUi
 import org.plentysoftware.ui.choose
-import org.plentysoftware.ui.showPlenty
+import org.plentysoftware.ui.PlentyAlertBuilder
 import java.io.File
 import kotlin.math.abs
 import kotlin.math.max
@@ -657,10 +657,13 @@ class PlentyVideoEditActivity : SimpleActivity() {
             setText(m.text)
             setSelection(text.length)
             setTextColor(INK)
-            setHintTextColor(MUTED)
             hint = getString(R.string.pg_text_hint)
+            // at least 4.5 to 1 against the box (WCAG 2.2 AA)
+            PlentyUi.readableHint(this, CHIP)
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
             maxLines = 3
+            imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_DONE
+            contentDescription = getString(R.string.pg_text_hint)
             background = PlentyUi.rounded(this@PlentyVideoEditActivity, CHIP, 14)
             setPadding(dp(14), dp(10), dp(14), dp(10))
             minHeight = dp(48)
@@ -845,9 +848,9 @@ class PlentyVideoEditActivity : SimpleActivity() {
             addView(bar, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(32)))
         }
         val e = edit
-        val dialog = AlertDialog.Builder(this).setTitle(R.string.pg_v_saving_title).setView(box).setCancelable(false)
+        val dialog = PlentyAlertBuilder(this).setTitle(R.string.pg_v_saving_title).setView(box).setCancelable(false)
             .setNegativeButton(org.fossify.commons.R.string.cancel) { _, _ -> exporting?.cancel() }
-            .showPlenty(this)
+            .show()
         // the text is drawn at the video's own size, once, as a picture laid over every frame
         val textLayer = if (e.texts.isEmpty() || videoW <= 0) null else {
             val turned = e.turns % 2 == 1

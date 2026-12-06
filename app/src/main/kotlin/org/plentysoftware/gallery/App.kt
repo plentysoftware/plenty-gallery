@@ -37,9 +37,16 @@ class App : FossifyApp() {
             }
         }
         org.plentysoftware.connect.Connect.onLeft = { c -> org.plentysoftware.gallery.plenty.GallerySync.forget(c) }
+        // Gallery's own settings (in the shared "Prefs" file) with their defaults, so a settings file, Move your data
+        // and phone sync give a new phone every one of them, not only the ones it has already set
+        org.plentysoftware.settings.PlentySettingsFile.addDefaults(org.plentysoftware.settings.PlentySettingsFile.MAIN_FILE, org.plentysoftware.gallery.plenty.PlentyPrefs.DEFAULTS)
+        // Other ways to sync (your other phone, a folder): albums and settings, never the photos themselves
+        org.plentysoftware.sync.PlentySync.register(this, org.plentysoftware.gallery.plenty.GalleryPhoneSync)
         org.plentysoftware.gallery.plenty.GallerySync.watch(this)
-        // the recycle bin is Gallery's own (photos keep their place on the phone until it's emptied)
+        // the recycle bin is Gallery's own (photos keep their place on the phone until it's emptied): the shared
+        // "It's in the recycle bin" notice opens and empties this one
         org.plentysoftware.bin.PlentyBin.opener = { a -> a.startActivity(android.content.Intent(a, org.plentysoftware.gallery.plenty.BinActivity::class.java)) }
+        org.plentysoftware.bin.PlentyBin.emptier = { c -> org.plentysoftware.gallery.plenty.Bin.emptyAll(c) }
         org.plentysoftware.gallery.plenty.PhotoShares.channels(this)
     }
 }
