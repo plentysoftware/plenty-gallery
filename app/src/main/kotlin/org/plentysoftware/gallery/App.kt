@@ -40,6 +40,16 @@ class App : FossifyApp() {
         // Gallery's own settings (in the shared "Prefs" file) with their defaults, so a settings file, Move your data
         // and phone sync give a new phone every one of them, not only the ones it has already set
         org.plentysoftware.settings.PlentySettingsFile.addDefaults(org.plentysoftware.settings.PlentySettingsFile.MAIN_FILE, org.plentysoftware.gallery.plenty.PlentyPrefs.DEFAULTS)
+        // this phone's own, in Move and phone sync too (not only Plenty Connect, see GallerySync): its folders, what it
+        // shows for now, and the hidden-folder lock (its password lives here only; a file turning the lock on with no
+        // password here would lock folders for good)
+        org.plentysoftware.settings.PlentySettingsFile.phoneOnly(
+            org.plentysoftware.settings.PlentySettingsFile.MAIN_FILE,
+            org.plentysoftware.gallery.helpers.TEMP_FOLDER_PATH, org.plentysoftware.gallery.helpers.LAST_FILEPICKER_PATH,
+            org.plentysoftware.gallery.helpers.TEMPORARILY_SHOW_HIDDEN, org.plentysoftware.gallery.helpers.TEMPORARILY_SHOW_EXCLUDED,
+            org.plentysoftware.gallery.helpers.EXCLUDED_PASSWORD_PROTECTION, org.plentysoftware.gallery.helpers.EXCLUDED_PASSWORD_HASH,
+            org.plentysoftware.gallery.helpers.EXCLUDED_PROTECTION_TYPE, org.plentysoftware.gallery.helpers.HIDE_FOLDER_TOOLTIP_SHOWN,
+        )
         // Other ways to sync (your other phone, a folder): albums and settings, never the photos themselves
         org.plentysoftware.sync.PlentySync.register(this, org.plentysoftware.gallery.plenty.GalleryPhoneSync)
         org.plentysoftware.gallery.plenty.GallerySync.watch(this)

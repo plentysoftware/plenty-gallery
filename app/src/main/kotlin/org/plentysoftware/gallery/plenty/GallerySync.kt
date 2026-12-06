@@ -111,6 +111,8 @@ object GallerySync {
                 }
                 val r = client.call("POST", "/api/v1/sync", body).jsonObject["results"]?.jsonArray?.firstOrNull()?.jsonObject
                 if (r?.get("ok")?.jsonPrimitive?.booleanOrNull == true) p.edit().putInt("hash", now).putLong("rev", r["rev"]?.jsonPrimitive?.longOrNull ?: 0).apply()
+                // not kept (your space is full, say): the server's reason in plain words; it goes again next time
+                else r?.let { org.plentysoftware.connect.ConnectProblem.of(it, recordId(c), SETTINGS, "") }?.let { throw IllegalStateException(it.words) }
             }
             p.edit().putLong("at", System.currentTimeMillis()).apply()
             null
