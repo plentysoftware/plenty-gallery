@@ -8,7 +8,7 @@ _Loaded automatically at the start of every session. Kept short on purpose. The 
 - **App ID:** `org.plentysoftware.gallery` (debug adds `.debug`)
 - **Version:** `gradle.properties` (`VERSION_NAME`, `VERSION_CODE`)
 - **Colours:** app #2A2F36 · accent #E0603F (`plenty_default_bar` / `plenty_default_accent` in `res/values`)
-- **Bottom bar:** Fossify Gallery's folders and photos, in the Plenty bars
+- **Bottom bar:** Photos / Albums / Favourites
 - **Built on:** Fossify Gallery (GPL-3.0), with Android Image Cropper; Plenty code under `org/plentysoftware/gallery/plenty`
 - **Plenty Connect syncs:** settings; photos only when shared with family (PhotoShares), never your library
 - **Where things are:**
