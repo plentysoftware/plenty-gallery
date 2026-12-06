@@ -1,9 +1,9 @@
 # build-p3-gallery: success
 
-- commit: b0ac3446b8b2c8e60b333d1fb6e3a8a1017d2560
+- commit: ca6caa9f7735576894c19c803413bf5afb9f099c
 - ref: p3-gallery
-- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/47655048981
-- time: 2026-12-06T14:20:53Z
+- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/47661188330
+- time: 2026-12-06T17:10:44Z
 
 ## Errors
 ```
@@ -80,26 +80,26 @@ w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/or
 w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/plenty/PlentyVideoEditActivity.kt:1085:9 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/views/MediaSideScroll.kt:35:41 'constructor(): Handler' is deprecated. Deprecated in Java.
 
-> Task :app:compileFossReleaseJavaWithJavac
 > Task :app:compileFossDebugJavaWithJavac
 > Task :app:compressFossDebugJavaRes
 > Task :app:mergeFossDebugJavaResource
 > Task :app:dexBuilderFossDebug
 > Task :app:bundleFossDebugClassesToRuntimeJar
-> Task :app:mergeFossReleaseGeneratedProguardFiles
 > Task :app:bundleFossDebugClassesToCompileJar
-> Task :app:compressFossReleaseJavaRes
 > Task :app:mergeProjectDexFossDebug
+> Task :app:compileFossReleaseJavaWithJavac
 > Task :app:kspFossDebugUnitTestKotlin
+> Task :app:mergeFossReleaseGeneratedProguardFiles
+> Task :app:compressFossReleaseJavaRes
 > Task :app:mergeFossReleaseJavaResource
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-> Task :app:expandFossReleaseArtProfileWildcards
 > Task :app:compileFossDebugUnitTestKotlin
 > Task :app:compileFossDebugUnitTestJavaWithJavac NO-SOURCE
 > Task :app:compressFossDebugUnitTestJavaRes
 > Task :app:extractFossDebugUnitTestJavaRes
+> Task :app:expandFossReleaseArtProfileWildcards
 > Task :app:testFossDebugUnitTest
 > Task :app:minifyFossReleaseWithR8
 > Task :app:convertShrunkResourcesToBinaryFossRelease
@@ -108,7 +108,7 @@ w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/or
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1796566548633.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1796576690869.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-gallery/plenty-gallery/build/reports/problems/problems-report.html
 
@@ -118,16 +118,16 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 5m 3s
+BUILD SUCCESSFUL in 5m 41s
 148 actionable tasks: 148 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-<testsuite name="org.plentysoftware.gallery.AlbumSyncTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-06T14:18:38.669Z" hostname="runnervm5g69j" time="0.13">
-<testsuite name="org.plentysoftware.gallery.BinAndSyncTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-06T14:18:38.802Z" hostname="runnervm5g69j" time="0.015">
-<testsuite name="org.plentysoftware.gallery.Edits020Test" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-06T14:18:38.821Z" hostname="runnervm5g69j" time="0.005">
-<testsuite name="org.plentysoftware.gallery.EditsTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-06T14:18:38.828Z" hostname="runnervm5g69j" time="0.001">
-<testsuite name="org.plentysoftware.gallery.FormatsTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-06T14:18:38.830Z" hostname="runnervm5g69j" time="0.004">
-<testsuite name="org.plentysoftware.gallery.Gallery0200Test" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-06T14:18:38.835Z" hostname="runnervm5g69j" time="0.001">
-<testsuite name="org.plentysoftware.gallery.MotionTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-06T14:18:38.840Z" hostname="runnervm5g69j" time="0.043">
-<testsuite name="org.plentysoftware.gallery.SaverTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-06T14:18:38.887Z" hostname="runnervm5g69j" time="0.003">
-<testsuite name="org.plentysoftware.gallery.VideoEditTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-06T14:18:38.893Z" hostname="runnervm5g69j" time="0.004">
+<testsuite name="org.plentysoftware.gallery.AlbumSyncTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-06T17:07:57.919Z" hostname="runnervm5g69j" time="0.053">
+<testsuite name="org.plentysoftware.gallery.BinAndSyncTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-06T17:07:57.974Z" hostname="runnervm5g69j" time="0.015">
+<testsuite name="org.plentysoftware.gallery.Edits020Test" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-06T17:07:57.991Z" hostname="runnervm5g69j" time="0.007">
+<testsuite name="org.plentysoftware.gallery.EditsTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-06T17:07:58Z" hostname="runnervm5g69j" time="0.001">
+<testsuite name="org.plentysoftware.gallery.FormatsTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-06T17:07:58.002Z" hostname="runnervm5g69j" time="0.003">
+<testsuite name="org.plentysoftware.gallery.Gallery0200Test" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-06T17:07:58.006Z" hostname="runnervm5g69j" time="0.001">
+<testsuite name="org.plentysoftware.gallery.MotionTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-06T17:07:58.008Z" hostname="runnervm5g69j" time="0.026">
+<testsuite name="org.plentysoftware.gallery.SaverTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-06T17:07:58.035Z" hostname="runnervm5g69j" time="0.002">
+<testsuite name="org.plentysoftware.gallery.VideoEditTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-06T17:07:58.038Z" hostname="runnervm5g69j" time="0.002">
 ```
