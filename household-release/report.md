@@ -2,14 +2,8 @@
 
 ## Problems
 
-- Nothing happened after tapping **Settings > Plenty Connect > see**
-- Nothing happened after tapping **Settings > Plenty Connect > see,,  .. by**
-- Nothing happened after tapping **Settings > Plenty Connect > see,,  .. by see**
-- Nothing happened after tapping **Settings > Plenty Connect > see,,  .. by see see**
-- Nothing happened after tapping **Settings > Plenty Connect > see,,  .. by see see see**
-- Nothing happened after tapping **Settings > Plenty Connect > see,,  .. by see see s byee**
-- Nothing happened after tapping **Settings > Plenty Connect > see,,  .. by see see s by byee**
-Screen: normal, 1080x2400
+- Nothing happened after tapping **Settings > Plenty Connect > Sync now, Synced**
+Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 
 ## Plenty Connect app first
@@ -54,172 +48,299 @@ light: settings
 ![Settings > Plenty Connect](shots/011-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
-- Settings > Plenty Connect: opened a new screen or dialog
+- Settings > Plenty Connect: opened a new screen
 
-![Settings > Plenty Connect > Sync now](shots/012-settings-plenty-connect-sync-now.png)  
-Settings > Plenty Connect > Sync now
+- Settings > Plenty Connect > Sync now: changed something on the page
 
-- Settings > Plenty Connect > Sync now: opened a new screen or dialog
+![Settings > Plenty Connect > Sync now (changed)](shots/012-settings-plenty-connect-sync-now-changed.png)  
+Settings > Plenty Connect > Sync now (changed)
 
-![Settings > Plenty Connect > More](shots/013-settings-plenty-connect-more.png)  
-Settings > Plenty Connect > More
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes](shots/013-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+Settings > Plenty Connect > Sync in the background, Every 15 minutes
 
-- Settings > Plenty Connect > More: opened a new screen or dialog
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a dialog
 
-![Settings > Plenty Connect > Settings](shots/014-settings-plenty-connect-settings.png)  
-Settings > Plenty Connect > Settings
+![Settings > Plenty Connect > About Sync in the background](shots/014-settings-plenty-connect-about-sync-in-the-background.png)  
+Settings > Plenty Connect > About Sync in the background
 
-- Settings > Plenty Connect > Settings: opened a new screen or dialog
+- Settings > Plenty Connect > About Sync in the background: opened a dialog
 
-![Settings > Plenty Connect > Settings > Plenty Connect](shots/015-settings-plenty-connect-settings-plenty-connect.png)  
-Settings > Plenty Connect > Settings > Plenty Connect
+![Settings > Plenty Connect > About Encrypted link](shots/015-settings-plenty-connect-about-encrypted-link.png)  
+Settings > Plenty Connect > About Encrypted link
 
-- Settings > Plenty Connect > Settings > Plenty Connect: opened a new screen or dialog
+- Settings > Plenty Connect > About Encrypted link: opened a dialog
 
-![Settings > Plenty Connect > Settings > Other ways to sync](shots/016-settings-plenty-connect-settings-other-ways-to-sync.png)  
-Settings > Plenty Connect > Settings > Other ways to sync
+- Settings > Plenty Connect > Sync now, Synced: **nothing happened**
 
-- Settings > Plenty Connect > Settings > Other ways to sync: opened a new screen or dialog
+- Settings > Plenty Connect > Photos you send to your family (nothing is backed up): changed something on the page
 
-![Settings > Plenty Connect > Settings > Your data](shots/017-settings-plenty-connect-settings-your-data.png)  
-Settings > Plenty Connect > Settings > Your data
+![Settings > Plenty Connect > Photos you send to your family (nothing is backed up) (changed)](shots/016-settings-plenty-connect-photos-you-send-to-your-family-nothi.png)  
+Settings > Plenty Connect > Photos you send to your family (nothing is backed up) (changed)
 
-- Settings > Plenty Connect > Settings > Your data: opened a new screen or dialog
+- Settings > Plenty Connect > Your look and settings (colours, accessibility, how photos show): changed something on the page
 
-![Settings > Plenty Connect > Settings > Recycle bin](shots/018-settings-plenty-connect-settings-recycle-bin.png)  
-Settings > Plenty Connect > Settings > Recycle bin
+![Settings > Plenty Connect > Your look and settings (colours, accessibility, how photos show) (changed)](shots/017-settings-plenty-connect-your-look-and-settings-colours-acces.png)  
+Settings > Plenty Connect > Your look and settings (colours, accessibility, how photos show) (changed)
 
-- Settings > Plenty Connect > Settings > Recycle bin: opened a new screen or dialog
+![Settings > Other ways to sync](shots/018-settings-other-ways-to-sync.png)  
+Settings > Other ways to sync
 
-![Settings > Plenty Connect > Settings > Viewing photos](shots/019-settings-plenty-connect-settings-viewing-photos.png)  
-Settings > Plenty Connect > Settings > Viewing photos
+- Settings > Other ways to sync: opened a new screen
 
-- Settings > Plenty Connect > Settings > Viewing photos: opened a new screen or dialog
+![Settings > Other ways to sync > Sync with your other phone, Off](shots/019-settings-other-ways-to-sync-sync-with-your-other-phone-off.png)  
+Settings > Other ways to sync > Sync with your other phone, Off
 
-![Settings > Plenty Connect > Settings > Videos and live photos](shots/020-settings-plenty-connect-settings-videos-and-live-photos.png)  
-Settings > Plenty Connect > Settings > Videos and live photos
+- Settings > Other ways to sync > Sync with your other phone, Off: opened a new screen
 
-- Settings > Plenty Connect > Settings > Videos and live photos: opened a new screen or dialog
+![Settings > Other ways to sync > Sync with your other phone, Off > Pair a phone](shots/020-settings-other-ways-to-sync-sync-with-your-other-phone-off-p.png)  
+Settings > Other ways to sync > Sync with your other phone, Off > Pair a phone
 
-![Settings > Plenty Connect > Settings > Editing](shots/021-settings-plenty-connect-settings-editing.png)  
-Settings > Plenty Connect > Settings > Editing
+- Settings > Other ways to sync > Sync with your other phone, Off > Pair a phone: opened a new screen
 
-- Settings > Plenty Connect > Settings > Editing: opened a new screen or dialog
+![Settings > Other ways to sync > Sync with your other phone, Off > About Pair a phone](shots/021-settings-other-ways-to-sync-sync-with-your-other-phone-off-a.png)  
+Settings > Other ways to sync > Sync with your other phone, Off > About Pair a phone
 
-![Settings > Plenty Connect > Settings > Folders and albums](shots/022-settings-plenty-connect-settings-folders-and-albums.png)  
-Settings > Plenty Connect > Settings > Folders and albums
+- Settings > Other ways to sync > Sync with your other phone, Off > About Pair a phone: opened a dialog
 
-- Settings > Plenty Connect > Settings > Folders and albums: opened a new screen or dialog
+![Settings > Other ways to sync > About Sync with your other phone](shots/022-settings-other-ways-to-sync-about-sync-with-your-other-phone.png)  
+Settings > Other ways to sync > About Sync with your other phone
 
-![Settings > Plenty Connect > Settings > Hidden folders](shots/023-settings-plenty-connect-settings-hidden-folders.png)  
-Settings > Plenty Connect > Settings > Hidden folders
+- Settings > Other ways to sync > About Sync with your other phone: opened a dialog
 
-- Settings > Plenty Connect > Settings > Hidden folders: opened a new screen or dialog
+![Settings > Other ways to sync > Sync through a folder, Off](shots/023-settings-other-ways-to-sync-sync-through-a-folder-off.png)  
+Settings > Other ways to sync > Sync through a folder, Off
 
-![Settings > Plenty Connect > Settings > Notifications](shots/024-settings-plenty-connect-settings-notifications.png)  
-Settings > Plenty Connect > Settings > Notifications
+- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen
 
-- Settings > Plenty Connect > Settings > Notifications: opened a new screen or dialog
+- Settings > Other ways to sync > Sync through a folder, Off > Choose folder, None: opened another app (com.google.android.documentsui)
 
-![Settings > Plenty Connect > Settings > Permissions](shots/025-settings-plenty-connect-settings-permissions.png)  
-Settings > Plenty Connect > Settings > Permissions
+![Settings > Other ways to sync > Sync through a folder, Off > About Choose folder](shots/024-settings-other-ways-to-sync-sync-through-a-folder-off-about-.png)  
+Settings > Other ways to sync > Sync through a folder, Off > About Choose folder
 
-- Settings > Plenty Connect > Settings > Permissions: opened a new screen or dialog
+- Settings > Other ways to sync > Sync through a folder, Off > About Choose folder: opened a dialog
 
-![Settings > Plenty Connect > Settings > Make it yours](shots/026-settings-plenty-connect-settings-make-it-yours.png)  
-Settings > Plenty Connect > Settings > Make it yours
+![Settings > Other ways to sync > Sync through a folder, Off > Lock the sync files, With the backup password](shots/025-settings-other-ways-to-sync-sync-through-a-folder-off-lock-t.png)  
+Settings > Other ways to sync > Sync through a folder, Off > Lock the sync files, With the backup password
 
-- Settings > Plenty Connect > Settings > Make it yours: opened a new screen or dialog
+- Settings > Other ways to sync > Sync through a folder, Off > Lock the sync files, With the backup password: opened a dialog
 
-![Settings > Plenty Connect > Settings > Accessibility](shots/027-settings-plenty-connect-settings-accessibility.png)  
-Settings > Plenty Connect > Settings > Accessibility
+![Settings > Other ways to sync > Sync through a folder, Off > About Lock the sync files](shots/026-settings-other-ways-to-sync-sync-through-a-folder-off-about-.png)  
+Settings > Other ways to sync > Sync through a folder, Off > About Lock the sync files
 
-- Settings > Plenty Connect > Settings > Accessibility: opened a new screen or dialog
+- Settings > Other ways to sync > Sync through a folder, Off > About Lock the sync files: opened a dialog
 
-![Settings > Plenty Connect > Settings > Language and region](shots/028-settings-plenty-connect-settings-language-and-region.png)  
-Settings > Plenty Connect > Settings > Language and region
+![Settings > Other ways to sync > About Sync through a folder](shots/027-settings-other-ways-to-sync-about-sync-through-a-folder.png)  
+Settings > Other ways to sync > About Sync through a folder
 
-- Settings > Plenty Connect > Settings > Language and region: opened a new screen or dialog
+- Settings > Other ways to sync > About Sync through a folder: opened a dialog
 
-![Settings > Plenty Connect > Settings > Format](shots/029-settings-plenty-connect-settings-format.png)  
-Settings > Plenty Connect > Settings > Format
+![Settings > Your data](shots/028-settings-your-data.png)  
+Settings > Your data
 
-- Settings > Plenty Connect > Settings > Format: opened a new screen or dialog
+- Settings > Your data: opened a new screen
 
-![Settings > Plenty Connect > Settings > Privacy and security](shots/030-settings-plenty-connect-settings-privacy-and-security.png)  
-Settings > Plenty Connect > Settings > Privacy and security
+![Settings > Your data > Choose what to export](shots/029-settings-your-data-choose-what-to-export.png)  
+Settings > Your data > Choose what to export
 
-- Settings > Plenty Connect > Settings > Privacy and security: opened a new screen or dialog
+- Settings > Your data > Choose what to export: opened a dialog
 
-![Settings > Plenty Connect > Settings > Help](shots/031-settings-plenty-connect-settings-help.png)  
-Settings > Plenty Connect > Settings > Help
+![Settings > Your data > About Choose what to export](shots/030-settings-your-data-about-choose-what-to-export.png)  
+Settings > Your data > About Choose what to export
 
-- Settings > Plenty Connect > Settings > Help: opened a new screen or dialog
+- Settings > Your data > About Choose what to export: opened a dialog
 
-![Settings > Plenty Connect > Settings > About](shots/032-settings-plenty-connect-settings-about.png)  
-Settings > Plenty Connect > Settings > About
+- Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
 
-- Settings > Plenty Connect > Settings > About: opened a new screen or dialog
+![Settings > Your data > About Choose what to import](shots/031-settings-your-data-about-choose-what-to-import.png)  
+Settings > Your data > About Choose what to import
 
-- Settings > Plenty Connect > see: **nothing happened**
+- Settings > Your data > About Choose what to import: opened a dialog
 
-- Settings > Plenty Connect > Photos, tab 1 of 3: changed something on the page
+![Settings > Your data > Move to a new phone](shots/032-settings-your-data-move-to-a-new-phone.png)  
+Settings > Your data > Move to a new phone
 
-![Settings > Plenty Connect > Photos, tab 1 of 3 (changed)](shots/033-settings-plenty-connect-photos-tab-1-of-3-changed.png)  
-Settings > Plenty Connect > Photos, tab 1 of 3 (changed)
+- Settings > Your data > Move to a new phone: opened a new screen
 
-- Settings > Plenty Connect > Albums, tab 2 of 3: changed something on the page
+![Settings > Your data > Move to a new phone > Save to a folder](shots/033-settings-your-data-move-to-a-new-phone-save-to-a-folder.png)  
+Settings > Your data > Move to a new phone > Save to a folder
 
-![Settings > Plenty Connect > Albums, tab 2 of 3 (changed)](shots/034-settings-plenty-connect-albums-tab-2-of-3-changed.png)  
-Settings > Plenty Connect > Albums, tab 2 of 3 (changed)
+- Settings > Your data > Move to a new phone > Save to a folder: opened a dialog
 
-- Settings > Plenty Connect > Favourites, tab 3 of 3: changed something on the page
+![Settings > Your data > Move to a new phone > About Save to a folder](shots/034-settings-your-data-move-to-a-new-phone-about-save-to-a-folde.png)  
+Settings > Your data > Move to a new phone > About Save to a folder
 
-![Settings > Plenty Connect > Favourites, tab 3 of 3 (changed)](shots/035-settings-plenty-connect-favourites-tab-3-of-3-changed.png)  
-Settings > Plenty Connect > Favourites, tab 3 of 3 (changed)
+- Settings > Your data > Move to a new phone > About Save to a folder: opened a dialog
 
-- Settings > Plenty Connect > see,,  .. by: **nothing happened**
+![Settings > Your data > Move to a new phone > Share](shots/035-settings-your-data-move-to-a-new-phone-share.png)  
+Settings > Your data > Move to a new phone > Share
 
-- Settings > Plenty Connect > see,,  .. by see: **nothing happened**
+- Settings > Your data > Move to a new phone > Share: opened a dialog
 
-- Settings > Plenty Connect > see,,  .. by see see: **nothing happened**
+![Settings > Your data > Move to a new phone > About Share](shots/036-settings-your-data-move-to-a-new-phone-about-share.png)  
+Settings > Your data > Move to a new phone > About Share
 
-- Settings > Plenty Connect > see,,  .. by see see see: **nothing happened**
+- Settings > Your data > Move to a new phone > About Share: opened a dialog
 
-- Settings > Plenty Connect > see,,  .. by see see s byee: **nothing happened**
+![Settings > Your data > Move to a new phone > Send to a phone nearby](shots/037-settings-your-data-move-to-a-new-phone-send-to-a-phone-nearb.png)  
+Settings > Your data > Move to a new phone > Send to a phone nearby
 
-- Settings > Plenty Connect > see,,  .. by see see s by byee: **nothing happened**
+- Settings > Your data > Move to a new phone > Send to a phone nearby: opened a dialog
+
+![Settings > Your data > Move to a new phone > About Send to a phone nearby](shots/038-settings-your-data-move-to-a-new-phone-about-send-to-a-phone.png)  
+Settings > Your data > Move to a new phone > About Send to a phone nearby
+
+- Settings > Your data > Move to a new phone > About Send to a phone nearby: opened a dialog
+
+- Settings > Your data > Move to a new phone > From a file: opened another app (com.google.android.documentsui)
+
+![Settings > Your data > Move to a new phone > About From a file](shots/039-settings-your-data-move-to-a-new-phone-about-from-a-file.png)  
+Settings > Your data > Move to a new phone > About From a file
+
+- Settings > Your data > Move to a new phone > About From a file: opened a dialog
+
+![Settings > Your data > Move to a new phone > Scan another phone's code](shots/040-settings-your-data-move-to-a-new-phone-scan-another-phone-s-.png)  
+Settings > Your data > Move to a new phone > Scan another phone's code
+
+- Settings > Your data > Move to a new phone > Scan another phone's code: opened a dialog
+
+![Settings > Your data > Move to a new phone > About Scan another phone's code](shots/041-settings-your-data-move-to-a-new-phone-about-scan-another-ph.png)  
+Settings > Your data > Move to a new phone > About Scan another phone's code
+
+- Settings > Your data > Move to a new phone > About Scan another phone's code: opened a dialog
+
+![Settings > Your data > About Move to a new phone](shots/042-settings-your-data-about-move-to-a-new-phone.png)  
+Settings > Your data > About Move to a new phone
+
+- Settings > Your data > About Move to a new phone: opened a dialog
+
+![Settings > Your data > What's stored](shots/043-settings-your-data-what-s-stored.png)  
+Settings > Your data > What's stored
+
+- Settings > Your data > What's stored: opened a dialog
+
+![Settings > Your data > About What's stored](shots/044-settings-your-data-about-what-s-stored.png)  
+Settings > Your data > About What's stored
+
+- Settings > Your data > About What's stored: opened a dialog
+
+![Settings > Recycle bin](shots/045-settings-recycle-bin.png)  
+Settings > Recycle bin
+
+- Settings > Recycle bin: opened a new screen
+
+![Settings > Recycle bin > More](shots/046-settings-recycle-bin-more.png)  
+Settings > Recycle bin > More
+
+- Settings > Recycle bin > More: opened a new screen
+
+![Settings > Recycle bin > More > Turn off the recycle bin. Deleting is then for good straight away](shots/047-settings-recycle-bin-more-turn-off-the-recycle-bin-deleting-.png)  
+Settings > Recycle bin > More > Turn off the recycle bin. Deleting is then for good straight away
+
+- Settings > Recycle bin > More > Turn off the recycle bin. Deleting is then for good straight away: opened a dialog
+
+![Settings > Recycle bin > More > Viewing photos](shots/048-settings-recycle-bin-more-viewing-photos.png)  
+Settings > Recycle bin > More > Viewing photos
+
+- Settings > Recycle bin > More > Viewing photos: opened a new screen
+
+![Settings > Recycle bin > More > Videos and live photos](shots/049-settings-recycle-bin-more-videos-and-live-photos.png)  
+Settings > Recycle bin > More > Videos and live photos
+
+- Settings > Recycle bin > More > Videos and live photos: opened a new screen
+
+![Settings > Recycle bin > More > Editing](shots/050-settings-recycle-bin-more-editing.png)  
+Settings > Recycle bin > More > Editing
+
+- Settings > Recycle bin > More > Editing: opened a new screen
+
+![Settings > Recycle bin > More > Folders and albums](shots/051-settings-recycle-bin-more-folders-and-albums.png)  
+Settings > Recycle bin > More > Folders and albums
+
+- Settings > Recycle bin > More > Folders and albums: opened a new screen
+
+![Settings > Recycle bin > More > Hidden folders](shots/052-settings-recycle-bin-more-hidden-folders.png)  
+Settings > Recycle bin > More > Hidden folders
+
+- Settings > Recycle bin > More > Hidden folders: opened a new screen
+
+![Settings > Recycle bin > More > Notifications](shots/053-settings-recycle-bin-more-notifications.png)  
+Settings > Recycle bin > More > Notifications
+
+- Settings > Recycle bin > More > Notifications: opened a new screen
+
+![Settings > Recycle bin > More > Permissions](shots/054-settings-recycle-bin-more-permissions.png)  
+Settings > Recycle bin > More > Permissions
+
+- Settings > Recycle bin > More > Permissions: opened a new screen
+
+![Settings > Recycle bin > More > Make it yours](shots/055-settings-recycle-bin-more-make-it-yours.png)  
+Settings > Recycle bin > More > Make it yours
+
+- Settings > Recycle bin > More > Make it yours: opened a new screen
+
+![Settings > Recycle bin > More > Accessibility](shots/056-settings-recycle-bin-more-accessibility.png)  
+Settings > Recycle bin > More > Accessibility
+
+- Settings > Recycle bin > More > Accessibility: opened a new screen
+
+![Settings > Recycle bin > More > Language and region](shots/057-settings-recycle-bin-more-language-and-region.png)  
+Settings > Recycle bin > More > Language and region
+
+- Settings > Recycle bin > More > Language and region: opened a new screen
+
+![Settings > Recycle bin > More > Format](shots/058-settings-recycle-bin-more-format.png)  
+Settings > Recycle bin > More > Format
+
+- Settings > Recycle bin > More > Format: opened a new screen
+
+![Settings > Recycle bin > More > Privacy and security](shots/059-settings-recycle-bin-more-privacy-and-security.png)  
+Settings > Recycle bin > More > Privacy and security
+
+- Settings > Recycle bin > More > Privacy and security: opened a new screen
+
+![Settings > Recycle bin > More > Help](shots/060-settings-recycle-bin-more-help.png)  
+Settings > Recycle bin > More > Help
+
+- Settings > Recycle bin > More > Help: opened a new screen
+
+![Settings > Recycle bin > More > About](shots/061-settings-recycle-bin-more-about.png)  
+Settings > Recycle bin > More > About
+
+- Settings > Recycle bin > More > About: opened a new screen
 
 
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:J3Gl-ERLBeyUOq065ztjau38ihY3wrmPHUtc13_XEF1-i85TxOvFeIcjCCs2aQmtmqA1HQB1", "dev_Ds2-ZJDR.", "on", null]], "records": {}}
+- first install, after the Plenty Connect app: {"devices": [["s1:kOoLTQtegFlfDvMasfsbdfnpkcvoD3DPICoasQihxpXiBMTiaQs4CvmSu_dSwI_e2qLJA-59", "dev_ob31Qo4R.", "on", null]], "records": {}}
 
-![reinstalled: first open 1](shots/036-reinstalled-first-open-1.png)  
+![reinstalled: first open 1](shots/062-reinstalled-first-open-1.png)  
 reinstalled: first open 1
 
-![reinstalled: first open 2](shots/037-reinstalled-first-open-2.png)  
+![reinstalled: first open 2](shots/063-reinstalled-first-open-2.png)  
 reinstalled: first open 2
 
-![reinstalled: first open 3](shots/038-reinstalled-first-open-3.png)  
+![reinstalled: first open 3](shots/064-reinstalled-first-open-3.png)  
 reinstalled: first open 3
 
-![reinstalled: after Use Plenty Connect](shots/039-reinstalled-after-use-plenty-connect.png)  
+![reinstalled: after Use Plenty Connect](shots/065-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["s1:J3Gl-ERLBeyUOq065ztjau38ihY3wrmPHUtc13_XEF1-i85TxOvFeIcjCCs2aQmtmqA1HQB1", "dev_Ds2-ZJDR.", "removed", "dev_U4nZp1w4OhA2"], ["s1:J3Gl-ERLBeyUOq065ztjau38ihY3wrmPHUtc13_XEF1-i85TxOvFeIcjCCs2aQmtmqA1HQB1", "dev_U4nZp1w4.", "on", null]], "records": {}}
+- uninstalled and installed again: {"devices": [["s1:kOoLTQtegFlfDvMasfsbdfnpkcvoD3DPICoasQihxpXiBMTiaQs4CvmSu_dSwI_e2qLJA-59", "dev_ob31Qo4R.", "removed", "dev_ZibzRI_zDkU7"], ["s1:kOoLTQtegFlfDvMasfsbdfnpkcvoD3DPICoasQihxpXiBMTiaQs4CvmSu_dSwI_e2qLJA-59", "dev_ZibzRI_z.", "on", null]], "records": {}}
 
-![reinstalled: main screen](shots/040-reinstalled-main-screen.png)  
+![reinstalled: main screen](shots/066-reinstalled-main-screen.png)  
 reinstalled: main screen
 
-![Plenty Connect page](shots/041-plenty-connect-page.png)  
+![Plenty Connect page](shots/067-plenty-connect-page.png)  
 Plenty Connect page
 
-![left Plenty Connect](shots/042-left-plenty-connect.png)  
+![left Plenty Connect](shots/068-left-plenty-connect.png)  
 left Plenty Connect
 
-- left and joined again: {"devices": [["s1:J3Gl-ERLBeyUOq065ztjau38ihY3wrmPHUtc13_XEF1-i85TxOvFeIcjCCs2aQmtmqA1HQB1", "dev_Ds2-ZJDR.", "removed", "dev_U4nZp1w4OhA2"], ["s1:J3Gl-ERLBeyUOq065ztjau38ihY3wrmPHUtc13_XEF1-i85TxOvFeIcjCCs2aQmtmqA1HQB1", "dev_U4nZp1w4.", "on", null]], "records": {}}
+![join screen](shots/069-join-screen.png)  
+join screen
+
+- left and joined again: {"devices": [["s1:kOoLTQtegFlfDvMasfsbdfnpkcvoD3DPICoasQihxpXiBMTiaQs4CvmSu_dSwI_e2qLJA-59", "dev_ob31Qo4R.", "removed", "dev_ZibzRI_zDkU7"], ["s1:kOoLTQtegFlfDvMasfsbdfnpkcvoD3DPICoasQihxpXiBMTiaQs4CvmSu_dSwI_e2qLJA-59", "dev_ZibzRI_z.", "on", null]], "records": {}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -237,5 +358,5 @@ left Plenty Connect
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.20.0 on port 8787, data in /tmp/household-OzEtp1
+Plenty Connect 0.20.2 on port 8787, data in /tmp/household-3Pzxmv
 ```
