@@ -4,6 +4,7 @@
 
 - Nothing happened after tapping **Settings > Viewing photos > About Swipe down to close**
 - Nothing happened after tapping **Settings > Make it yours > About Spacing**
+- Nothing happened after tapping **Settings > Make it yours > Names under the tabs, Always**
 Screen: tablet, 1600x2560, text 1x
 
 
@@ -521,7 +522,7 @@ Settings > Make it yours > About Corners
 
 - Settings > Make it yours > About Spacing: **nothing happened**
 
-- Settings > Make it yours > Names under the tabs, Always: opened another app (com.android.chrome)
+- Settings > Make it yours > Names under the tabs, Always: **nothing happened**
 
 ![Settings > Make it yours > About Names under the tabs](shots/102-settings-make-it-yours-about-names-under-the-tabs.png)  
 Settings > Make it yours > About Names under the tabs
@@ -689,10 +690,10 @@ Settings > About
 
 - Settings > About: opened a new screen
 
-- Settings > About > Version, 0.20.1 (4): changed something on the page
+- Settings > About > Version, 0.20.2 (5): changed something on the page
 
-![Settings > About > Version, 0.20.1 (4) (changed)](shots/134-settings-about-version-0-20-1-4-changed.png)  
-Settings > About > Version, 0.20.1 (4) (changed)
+![Settings > About > Version, 0.20.2 (5) (changed)](shots/134-settings-about-version-0-20-2-5-changed.png)  
+Settings > About > Version, 0.20.2 (5) (changed)
 
 ![Settings > About > About Version](shots/135-settings-about-about-version.png)  
 Settings > About > About Version
@@ -736,119 +737,107 @@ dark (true black): first open 3
 ![dark (true black): first open 4](shots/140-dark-true-black-first-open-4.png)  
 dark (true black): first open 4
 
-![dark (true black): first open 5](shots/141-dark-true-black-first-open-5.png)  
-dark (true black): first open 5
-
-![dark (true black): first open 6](shots/142-dark-true-black-first-open-6.png)  
-dark (true black): first open 6
-
-![dark (true black): first open 7](shots/143-dark-true-black-first-open-7.png)  
-dark (true black): first open 7
-
-![dark (true black): first open 8](shots/144-dark-true-black-first-open-8.png)  
-dark (true black): first open 8
-
-![dark (true black): main screen](shots/145-dark-true-black-main-screen.png)  
+![dark (true black): main screen](shots/141-dark-true-black-main-screen.png)  
 dark (true black): main screen
 
-![dark (true black): tab Photos, tab 1 of 3](shots/146-dark-true-black-tab-photos-tab-1-of-3.png)  
+![dark (true black): tab Photos, tab 1 of 3](shots/142-dark-true-black-tab-photos-tab-1-of-3.png)  
 dark (true black): tab Photos, tab 1 of 3
 
-![dark (true black): tab Albums, tab 2 of 3](shots/147-dark-true-black-tab-albums-tab-2-of-3.png)  
+![dark (true black): tab Albums, tab 2 of 3](shots/143-dark-true-black-tab-albums-tab-2-of-3.png)  
 dark (true black): tab Albums, tab 2 of 3
 
-![dark (true black): tab Favourites, tab 3 of 3](shots/148-dark-true-black-tab-favourites-tab-3-of-3.png)  
+![dark (true black): tab Favourites, tab 3 of 3](shots/144-dark-true-black-tab-favourites-tab-3-of-3.png)  
 dark (true black): tab Favourites, tab 3 of 3
 
-![dark (true black): top bar More](shots/149-dark-true-black-top-bar-more.png)  
+![dark (true black): top bar More](shots/145-dark-true-black-top-bar-more.png)  
 dark (true black): top bar More
 
-![dark (true black): settings](shots/150-dark-true-black-settings.png)  
+![dark (true black): settings](shots/146-dark-true-black-settings.png)  
 dark (true black): settings
 
-![Settings > Plenty Connect](shots/151-settings-plenty-connect.png)  
+![Settings > Plenty Connect](shots/147-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen
 
-![Settings > Other ways to sync](shots/152-settings-other-ways-to-sync.png)  
+![Settings > Other ways to sync](shots/148-settings-other-ways-to-sync.png)  
 Settings > Other ways to sync
 
 - Settings > Other ways to sync: opened a new screen
 
-![Settings > Your data](shots/153-settings-your-data.png)  
+![Settings > Your data](shots/149-settings-your-data.png)  
 Settings > Your data
 
 - Settings > Your data: opened a new screen
 
-![Settings > Recycle bin](shots/154-settings-recycle-bin.png)  
+![Settings > Recycle bin](shots/150-settings-recycle-bin.png)  
 Settings > Recycle bin
 
 - Settings > Recycle bin: opened a new screen
 
-![Settings > Viewing photos](shots/155-settings-viewing-photos.png)  
+![Settings > Viewing photos](shots/151-settings-viewing-photos.png)  
 Settings > Viewing photos
 
 - Settings > Viewing photos: opened a new screen
 
-![Settings > Videos and live photos](shots/156-settings-videos-and-live-photos.png)  
+![Settings > Videos and live photos](shots/152-settings-videos-and-live-photos.png)  
 Settings > Videos and live photos
 
 - Settings > Videos and live photos: opened a new screen
 
-![Settings > Editing](shots/157-settings-editing.png)  
+![Settings > Editing](shots/153-settings-editing.png)  
 Settings > Editing
 
 - Settings > Editing: opened a new screen
 
-![Settings > Folders and albums](shots/158-settings-folders-and-albums.png)  
+![Settings > Folders and albums](shots/154-settings-folders-and-albums.png)  
 Settings > Folders and albums
 
 - Settings > Folders and albums: opened a new screen
 
-![Settings > Hidden folders](shots/159-settings-hidden-folders.png)  
+![Settings > Hidden folders](shots/155-settings-hidden-folders.png)  
 Settings > Hidden folders
 
 - Settings > Hidden folders: opened a new screen
 
-![Settings > Notifications](shots/160-settings-notifications.png)  
+![Settings > Notifications](shots/156-settings-notifications.png)  
 Settings > Notifications
 
 - Settings > Notifications: opened a new screen
 
-![Settings > Permissions](shots/161-settings-permissions.png)  
+![Settings > Permissions](shots/157-settings-permissions.png)  
 Settings > Permissions
 
 - Settings > Permissions: opened a new screen
 
-![Settings > Make it yours](shots/162-settings-make-it-yours.png)  
+![Settings > Make it yours](shots/158-settings-make-it-yours.png)  
 Settings > Make it yours
 
 - Settings > Make it yours: opened a new screen
 
-![Settings > Accessibility](shots/163-settings-accessibility.png)  
+![Settings > Accessibility](shots/159-settings-accessibility.png)  
 Settings > Accessibility
 
 - Settings > Accessibility: opened a new screen
 
-![Settings > Language and region](shots/164-settings-language-and-region.png)  
+![Settings > Language and region](shots/160-settings-language-and-region.png)  
 Settings > Language and region
 
 - Settings > Language and region: opened a new screen
 
 - Settings > Format: opened another app (com.android.chrome)
 
-![Settings > Privacy and security](shots/165-settings-privacy-and-security.png)  
+![Settings > Privacy and security](shots/161-settings-privacy-and-security.png)  
 Settings > Privacy and security
 
 - Settings > Privacy and security: opened a new screen
 
-![Settings > Help](shots/166-settings-help.png)  
+![Settings > Help](shots/162-settings-help.png)  
 Settings > Help
 
 - Settings > Help: opened a new screen
 
-![Settings > About](shots/167-settings-about.png)  
+![Settings > About](shots/163-settings-about.png)  
 Settings > About
 
 - Settings > About: opened a new screen
@@ -857,5 +846,5 @@ Settings > About
 ## The icon on the home screen
 
 
-![app drawer](shots/168-app-drawer.png)  
+![app drawer](shots/164-app-drawer.png)  
 app drawer
