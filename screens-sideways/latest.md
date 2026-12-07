@@ -1,15 +1,23 @@
 # screens-sideways: success
 
-- commit: ca6caa9f7735576894c19c803413bf5afb9f099c
+- commit: a717f50fb6b3598562b76a6f5aa0cf8aae3a5d0b
 - ref: main
-- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/47695636912
-- time: 2026-12-07T00:28:55Z
+- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/47802885827
+- time: 2026-12-07T12:38:16Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+- Settings > Viewing photos > About Turning the screen: opened a dialog
+- Settings > Viewing photos > Sharpest when zoomed in: changed something on the page
+- Settings > Viewing photos > About Sharpest when zoomed in: opened a dialog
+- Settings > Viewing photos > Zoom in all the way: changed something on the page
+- Settings > Viewing photos > About Zoom in all the way: opened a dialog
+- Settings > Viewing photos > Swipe down to close: changed something on the page
+- Settings > Viewing photos > About Swipe down to close: opened a dialog
+- Settings > Videos and live photos: opened a new screen
 - Settings > Videos and live photos > Play videos when they open: changed something on the page
 - Settings > Videos and live photos > Play videos again when they end: changed something on the page
 - Settings > Videos and live photos > Pick up where you left off: changed something on the page
@@ -97,14 +105,6 @@
 - Settings > Language and region > Language, English: opened a dialog
 - Settings > Language and region > About Language: opened a dialog
 - Settings > Language and region > Region, As the phone: United States: opened a dialog
-- Settings > Language and region > About Region: opened a dialog
-- Settings > Language and region > Format: opened a new screen
-- Settings > Format: opened a new screen
-- Settings > Format > Units, Region default: Imperial: opened a dialog
-- Settings > Format > About Units: opened a dialog
-- Settings > Format > Temperature, Region default: Fahrenheit (°F): opened a dialog
-- Settings > Format > About Temperature: opened a dialog
-- Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 
 ## dark (true black)
 
