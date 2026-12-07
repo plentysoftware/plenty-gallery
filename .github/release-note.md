@@ -1,7 +1,8 @@
-**Plenty Gallery 0.20.1 (beta)** is a small fix-up of 0.20.0.
+**Plenty Gallery 0.20.2 (beta)** sends photos and videos to your family sealed, and big videos work.
 
-- **The hidden-folder lock stays on this phone.** Its password, whether it's on, and how it's unlocked never go in a settings file, Move to a new phone or your other phone, so a file can't lock folders on a phone that has no password for them. Folder paths and what's shown for now stay here too.
-- **Says why your settings weren't kept.** If your Plenty Connect server turns Gallery's settings down, the Plenty Connect page gives the server's reason in plain words.
-- **From the shared Plenty code:** long setting names and values wrap instead of being cut off, hints in text boxes are easier to read, the last settings row stays clear of a tablet's taskbar, About says "Version copied" when you tap the version, and Fossify's pickers and text boxes match the Plenty look.
+- **Sealed photos and videos.** Sharing with your family now seals everything on your phone, so your own server can't see the photos, the videos or even their names. Only the other person's Plenty Gallery can open them. They're taken off your server the moment they're saved (or after 7 days).
+- **Big videos.** A long video goes up and comes down as a stream, so it doesn't need to fit in your phone's memory. A send can be up to 2 GB. Photos and videos you send together arrive together, one parcel for each person.
+- **Waiting for you.** When someone sends you photos, Gallery says so and waits for you: tap to see what's there, then **Save** or **Turn down**. Nothing downloads until you say. You can also find them any time in the ⋮ menu under **Waiting for you**. They're saved in Pictures › Plenty Gallery › their name.
+- **Nobody is left out.** If someone hasn't updated Plenty Gallery yet, they still get your photos the older way, and the share screen tells you who. Your photos are still only ever sent when you choose to send them, with the location taken out unless you turn that off.
 
-Nothing on your phone or your server is changed or removed. Your photos only ever leave the phone when you share them. Works with Plenty Connect 0.20.0 and later.
+Needs Plenty Connect 0.20.0 or later. Big videos are sent at home or over https.

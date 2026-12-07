@@ -10,17 +10,18 @@ _Loaded automatically at the start of every session. Kept short on purpose. The 
 - **Colours:** app #2A2F36 · accent #E0603F (`plenty_default_bar` / `plenty_default_accent` in `res/values`)
 - **Bottom bar:** Photos / Albums / Favourites
 - **Built on:** Fossify Gallery (GPL-3.0), with Android Image Cropper; Plenty code under `org/plentysoftware/gallery/plenty`
-- **Plenty Connect syncs:** settings; photos only when shared with family (PhotoShares), never your library
+- **Plenty Connect syncs:** settings; photos and videos only when sent to family (sealed parcels, `parcels/`; older family shares in PhotoShares for phones without the new Gallery), never your library
 - **Where things are:**
   - main screens: `app/src/main/kotlin/org/plentysoftware/gallery/plenty/HomeActivity.kt`, `activities/MainActivity.kt` (Fossify)
   - settings sections: `plenty/GallerySettingsActivity.kt`
-  - sync source: `plenty/GallerySync.kt` (settings), `plenty/PhotoShares.kt` (family shares), `plenty/GalleryPhoneSync.kt`
+  - sync source: `plenty/GallerySync.kt` (settings), `plenty/PhotoShares.kt` (older family shares), `plenty/GalleryPhoneSync.kt`
+  - sealed photo parcels: `parcels/PhotoParcels.kt` (send, pick up, notice), `ParcelClient.kt` (server calls), `Parcel.kt` (sealing; same format as Plenty Files), `Pack.kt` (the zip's name and rules)
   - data / database: Fossify's media database, `plenty/GalleryData.kt` (Your data)
 - **App decisions that stick:**
   - **Never the photo library on the server**; photos leave the phone only when shared.
   - Settings live in the shared Prefs file; folders, paths and the hidden-folder lock are `phoneOnly`.
   - The recycle bin is Gallery's own (photos keep their place until it's emptied).
-  - Photo shares as parcels: an idea held for Declan's go.
+  - Photos and videos go to family as sealed parcels (0.20.2): one zip per send, sealed once, one parcel per person, 2 GB at most, picked up only when the person taps Save. People whose Gallery has no inbox key still get the older share. `Parcel.kt` is a copy of Files' until the shared code has one.
 
 ## Rules that never bend
 
