@@ -17,6 +17,7 @@ import org.fossify.commons.helpers.ensureBackgroundThread
 import org.plentysoftware.connect.Connect
 import org.plentysoftware.gallery.R
 import org.plentysoftware.gallery.extensions.shareMediaPaths
+import org.plentysoftware.gallery.parcels.PhotoParcels
 import org.plentysoftware.share.PlentyExport
 import org.plentysoftware.share.PlentyFiles
 import org.plentysoftware.share.PlentyLan
@@ -24,13 +25,14 @@ import org.plentysoftware.share.SendOnce
 import org.plentysoftware.theme.PlentyTheme
 import org.plentysoftware.ui.PlentyUi
 import org.plentysoftware.ui.PlentyAlertBuilder
+import org.plentysoftware.ui.PlentyDialogs
 import java.io.File
 import java.util.zip.CRC32
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 
 /**
- * Sharing photos, the Plenty way: to your family through your own Plenty Connect server, to someone next to you with a
+ * Sharing photos, the Plenty way: to your family through your own Plenty Connect server (sealed parcels, so big videos work), to someone next to you with a
  * QR code (phone to phone over the Wi-Fi), or to any other app. Always full quality; the location can be taken out.
  */
 object ShareSheet {
@@ -125,7 +127,17 @@ object ShareSheet {
             }
             draw()
             box.addView(sendBtn, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(10) })
-            box.addView(PlentyUi.text(a, a.getString(R.string.pg_share_family_info), 0.8f).apply { alpha = 0.7f; setPadding(0, dp(6), 0, 0) })
+            val familyInfo = PlentyUi.text(a, a.getString(R.string.pg_share_family_info), 0.8f).apply { alpha = 0.7f; setPadding(0, dp(6), 0, 0) }
+            box.addView(familyInfo)
+            // who can be sent sealed photos (and big videos) is asked of the server in the background
+            ensureBackgroundThread {
+                val sealed = PhotoParcels.sealedPeople(a)
+                if (sealed != null && sealed.isNotEmpty()) a.runOnUiThread {
+                    val without = people.filter { it.first !in sealed }.map { it.second }
+                    familyInfo.text = a.getString(R.string.pg_parcel_family_info) +
+                        if (without.isEmpty()) "" else "\n" + a.getString(R.string.pg_parcel_family_plain, without.joinToString(", "))
+                }
+            }
         }
 
         box.addView(label(a.getString(R.string.pg_share_nearby)))
@@ -150,13 +162,19 @@ object ShareSheet {
 
     private fun sendFamily(a: Activity, paths: List<String>, to: List<String>, strip: Boolean) {
         val progress = PlentyAlertBuilder(a).setTitle(R.string.pg_sending).setMessage(a.getString(R.string.pg_sending_n, 0, paths.size)).setCancelable(false).show()
+        var shown = ""
         ensureBackgroundThread {
-            val out = PhotoShares.send(a, paths, to, strip) { done, total ->
-                a.runOnUiThread { progress.setMessage(a.getString(R.string.pg_sending_n, done, total)) }
+            val out = PhotoParcels.send(a, paths, to, strip) { text ->
+                // only when the words change (sealing and sending report every few KB)
+                if (text != shown) {
+                    shown = text
+                    a.runOnUiThread { progress.setMessage(text) }
+                }
             }
             a.runOnUiThread {
                 progress.dismiss()
-                a.toast(out.problem ?: a.resources.getQuantityString(R.plurals.pg_sent_n, out.sent, out.sent))
+                if (out.problem) PlentyDialogs.show(a, a.getString(R.string.pg_share_failed), out.message, a.getString(org.fossify.commons.R.string.ok), {})
+                else a.toast(out.message)
             }
         }
     }

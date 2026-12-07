@@ -31,12 +31,17 @@ class App : FossifyApp() {
         org.plentysoftware.connect.ConnectSync.register(this) { c, force, done ->
             org.plentysoftware.gallery.plenty.PhotoShares.maybeSync(c, force) { problem ->
                 org.fossify.commons.helpers.ensureBackgroundThread {
+                    // sealed photos and videos waiting for this phone (and this phone's inbox key given to the server)
+                    org.plentysoftware.gallery.parcels.PhotoParcels.checkQuietly(c, force)
                     val settings = org.plentysoftware.gallery.plenty.GallerySync.syncOnce(c, force)
                     done(problem ?: settings)
                 }
             }
         }
-        org.plentysoftware.connect.Connect.onLeft = { c -> org.plentysoftware.gallery.plenty.GallerySync.forget(c) }
+        org.plentysoftware.connect.Connect.onLeft = { c ->
+            org.plentysoftware.gallery.plenty.GallerySync.forget(c)
+            org.plentysoftware.gallery.parcels.PhotoParcels.forget(c)
+        }
         // Gallery's own settings (in the shared "Prefs" file) with their defaults, so a settings file, Move your data
         // and phone sync give a new phone every one of them, not only the ones it has already set
         org.plentysoftware.settings.PlentySettingsFile.addDefaults(org.plentysoftware.settings.PlentySettingsFile.MAIN_FILE, org.plentysoftware.gallery.plenty.PlentyPrefs.DEFAULTS)
@@ -58,5 +63,6 @@ class App : FossifyApp() {
         org.plentysoftware.bin.PlentyBin.opener = { a -> a.startActivity(android.content.Intent(a, org.plentysoftware.gallery.plenty.BinActivity::class.java)) }
         org.plentysoftware.bin.PlentyBin.emptier = { c -> org.plentysoftware.gallery.plenty.Bin.emptyAll(c) }
         org.plentysoftware.gallery.plenty.PhotoShares.channels(this)
+        org.plentysoftware.gallery.parcels.PhotoParcels.channels(this)
     }
 }

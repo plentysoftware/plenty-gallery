@@ -193,4 +193,47 @@
         <item quantity="one">%d year ago</item>
         <item quantity="other">%d years ago</item>
     </plurals>
+
+    <!-- Photos and videos sent as sealed parcels (0.20.2) -->
+    <string name="pg_parcel_channel">Photos waiting for you</string>
+    <string name="pg_parcel_channel_desc">When someone sends you photos or videos through your Plenty Connect server, to save when you\'re ready</string>
+    <plurals name="pg_n_photos">
+        <item quantity="one">%d photo</item>
+        <item quantity="other">%d photos</item>
+    </plurals>
+    <plurals name="pg_n_videos">
+        <item quantity="one">%d video</item>
+        <item quantity="other">%d videos</item>
+    </plurals>
+    <string name="pg_parcel_counts">%1$s and %2$s</string>
+    <string name="pg_parcel_notice_title">%1$s sent you %2$s</string>
+    <string name="pg_parcel_notice_text">%1$s. Tap to save them to your phone.</string>
+    <string name="pg_parcel_waiting_title">Waiting for you</string>
+    <string name="pg_parcel_waiting">Waiting for you</string>
+    <string name="pg_parcel_waiting_info">Photos and videos people sent you through Plenty Connect</string>
+    <string name="pg_parcel_loading">Looking for photos…</string>
+    <string name="pg_parcel_nothing">Nothing is waiting for you right now.</string>
+    <string name="pg_parcel_from">From %1$s</string>
+    <string name="pg_parcel_row_info">%1$s · %2$s</string>
+    <string name="pg_parcel_ask">%1$s (%2$s). They\'ll be saved in Pictures › Plenty Gallery › %3$s, and taken off your server.</string>
+    <string name="pg_parcel_save">Save</string>
+    <string name="pg_parcel_turn_down">Turn down</string>
+    <string name="pg_parcel_receiving">Receiving…</string>
+    <string name="pg_parcel_receiving_pct">Receiving… %1$d%%</string>
+    <string name="pg_parcel_unpacking">Saving…</string>
+    <string name="pg_parcel_saved_title">Saved</string>
+    <string name="pg_parcel_saved">Saved %1$s in Pictures › Plenty Gallery › %2$s.</string>
+    <string name="pg_parcel_receive_failed">Couldn\'t get them. Nothing was saved, and they\'re still waiting for you.</string>
+    <string name="pg_parcel_damaged">They arrived damaged, or changed on the way, so nothing was saved.</string>
+    <string name="pg_parcel_no_room">There isn\'t enough room on this phone. It needs about %1$s free.</string>
+    <string name="pg_parcel_cant_reach">Can\'t reach your server. Check you\'re connected, and try again.</string>
+    <string name="pg_parcel_needs_update">Your Plenty Connect server needs updating before it can take sealed photos.</string>
+    <string name="pg_parcel_sealing">Getting them ready… %1$d%%</string>
+    <string name="pg_parcel_sending_to">Sending to %1$s… %2$d%%</string>
+    <string name="pg_parcel_sent">Sent to %1$s</string>
+    <string name="pg_parcel_failed_for">Couldn\'t send to %1$s. %2$s</string>
+    <string name="pg_parcel_too_big">That\'s too much for one send (the most is 2 GB). Send fewer at once.</string>
+    <string name="pg_parcel_no_room_send">There isn\'t enough free room on this phone to get them ready (about %1$s). Free some space and try again.</string>
+    <string name="pg_parcel_family_info">Sealed on this phone so your server can\'t see them, and taken off the server as soon as they\'re saved (or after 7 days). Big videos work.</string>
+    <string name="pg_parcel_family_plain">%1$s need the newest Plenty Gallery to get them sealed. Until then they get them the older way.</string>
 </resources>

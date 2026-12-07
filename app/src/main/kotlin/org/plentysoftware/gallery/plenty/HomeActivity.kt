@@ -154,6 +154,16 @@ class HomeActivity : SimpleActivity() {
         }
         draw()
         PhotoShares.maybeSync(this)
+        // opened from "… sent you photos": show what's waiting
+        if (intent.getBooleanExtra(org.plentysoftware.gallery.parcels.PhotoParcels.EXTRA_PICK_UP, false)) {
+            intent.removeExtra(org.plentysoftware.gallery.parcels.PhotoParcels.EXTRA_PICK_UP)
+            org.plentysoftware.gallery.parcels.PhotoParcels.pickUp(this)
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
     }
 
     override fun onDestroy() {
@@ -451,6 +461,9 @@ class HomeActivity : SimpleActivity() {
         })
         items.add(PlentyListItem(getString(R.string.pg_receive), getString(R.string.pg_receive_info), icon = R.drawable.pg_ic_qr) {
             org.plentysoftware.share.PlentyScanActivity.start(this, org.plentysoftware.share.PlentyScanActivity.RECEIVE)
+        })
+        if (org.plentysoftware.connect.Connect.client(this).isJoined) items.add(PlentyListItem(getString(R.string.pg_parcel_waiting), getString(R.string.pg_parcel_waiting_info), icon = R.drawable.pg_ic_photos) {
+            org.plentysoftware.gallery.parcels.PhotoParcels.pickUp(this)
         })
         if (config.useRecycleBin) items.add(PlentyListItem(getString(R.string.pg_recycle_bin), icon = org.fossify.commons.R.drawable.plenty_ic_bin) {
             startActivity(Intent(this, BinActivity::class.java))
