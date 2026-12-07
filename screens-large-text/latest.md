@@ -1,9 +1,9 @@
 # screens-large-text: success
 
-- commit: ca6caa9f7735576894c19c803413bf5afb9f099c
+- commit: a717f50fb6b3598562b76a6f5aa0cf8aae3a5d0b
 - ref: main
-- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/47695636912
-- time: 2026-12-06T23:43:20Z
+- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/47802885827
+- time: 2026-12-07T11:37:29Z
 
 ## Errors
 ```
@@ -81,7 +81,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/06/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/07/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -94,13 +94,13 @@
 - Settings > Privacy and security > About Hide from screenshots: opened a dialog
 - Settings > Help: opened a new screen
 - Settings > About: opened a new screen
-- Settings > About > Version, 0.20.1 (4): changed something on the page
+- Settings > About > Version, 0.20.2 (5): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
 - Settings > About > What's new: opened another app (com.android.chrome)
 - Settings > About > Fossify: opened another app (com.android.chrome)
 - Settings > About > About Fossify: opened a dialog
-- Settings > About > Fossify Gallery: opened another app (com.android.chrome)
+- Settings > About > Fossify Gallery: opened a web page in the browser
 - Settings > About > AndroidX Media3: opened another app (com.android.chrome)
 - Settings > About > NextLib (FFmpeg): opened another app (com.android.chrome)
 - Settings > About > Android Image Cropper: opened another app (com.android.chrome)
