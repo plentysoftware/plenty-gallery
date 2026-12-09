@@ -1,20 +1,17 @@
 # household: success
 
-- commit: a717f50fb6b3598562b76a6f5aa0cf8aae3a5d0b
+- commit: 3b775b6ab3ee872e5f9dcf518b66265a17a53662
 - ref: main
-- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/47802885757
-- time: 2026-12-07T11:11:37Z
+- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/48325205057
+- time: 2026-12-09T17:54:51Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-gallery/plenty-gallery/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:54:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-gallery/plenty-gallery/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:55:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-gallery/plenty-gallery/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:56:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-gallery/plenty-gallery/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:57:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-gallery/plenty-gallery/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ConnectPage.kt:218:37 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ConnectPage.kt:221:37 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-gallery/plenty-gallery/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsFile.kt:247:25 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
 w: file:///home/runner/work/plenty-gallery/plenty-gallery/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:489:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-gallery/plenty-gallery/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:574:13 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
@@ -35,6 +32,10 @@ w: file:///home/runner/work/plenty-gallery/plenty-gallery/.household/plenty-conn
 > Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
 
 > Task :app:compileFossDebugKotlin
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:114:19 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:116:112 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:124:51 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:127:53 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
 w: file:///home/runner/work/plenty-gallery/plenty-gallery/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/JoinQr.kt:167:18 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-gallery/plenty-gallery/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/SignInActivity.kt:35:50 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
 
@@ -47,7 +48,7 @@ w: file:///home/runner/work/plenty-gallery/plenty-gallery/.household/plenty-conn
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796640409721.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796837570379.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-gallery/plenty-gallery/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -57,7 +58,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 27s
+BUILD SUCCESSFUL in 1m 26s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
@@ -73,9 +74,8 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 - Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a dialog
 - Settings > Plenty Connect > About Sync in the background: opened a dialog
 - Settings > Plenty Connect > About Encrypted link: opened a dialog
-- Settings > Plenty Connect > Sync now, Synced: **nothing happened**
+- Settings > Plenty Connect > Sync now, Synced: synced (the row may already read Synced)
 - Settings > Plenty Connect > Photos you send to your family (nothing is backed up): changed something on the page
-- Settings > Plenty Connect > Your look and settings (colours, accessibility, how photos show): changed something on the page
 - Settings > Other ways to sync: opened a new screen
 - Settings > Other ways to sync > Sync with your other phone, Off: opened a new screen
 - Settings > Other ways to sync > Sync with your other phone, Off > Pair a phone: opened a new screen
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:vaVwSA_E1y0SF4eepeKR3XbyVBC8DYBebGdD1_kPXbWZFFfYEIfIlAGZo_qPY9aZEFd-Ayhv", "dev_AXPJ5Jks.", "on", null]], "records": {}}
-- uninstalled and installed again: {"devices": [["s1:vaVwSA_E1y0SF4eepeKR3XbyVBC8DYBebGdD1_kPXbWZFFfYEIfIlAGZo_qPY9aZEFd-Ayhv", "dev_AXPJ5Jks.", "removed", "dev_ZlW_8sNHgNI1"], ["s1:vaVwSA_E1y0SF4eepeKR3XbyVBC8DYBebGdD1_kPXbWZFFfYEIfIlAGZo_qPY9aZEFd-Ayhv", "dev_ZlW_8sNH.", "on", null]], "records": {}}
-- left and joined again: {"devices": [["s1:vaVwSA_E1y0SF4eepeKR3XbyVBC8DYBebGdD1_kPXbWZFFfYEIfIlAGZo_qPY9aZEFd-Ayhv", "dev_AXPJ5Jks.", "removed", "dev_ZlW_8sNHgNI1"], ["s1:vaVwSA_E1y0SF4eepeKR3XbyVBC8DYBebGdD1_kPXbWZFFfYEIfIlAGZo_qPY9aZEFd-Ayhv", "dev_ZlW_8sNH.", "on", null]], "records": {}}
-1 problems
+- first install, after the Plenty Connect app: {"devices": [["s1:udNaus-fBjUz5Nw0DRjWt8HwJr4nh_TqaV-CEYWo-7cwqMThO8iS0pqQCrmRIUszI91DhVOo", "dev_cjSJn0Hl.", "on", null]], "records": {}}
+- uninstalled and installed again: {"devices": [["s1:udNaus-fBjUz5Nw0DRjWt8HwJr4nh_TqaV-CEYWo-7cwqMThO8iS0pqQCrmRIUszI91DhVOo", "dev_cjSJn0Hl.", "removed", "dev_9SvTczwhk_7A"], ["s1:udNaus-fBjUz5Nw0DRjWt8HwJr4nh_TqaV-CEYWo-7cwqMThO8iS0pqQCrmRIUszI91DhVOo", "dev_9SvTczwh.", "on", null]], "records": {}}
+- left and joined again: {"devices": [["s1:udNaus-fBjUz5Nw0DRjWt8HwJr4nh_TqaV-CEYWo-7cwqMThO8iS0pqQCrmRIUszI91DhVOo", "dev_cjSJn0Hl.", "removed", "dev_9SvTczwhk_7A"], ["s1:udNaus-fBjUz5Nw0DRjWt8HwJr4nh_TqaV-CEYWo-7cwqMThO8iS0pqQCrmRIUszI91DhVOo", "dev_9SvTczwh.", "on", null]], "records": {}}
+0 problems
 ```
