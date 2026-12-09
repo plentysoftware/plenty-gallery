@@ -22,19 +22,18 @@ class App : FossifyApp() {
         // Plenty: Settings › Your data, and photos from another phone
         org.plentysoftware.share.PlentyData.app = org.plentysoftware.gallery.plenty.GalleryData
         org.plentysoftware.welcome.PlentyWelcome.privacyNote = getString(R.string.pg_privacy_title) to getString(R.string.pg_privacy)
-        // Plenty Connect is only for sharing photos with your family: nothing is backed up there
-        // (and to keep your look and settings, so a new phone gets the same Plenty Gallery)
+        // Plenty Connect is only for sending photos to your family (0.20.4): nothing is backed up there, settings
+        // included (they still move with Your data and to your other phone)
         org.plentysoftware.welcome.PlentyWelcome.connectKinds = listOf(
             org.plentysoftware.gallery.plenty.PhotoShares.KIND to getString(R.string.pg_sync_kind),
-            org.plentysoftware.gallery.plenty.GallerySync.SETTINGS to getString(R.string.pg_sync_settings_kind),
         )
+        org.plentysoftware.connect.ConnectSettingsCopy.enabled = false
         org.plentysoftware.connect.ConnectSync.register(this) { c, force, done ->
             org.plentysoftware.gallery.plenty.PhotoShares.maybeSync(c, force) { problem ->
                 org.fossify.commons.helpers.ensureBackgroundThread {
                     // sealed photos and videos waiting for this phone (and this phone's inbox key given to the server)
                     org.plentysoftware.gallery.parcels.PhotoParcels.checkQuietly(c, force)
-                    val settings = org.plentysoftware.gallery.plenty.GallerySync.syncOnce(c, force)
-                    done(problem ?: settings)
+                    done(problem)
                 }
             }
         }

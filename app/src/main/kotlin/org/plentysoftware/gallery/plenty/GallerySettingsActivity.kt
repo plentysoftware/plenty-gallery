@@ -90,9 +90,8 @@ class GallerySettingsActivity : SimpleActivity() {
                     "Android Image Cropper" to "https://github.com/CanHub/Android-Image-Cropper",
                     "Image Toolbox" to "https://github.com/T8RIN/ImageToolbox",
                 ),
-                extra = listOf(
-                    SettingsRow.Action(s(R.string.pg_privacy_policy)) { a -> SharedPages.openLink(a, org.plentysoftware.welcome.PlentyWelcome.PRIVACY_URL) },
-                ),
+                // the shared Privacy row (every app's About has it) opens the privacy policy
+                privacyUrl = org.plentysoftware.welcome.PlentyWelcome.PRIVACY_URL,
             ),
             openBin = { a -> a.startActivity(Intent(a, BinActivity::class.java)) },
         )
@@ -240,7 +239,7 @@ class GallerySettingsActivity : SimpleActivity() {
      */
     private fun connect(): SettingsPage = ConnectPage.page(
         activity = this,
-        kinds = listOf(PhotoShares.KIND to s(R.string.pg_sync_kind), GallerySync.SETTINGS to s(R.string.pg_sync_settings_kind)),
+        kinds = listOf(PhotoShares.KIND to s(R.string.pg_sync_kind)),
         // only if the shared Sync now can't start this time: a sync a few seconds from now
         syncNow = { org.plentysoftware.connect.ConnectSync.soon(this) },
         redraw = { screen.draw() },
