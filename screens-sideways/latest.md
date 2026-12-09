@@ -1,133 +1,133 @@
 # screens-sideways: success
 
-- commit: a717f50fb6b3598562b76a6f5aa0cf8aae3a5d0b
+- commit: 3b775b6ab3ee872e5f9dcf518b66265a17a53662
 - ref: main
-- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/47802885827
-- time: 2026-12-07T12:38:16Z
+- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/48325205141
+- time: 2026-12-09T18:25:52Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-- Settings > Viewing photos > About Turning the screen: opened a dialog
-- Settings > Viewing photos > Sharpest when zoomed in: changed something on the page
-- Settings > Viewing photos > About Sharpest when zoomed in: opened a dialog
-- Settings > Viewing photos > Zoom in all the way: changed something on the page
-- Settings > Viewing photos > About Zoom in all the way: opened a dialog
-- Settings > Viewing photos > Swipe down to close: changed something on the page
-- Settings > Viewing photos > About Swipe down to close: opened a dialog
-- Settings > Videos and live photos: opened a new screen
-- Settings > Videos and live photos > Play videos when they open: changed something on the page
-- Settings > Videos and live photos > Play videos again when they end: changed something on the page
-- Settings > Videos and live photos > Pick up where you left off: changed something on the page
-- Settings > Videos and live photos > About Pick up where you left off: opened a dialog
-- Settings > Videos and live photos > Slide for brightness and volume: changed something on the page
-- Settings > Videos and live photos > About Slide for brightness and volume: opened a dialog
-- Settings > Videos and live photos > Play them when they open: changed something on the page
-- Settings > Videos and live photos > About Play them when they open: opened a dialog
-- Settings > Videos and live photos > Keep iPhone live videos with their photo: changed something on the page
-- Settings > Videos and live photos > About Keep iPhone live videos with their photo: opened a dialog
-- Settings > Editing: opened a new screen
-- Settings > Editing > When you save an edit, Save a copy: opened a dialog
-- Settings > Editing > About When you save an edit: opened a dialog
-- Settings > Folders and albums: opened a new screen
-- Settings > Folders and albums > Left out folders, 0: opened a new screen
-- Settings > Folders and albums > About Left out folders: opened a dialog
-- Settings > Folders and albums > Extra folders, 0: opened a new screen
-- Settings > Folders and albums > About Extra folders: opened a dialog
-- Settings > Folders and albums > Show hidden folders: changed something on the page
-- Settings > Folders and albums > About Show hidden folders: opened a dialog
-- Settings > Folders and albums > Keep the date when moving: changed something on the page
-- Settings > Folders and albums > About Keep the date when moving: opened a dialog
-- Settings > Folders and albums > Use the recycle bin: changed something on the page
-- Settings > Folders and albums > About Use the recycle bin: opened a dialog
-- Settings > Hidden folders: opened a new screen
-- Settings > Hidden folders > Add folder: opened a dialog
-- Settings > Notifications: opened a new screen
-- Settings > Notifications > Notification settings: opened another app (com.android.settings)
-- Settings > Notifications > About Notification settings: opened a dialog
-- Settings > Permissions: opened a new screen
-- Settings > Permissions > Notifications, Allowed: opened another app (com.android.settings)
-- Settings > Permissions > About Notifications: opened a dialog
-- Settings > Permissions > Camera, Allowed: opened another app (com.android.settings)
-- Settings > Permissions > About Camera: opened a dialog
-- Settings > Permissions > Photos and videos, Allowed: opened another app (com.android.settings)
-- Settings > Permissions > About Photos and videos: opened a dialog
-- Settings > Permissions > All files, Allowed: opened another app (com.android.settings)
-- Settings > Permissions > About All files: opened a dialog
-- Settings > Permissions > Where photos were taken, Allowed: opened another app (com.android.settings)
-- Settings > Permissions > About Where photos were taken: opened a dialog
-- Settings > Permissions > Change photos without asking, Not allowed: opened another app (com.android.settings)
-- Settings > Permissions > About Change photos without asking: opened a dialog
-- Settings > Permissions > App permissions: opened another app (com.android.settings)
-- Settings > Permissions > About App permissions: opened a dialog
-- Settings > Make it yours: opened a new screen
-- Settings > Make it yours > Light or dark, Follow phone: opened a dialog
-- Settings > Make it yours > About Light or dark: opened a dialog
-- Settings > Make it yours > Style, Plenty: opened a dialog
-- Settings > Make it yours > About Style: opened a dialog
-- Settings > Make it yours > True black in dark mode: changed something on the page
-- Settings > Make it yours > About True black in dark mode: opened a dialog
-- Settings > Make it yours > Use the Plenty Apps colours: changed something on the page
-- Settings > Make it yours > About Use the Plenty Apps colours: opened a dialog
-- Settings > Make it yours > Accent colour, Red #E0603F: opened a dialog
-- Settings > Make it yours > About Accent colour: opened a dialog
-- Settings > Make it yours > Theme colour, Dark blue #2A2F36: opened a dialog
-- Settings > Make it yours > About Theme colour: opened a dialog
-- Settings > Make it yours > Corners, Round: opened a dialog
-- Settings > Make it yours > About Corners: opened a dialog
-- Settings > Make it yours > Spacing, Normal: opened a dialog
-- Settings > Make it yours > About Spacing: opened a dialog
-- Settings > Make it yours > Names under the tabs, Always: opened a dialog
-- Settings > Make it yours > About Names under the tabs: opened a dialog
-- Settings > Make it yours > Add a folder widget: **nothing happened**
-- Settings > Make it yours > About Add a folder widget: opened a dialog
-- Settings > Accessibility: opened a new screen
-- Settings > Accessibility > Bold text: changed something on the page
-- Settings > Accessibility > About Bold text: opened a dialog
-- Settings > Accessibility > High contrast: changed something on the page
-- Settings > Accessibility > About High contrast: opened a dialog
-- Settings > Accessibility > Easier reading spacing: changed something on the page
-- Settings > Accessibility > About Easier reading spacing: opened a dialog
-- Settings > Accessibility > Show ticks on switches: changed something on the page
-- Settings > Accessibility > About Show ticks on switches: opened a dialog
-- Settings > Accessibility > Bigger buttons: changed something on the page
-- Settings > Accessibility > About Bigger buttons: opened a dialog
-- Settings > Accessibility > No swiping: changed something on the page
-- Settings > Accessibility > About No swiping: opened a dialog
-- Settings > Accessibility > Less motion: changed something on the page
-- Settings > Accessibility > About Less motion: opened a dialog
-- Settings > Accessibility > Messages stay longer: changed something on the page
-- Settings > Accessibility > About Messages stay longer: opened a dialog
-- Settings > Accessibility > Phone's accessibility settings: opened another app (com.android.settings)
-- Settings > Language and region: opened a new screen
-- Settings > Language and region > Language, English: opened a dialog
-- Settings > Language and region > About Language: opened a dialog
-- Settings > Language and region > Region, As the phone: United States: opened a dialog
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/databases/GalleryDatabase.kt:90:34 The corresponding parameter in the supertype 'Migration' is named 'db'. This may cause problems when calling this function with named arguments.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/dialogs/PickDirectoryDialog.kt:118:9 'fun toggleHideOnScroll(hideOnScroll: Boolean): Unit' is deprecated. This feature is broken for now.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/dialogs/PickDirectoryDialog.kt:220:46 Unchecked cast of 'Any' to 'ArrayList<Directory>'.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/dialogs/PickDirectoryDialog.kt:226:98 Unchecked cast of 'Any' to 'ArrayList<Directory>'.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/dialogs/PickDirectoryDialog.kt:232:63 Unchecked cast of 'Any' to 'ArrayList<Directory>'.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/dialogs/PickMediumDialog.kt:60:11 'fun execute(vararg p0: Void!): AsyncTask<Void!, Void!, ArrayList<ThumbnailItem>!>!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/dialogs/PickMediumDialog.kt:75:65 Unchecked cast of 'Any' to 'ArrayList<ThumbnailItem>'.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/extensions/Activity.kt:562:33 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/extensions/Activity.kt:565:13 'fun getRealMetrics(p0: DisplayMetrics!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/extensions/Activity.kt:568:13 'fun getMetrics(p0: DisplayMetrics!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/extensions/Activity.kt:603:37 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'Date?'.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/extensions/Activity.kt:930:29 'static fun with(p0: Activity): RequestManager' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/extensions/Activity.kt:935:14 'fun into(p0: Int, p1: Int): FutureTarget<Drawable!>!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/extensions/Activity.kt:961:14 'fun getLatLong(p0: FloatArray!): Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/extensions/Context.kt:517:33 Java type mismatch: inferred type is 'String?', but 'String' was expected.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/extensions/Context.kt:560:11 'fun execute(vararg p0: Void!): AsyncTask<Void!, Void!, ArrayList<ThumbnailItem>!>!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/extensions/Context.kt:916:49 Unchecked cast of 'Any' to 'ArrayList<Directory>'.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/extensions/Context.kt:986:34 Unchecked cast of 'Any' to 'ArrayList<ThumbnailItem>'.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/extensions/Context.kt:1254:75 Unchecked cast of 'MutableList<ThumbnailItem>' to 'ArrayList<Medium>'.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/extensions/Context.kt:1258:49 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/extensions/Context.kt:1259:30 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/extensions/Context.kt:1286:24 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/extensions/Context.kt:1413:59 'enum entry WEBP: Bitmap.CompressFormat' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/extensions/Player.kt:16:12 This extension is shadowed by a member: 'fun mute(): Unit' defined in 'androidx.media3.common.Player'.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/extensions/Player.kt:20:12 This extension is shadowed by a member: 'fun unmute(): Unit' defined in 'androidx.media3.common.Player'.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/fragments/PhotoFragment.kt:127:44 'constructor(): Handler' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/fragments/PhotoFragment.kt:156:29 'fun getSerializable(p0: String?): Serializable?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/fragments/PhotoFragment.kt:242:72 Java type mismatch: inferred type is 'String?', but 'String' was expected.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/fragments/PhotoFragment.kt:346:21 'constructor(): Handler' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/fragments/PhotoFragment.kt:394:34 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/fragments/PhotoFragment.kt:394:50 'fun getRealMetrics(p0: DisplayMetrics!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/fragments/PhotoFragment.kt:729:17 'constructor(): Handler' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/fragments/PlaybackSpeedFragment.kt:45:18 'fun setBackgroundDrawable(p0: Drawable!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/fragments/VideoFragment.kt:123:33 'constructor(): Handler' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/fragments/VideoFragment.kt:176:29 'fun getSerializable(p0: String?): Serializable?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/fragments/VideoFragment.kt:977:55 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/fragments/VideoFragment.kt:982:17 'fun getRealMetrics(p0: DisplayMetrics!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/fragments/ViewPagerFragment.kt:51:23 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'String?'.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/fragments/ViewPagerFragment.kt:148:18 'fun getLatLong(p0: FloatArray!): Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/fragments/ViewPagerFragment.kt:176:31 'fun overridePendingTransition(p0: Int, p1: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/helpers/MediaFetcher.kt:60:77 Unchecked cast of 'Any' to 'HashMap<String, Long>'.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/helpers/MediaFetcher.kt:60:122 Unchecked cast of 'Any' to 'HashMap<String, Long>'.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/helpers/MediaFetcher.kt:65:135 Unchecked cast of 'Any' to 'HashMap<String, Long>'.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/helpers/MediaFetcher.kt:420:59 Java type mismatch: inferred type is 'String?', but 'String' was expected.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/helpers/MediaFetcher.kt:806:26 Unchecked cast of 'ArrayList<Medium>' to 'ArrayList<ThumbnailItem>'.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/helpers/PicassoRegionDecoder.kt:20:39 'static fun newInstance(p0: InputStream, p1: Boolean): BitmapRegionDecoder?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/helpers/PicassoRegionDecoder.kt:24:31 The corresponding parameter in the supertype 'ImageRegionDecoder' is named 'sRect'. This may cause problems when calling this function with named arguments.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/jobs/NewPhotoFetcher.kt:31:28 'constructor(): Handler' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/jobs/NewPhotoFetcher.kt:90:50 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Cursor'.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/plenty/HomeActivity.kt:584:22 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/plenty/PlentyEditActivity.kt:147:16 'var statusBarColor: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/plenty/PlentyEditActivity.kt:148:16 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/plenty/PlentyVideoEditActivity.kt:112:16 'var statusBarColor: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/plenty/PlentyVideoEditActivity.kt:113:16 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/plenty/PlentyVideoEditActivity.kt:1085:9 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-gallery/plenty-gallery/app/src/main/kotlin/org/plentysoftware/gallery/views/MediaSideScroll.kt:35:41 'constructor(): Handler' is deprecated. Deprecated in Java.
+
+> Task :app:compileFossDebugJavaWithJavac
+> Task :app:compressFossDebugJavaRes
+> Task :app:mergeFossDebugJavaResource
+> Task :app:dexBuilderFossDebug
+> Task :app:mergeProjectDexFossDebug
+> Task :app:packageFossDebug
+> Task :app:createFossDebugApkListingFileRedirect
+> Task :app:assembleFossDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796827847623.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/plenty-gallery/plenty-gallery/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 2m 50s
+66 actionable tasks: 66 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
+Screen: sideways, 2400x1080, text 1x
+
+## light
+
+- Settings > Plenty Connect: opened a new screen
+- Settings > Plenty Connect > Scan the QR code: opened another app (com.google.android.apps.nexuslauncher)
+- Settings > Plenty Connect > About Scan the QR code: opened a dialog
+- Settings > Plenty Connect > Paste a join link: opened a dialog
+- Settings > Other ways to sync: opened a new screen
+- Settings > Other ways to sync > Sync with your other phone, Off: opened a new screen
+- Settings > Other ways to sync > About Sync with your other phone: opened a dialog
+- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen
+- Settings > Other ways to sync > About Sync through a folder: opened a dialog
+- Settings > Your data: opened a new screen
+- Settings > Your data > Choose what to export: opened a dialog
+- Settings > Your data > About Choose what to export: opened a dialog
+- Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
+- Settings > Your data > About Choose what to import: opened a dialog
+- Settings > Your data > Move to a new phone: opened a new screen
+- Settings > Your data > Save to a folder: opened a dialog
+- Settings > Your data > About Save to a folder: opened a dialog
+- Settings > Your data > Share: opened a dialog
+- Settings > Your data > About Share: opened a dialog
+- Settings > Your data > Send to a phone nearby: opened a dialog
+- Settings > Your data > About Send to a phone nearby: opened a dialog
+- Settings > Your data > From a file: opened another app (com.google.android.documentsui)
+- Settings > Your data > About From a file: opened a dialog
+- Settings > Your data > Scan another phone's code: opened a dialog
+- Settings > Send to a phone nearby: opened a dialog
+- Settings > From a file: opened another app (com.google.android.documentsui)
+- Settings > About From a file: opened a dialog
+- Settings > Scan another phone's code: opened a dialog
 
 ## dark (true black)
 
 - Settings > Plenty Connect: opened a new screen
-- Settings > Other ways to sync: opened a new screen
 - Settings > Your data: opened a new screen
-- Settings > Recycle bin: opened a new screen
-- Settings > Viewing photos: opened a new screen
-- Settings > Videos and live photos: opened a new screen
-- Settings > Editing: opened a new screen
-- Settings > Folders and albums: opened a new screen
-- Settings > Hidden folders: opened a new screen
-- Settings > Notifications: opened a new screen
-- Settings > Permissions: opened a new screen
-- Settings > Make it yours: opened a new screen
-- Settings > Accessibility: opened a new screen
-- Settings > Language and region: opened a new screen
-- Settings > Format: opened a new screen
-- Settings > Privacy and security: opened a new screen
-- Settings > Help: opened a new screen
-- Settings > About: opened a new screen
+- Settings > Scan the QR code: opened a dialog
 
 ## The icon on the home screen
 
-1 problems
+0 problems
 ```
