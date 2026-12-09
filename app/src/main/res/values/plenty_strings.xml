@@ -70,7 +70,6 @@
     <string name="pg_pick_several_info">To share, favourite or delete them together</string>
     <string name="pg_preparing">Getting them ready…</string>
     <string name="pg_privacy">Your photos stay on this phone, in its own folders. Plenty Gallery never uploads them anywhere: no account, no cloud, no ads, no tracking. Only the photos you choose to send go anywhere, to the person you choose: through your own Plenty Connect server, or straight to a phone next to you.</string>
-    <string name="pg_privacy_policy">Privacy policy</string>
     <string name="pg_privacy_title">Your photos stay yours</string>
     <string name="pg_qr_desc">A QR code for the other phone to scan</string>
     <string name="pg_receive">Receive photos</string>

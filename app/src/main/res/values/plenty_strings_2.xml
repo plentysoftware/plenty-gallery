@@ -97,10 +97,9 @@
         <item quantity="one">Delete %d for good?</item>
         <item quantity="other">Delete %d for good?</item>
     </plurals>
-    <string name="pg_sync_settings_kind">Your look and settings (colours, accessibility, how photos show)</string>
     <string name="pg_connect_label">What it does for Plenty Gallery</string>
-    <string name="pg_connect_desc">Send photos and videos to your family, and keep your settings</string>
-    <string name="pg_connect_note">Plenty Gallery doesn\'t back up or sync your photos. They stay on this phone. Plenty Connect is only for two things here: sending photos and videos to people in your household at full quality, and keeping your look and settings, so a new phone gets the same Plenty Gallery. Photos you send are taken off the server once everyone has them, or after 30 days.</string>
+    <string name="pg_connect_desc">Send photos and videos to your family</string>
+    <string name="pg_connect_note">Plenty Gallery doesn\'t back up or sync your photos. They stay on this phone. Plenty Connect is only for one thing here: sending photos and videos to people in your household at full quality. Your settings move with Your data and to your other phone instead. Photos you send are taken off the server once everyone has them, or after 30 days.</string>
     <string name="pg_data_desc">Favourites, folders and settings: copy them, move them, or bring them back</string>
     <string name="pg_data_note">Your photos and videos are files in your phone\'s own folders (DCIM and Pictures), so any app can see them, and copying those folders copies your photos. Plenty Gallery never backs them up. What\'s copied or moved from here is Plenty Gallery\'s own: favourites, hidden and left-out folders, and its settings.</string>
     <string name="pg_s_videos">Videos and live photos</string>
@@ -159,7 +158,7 @@
     <string name="pg_help_share_q">Sharing</string>
     <string name="pg_help_share_a">Tap Share on a photo (or on several you\'ve picked). Your family gets them through your own Plenty Connect server at full quality. Someone next to you scans a QR code, and they go phone to phone over Wi-Fi with no server. Anything else goes to another app, like Messages or email. Turn on \"Take out where they were taken\" to remove the location first.</string>
     <string name="pg_help_connect_q">Plenty Connect</string>
-    <string name="pg_help_connect_a">Plenty Gallery never backs up your photos. Plenty Connect, your household\'s own server, only carries photos you send to your family (until they have them, or 30 days) and keeps your look and settings for a new phone. Your other phone can keep the same favourites and settings without a server, in Settings › Plenty Connect › Other ways to sync (never the photos themselves). To keep copies of your photos, copy your phone\'s DCIM and Pictures folders somewhere safe, with the Plenty Files app or a computer.</string>
+    <string name="pg_help_connect_a">Plenty Gallery never backs up your photos. Plenty Connect, your household\'s own server, only carries photos you send to your family (until they have them, or 30 days). Your other phone can keep the same favourites and settings without a server, in Settings › Plenty Connect › Other ways to sync (never the photos themselves). To keep copies of your photos, copy your phone\'s DCIM and Pictures folders somewhere safe, with the Plenty Files app or a computer.</string>
     <string name="pg_help_bin_q">Deleting and the recycle bin</string>
     <string name="pg_help_bin_a">What you delete waits in the recycle bin for 30 days (Albums › Recycle bin, or Settings), and you can put it back. After 30 days it\'s gone for good. You can empty it sooner, or turn it off in Settings › Folders and albums.</string>
     <string name="pg_help_missing_q">A photo isn\'t showing</string>
