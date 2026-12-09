@@ -1,17 +1,15 @@
 # screens-tablet: success
 
-- commit: a717f50fb6b3598562b76a6f5aa0cf8aae3a5d0b
+- commit: 3b775b6ab3ee872e5f9dcf518b66265a17a53662
 - ref: main
-- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/47802885827
-- time: 2026-12-07T11:29:24Z
+- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/48325205141
+- time: 2026-12-09T17:39:16Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-- Settings > Folders and albums: opened a new screen
-- Settings > Folders and albums > Left out folders, 0: opened a new screen
 - Settings > Folders and albums > About Left out folders: opened a dialog
 - Settings > Folders and albums > Extra folders, 0: opened a new screen
 - Settings > Folders and albums > About Extra folders: opened a dialog
@@ -94,9 +92,11 @@
 - Settings > Privacy and security > About Hide from screenshots: opened a dialog
 - Settings > Help: opened a new screen
 - Settings > About: opened a new screen
-- Settings > About > Version, 0.20.2 (5): changed something on the page
+- Settings > About > Version, 0.20.4 (6): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
+- Settings > About > Privacy: opened another app (com.android.chrome)
+- Settings > About > About Privacy: opened a dialog
 - Settings > About > What's new: opened another app (com.android.chrome)
 - Settings > About > Fossify: opened another app (com.android.chrome)
 - Settings > About > About Fossify: opened a dialog
