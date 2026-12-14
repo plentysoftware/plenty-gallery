@@ -1,9 +1,9 @@
 # screens-p3-gallery-parcels-small-phone: success
 
-- commit: a717f50fb6b3598562b76a6f5aa0cf8aae3a5d0b
+- commit: d5883f0a1940c3492fdde5e871b22095e105f6ad
 - ref: p3-gallery-parcels
-- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/47773812693
-- time: 2026-12-07T09:53:24Z
+- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/49176425356
+- time: 2026-12-14T07:06:10Z
 
 ## Errors
 ```
@@ -81,7 +81,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/07/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
