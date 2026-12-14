@@ -1,9 +1,9 @@
 # screens-tablet: success
 
-- commit: 3b775b6ab3ee872e5f9dcf518b66265a17a53662
+- commit: 695c33da156747c6570d29b12af5a06bb201243e
 - ref: main
-- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/48325205141
-- time: 2026-12-09T17:39:16Z
+- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/49176107711
+- time: 2026-12-14T06:19:53Z
 
 ## Errors
 ```
@@ -56,7 +56,7 @@
 - Settings > Make it yours > About Corners: opened a dialog
 - Settings > Make it yours > Spacing, Normal: opened another app (com.android.chrome)
 - Settings > Make it yours > About Spacing: **nothing happened**
-- Settings > Make it yours > Names under the tabs, Always: **nothing happened**
+- Settings > Make it yours > Names under the tabs, Always: opened another app (com.android.chrome)
 - Settings > Make it yours > About Names under the tabs: opened a dialog
 - Settings > Make it yours > Add a folder widget: opened another app (com.google.android.apps.nexuslauncher)
 - Settings > Make it yours > About Add a folder widget: opened a dialog
@@ -129,5 +129,5 @@
 
 ## The icon on the home screen
 
-3 problems
+2 problems
 ```
