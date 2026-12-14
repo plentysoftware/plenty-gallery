@@ -1,9 +1,9 @@
 # screens-p3-gallery-parcels-tablet: success
 
-- commit: a717f50fb6b3598562b76a6f5aa0cf8aae3a5d0b
+- commit: d5883f0a1940c3492fdde5e871b22095e105f6ad
 - ref: p3-gallery-parcels
-- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/47773812693
-- time: 2026-12-07T09:12:35Z
+- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/49176425356
+- time: 2026-12-14T06:44:38Z
 
 ## Errors
 ```
