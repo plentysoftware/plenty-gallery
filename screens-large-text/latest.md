@@ -1,9 +1,9 @@
 # screens-large-text: success
 
-- commit: 3b775b6ab3ee872e5f9dcf518b66265a17a53662
+- commit: 695c33da156747c6570d29b12af5a06bb201243e
 - ref: main
-- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/48325205141
-- time: 2026-12-09T16:43:30Z
+- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/49176107711
+- time: 2026-12-14T06:32:10Z
 
 ## Errors
 ```
@@ -79,7 +79,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
