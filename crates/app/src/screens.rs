@@ -839,8 +839,7 @@ fn details_line(m: &Medium, bits: i64, phone: &dyn AppPhone) -> String {
     let taken_day = if m.taken > 0 {
         Some(gallery::days::day_of(m.taken, &tz))
     } else {
-        exif
-            .as_ref()
+        exif.as_ref()
             .and_then(|e| e.taken)
             .and_then(gallery::days::exif_day)
     };

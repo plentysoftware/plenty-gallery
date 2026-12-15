@@ -33,7 +33,7 @@
 
 ## Last laptop pass (16 Dec, before release)
 
-- **Plenty Core:** `gallery-core` merged with main (Plenty Core 0.21.0, f316b3d); the one conflict (the shell's list of pieces) keeps media and reply beside audio and codec. The app's `plenty-core` points at a5768f3 (the merge, 019085f, and the release note for Plenty Core 0.22.0). About shows Core's version from Core's own number, so it reads 0.21.0 now and 0.22.0 once Core is released with Gallery's pieces; the version wasn't bumped here.
+- **Plenty Core:** `gallery-core` merged with main (Plenty Core 0.21.0, f316b3d); the one conflict (the shell's list of pieces) keeps media and reply beside audio and codec. The app's `plenty-core` points at 02f09ae (the merge, 019085f; the release note for Plenty Core 0.22.0; Check's native job built for any runner, after a cached whisper.cpp build stopped another runner with SIGILL). About shows Core's version from Core's own number, so it reads 0.21.0 now and 0.22.0 once Core is released with Gallery's pieces; the version wasn't bumped here.
 - **Part B's four left-over items:**
   - Dates: the grid and Details already fall back to the file's modified date when Android's index has no date taken, exactly as 0.20.4 (`MediaFetcher`: `DATE_TAKEN`, else `DATE_MODIFIED`); the Pixel's test picture was made that day, so its modified date was Today. Details now also shows the photo's own EXIF date taken when the index has none.
   - Picking for another app: the bar shows only the count (with ✕), and Use these underneath; Share, Heart, Bin and ⋮ are gone there.
