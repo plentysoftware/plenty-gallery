@@ -20,7 +20,7 @@
   - **Locks on hidden and left-out folders**: their own PIN, pattern or fingerprint under 0.20.4's keys, asked before showing them for now, opening their Settings pages, or turning on Show hidden folders.
   - **Boot job** (`.receivers.BootCompletedReceiver`, through the shell's `PlentyAlarm`): looks again for new photos, empties the bin's old ones, draws the widgets, plans the next sync.
   - **Doors**: Pick and Get content (Use these), Edit (the editor, its result handed back), Crop (Crop tab alone), Set as wallpaper / Attach data, under 0.20.4's component names; files go back through the shell's `reply` (Files' `files-core` 6961c35 and de8ebd2, cherry-picked unchanged).
-- Engine 54 tests, logic 20 tests (local, green). Build green on `rust` (1a3eccb, run 49638839693); Check green on `gallery-core` (e7d43d4, run 49633862346).
+- Engine 54 tests, logic 20 tests (local, green). Build green on `rust` (05747e3, run 49651613255; part B's fixes on 1a3eccb, run 49638839693); Check green on `gallery-core` (e7d43d4, run 49633862346).
 - Emulator checks on the Rust app (run 49638839830 Screens, 49638839762 Household; each takes 1.5 to 2.5 hours, as Recipes'): Screens sideways passed (first open, main screen, Settings, Plenty Connect: the first pass's "no Settings button" is fixed by giving the emulator photo access); the other five screens and Household (its test server now starts; joining) were still running at the end of part A. Part B: read `screens-rust*/report.md` and `household-rust/latest.md` on `ci-results` first.
 
 ## Part B: the Pixel 9a (16 Dec, debug build of 1a3eccb, limited photo access to made-up test pictures only)
