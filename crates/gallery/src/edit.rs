@@ -524,7 +524,8 @@ pub fn colours(p: &Pixels, r: &Recipe) -> Pixels {
             if l.vignette > 0.0 {
                 let dx = (x as f32 + 0.5) / w - 0.5;
                 let dy = (y as f32 + 0.5) / h - 0.5;
-                let d = ((dx * dx + dy * dy).sqrt() / std::f32::consts::FRAC_1_SQRT_2).clamp(0.0, 1.0);
+                let d =
+                    ((dx * dx + dy * dy).sqrt() / std::f32::consts::FRAC_1_SQRT_2).clamp(0.0, 1.0);
                 let m = 1.0 - l.vignette * 0.7 * d * d;
                 c = c.map(|v| v * m);
             }

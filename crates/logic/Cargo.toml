@@ -1,0 +1,26 @@
+[package]
+name = "gallery-logic"
+description = "Plenty Gallery's app logic without screens: what's kept in Plenty Core's store, the takeover of 0.20.4, the photos and albums from Android's media index with left-out and hidden folders, favourites, deleting to Gallery's own bin with Undo, the parcels round (Shared with me, Waiting for you, sending), Your data and the Settings pages, all testable on a computer through the Phone trait"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+gallery = { path = "../gallery" }
+jiff = { version = "0.2", default-features = false, features = ["std", "tzdb-bundle-always"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+rusqlite = { version = "0.37", features = ["bundled"] }
+zip = { version = "9", default-features = false, features = ["deflate-flate2"] }
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+plenty-store = { path = "../../plenty-core/crates/plenty-store" }
+plenty-ui = { path = "../../plenty-core/crates/plenty-ui" }
+plenty-sync = { path = "../../plenty-core/crates/plenty-sync" }
+plenty-crypto = { path = "../../plenty-core/crates/plenty-crypto" }
+plenty-photo = { path = "../../plenty-core/crates/plenty-photo" }
+p256 = { version = "0.13", features = ["ecdh", "pkcs8"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true
