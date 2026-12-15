@@ -80,6 +80,7 @@ jobs:
           emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
           script: |
             adb install -r household.apk
+            for p in READ_MEDIA_IMAGES READ_MEDIA_VIDEO POST_NOTIFICATIONS; do adb shell pm grant org.plentysoftware.gallery.debug android.permission.$p || true; done
             bash -c 'set -o pipefail; PLENTY_SCREEN_VARIANTS=normal python3 plenty-core/tools/screens.py org.plentysoftware.gallery.debug out 2>&1 | tee -a build.log'
       - name: Save the screenshots and report
         if: always()
