@@ -1053,11 +1053,15 @@ fn delete(win: &GalleryWindow, st: &mut Ui, phone: &dyn AppPhone, paths: Vec<Str
     match r {
         Ok(d) => {
             let text = if d.explain {
-                format!("{} {}", d.message, w("gn_bin_explain_once"))
+                format!("{}. {}", d.message, w("gn_bin_explain_once"))
             } else {
                 d.message.clone()
             };
-            say_undo(win, st, &text, d.binned);
+            if d.binned.is_empty() {
+                say(win, Some(text));
+            } else {
+                say_undo(win, st, &text, d.binned);
+            }
         }
         Err(p) => say(win, Some(p.0)),
     }

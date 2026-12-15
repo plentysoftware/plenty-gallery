@@ -120,7 +120,12 @@ pub fn delete(kept: &mut Kept, phone: &dyn Phone, paths: &[String]) -> Result<De
             d.binned.push(p.clone());
             changed.push(p.clone());
         }
-        d.message = w("gn_moved_to_bin");
+        d.message = if d.binned.is_empty() && !paths.is_empty() {
+            // nothing could be moved (the phone won't let this app change files another app made)
+            w("pg_needs_all_files")
+        } else {
+            w("gn_moved_to_bin")
+        };
         if !kept.state.bin_explained && !d.binned.is_empty() {
             kept.state.bin_explained = true;
             kept.save_state()?;
@@ -134,7 +139,11 @@ pub fn delete(kept: &mut Kept, phone: &dyn Phone, paths: &[String]) -> Result<De
                 changed.push(p.clone());
             }
         }
-        d.message = count("gn_deleted_n", d.gone as i64);
+        d.message = if d.gone == 0 && !paths.is_empty() {
+            w("pg_needs_all_files")
+        } else {
+            count("gn_deleted_n", d.gone as i64)
+        };
     }
     tidy_folders(kept, &changed);
     kept.media.retain(|m| !changed.contains(&m.path));

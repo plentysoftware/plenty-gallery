@@ -143,6 +143,18 @@ pub fn save_frame(phone: &dyn Phone, video: &str, ms: i64, bytes: &[u8]) -> Resu
     r.map_err(|_| w("pg_edit_failed"))
 }
 
+/// Writes a photo's own file in place. A phone that hasn't allowed All files (Settings › Permissions) won't let this
+/// app change a file another app made, so that says how to allow it rather than "couldn't save".
+fn write_original(path: &str, bytes: &[u8]) -> Result<(), String> {
+    std::fs::write(path, bytes).map_err(|e| {
+        if e.kind() == std::io::ErrorKind::PermissionDenied {
+            w("pg_needs_all_files")
+        } else {
+            w("pg_edit_failed")
+        }
+    })
+}
+
 /// Turns a photo a quarter to the right `quarters` times (negative: left) by its EXIF orientation alone (a JPEG with
 /// one). True when done; false when the picture itself has to be drawn turned ([`turn_drawn`]).
 pub fn turn(phone: &dyn Phone, path: &str, quarters: i32) -> Result<bool, String> {
@@ -157,7 +169,7 @@ pub fn turn(phone: &dyn Phone, path: &str, quarters: i32) -> Result<bool, String
     if !plenty_photo::exif::turn_in_place(&mut bytes, quarters) {
         return Ok(false);
     }
-    std::fs::write(path, &bytes).map_err(|_| w("pg_edit_failed"))?;
+    write_original(path, &bytes)?;
     phone.scan(&[path.to_string()]);
     Ok(true)
 }
@@ -184,7 +196,7 @@ pub fn turn_drawn(
         _ => None,
     }
     .ok_or_else(|| w("gn_cant_turn"))?;
-    std::fs::write(path, &bytes).map_err(|_| w("pg_edit_failed"))?;
+    write_original(path, &bytes)?;
     phone.scan(&[path.to_string()]);
     Ok(())
 }
