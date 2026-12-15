@@ -55,7 +55,6 @@ pub(crate) struct Editing {
     v_len: i64,
     v_edit: VideoEdit,
     v_undo: Vec<VideoEdit>,
-    v_sound: bool,
     v_at: f32,
     v_touch: Option<u8>,
 }
@@ -852,7 +851,6 @@ pub(crate) fn open_video(win: &GalleryWindow, st: &mut Ui, phone: &dyn AppPhone,
     st.ed = Editing {
         v_path: path.to_string(),
         v_len: info.length_ms,
-        v_sound: info.has_sound,
         v_edit: VideoEdit {
             end: info.length_ms,
             ..VideoEdit::default()
