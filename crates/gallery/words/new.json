@@ -2,6 +2,7 @@
   "about": "The rewrite's new words (design handover 1.1.0), never replacing one of 0.20.4's.",
   "words": {
     "gn_act_copy": "Copy to",
+    "pg_needs_all_files": "Your phone won't let Gallery change this one. Allow All files in Settings › Permissions.",
     "gn_act_delete": "Delete",
     "gn_act_details": "Details",
     "gn_act_edit": "Edit",

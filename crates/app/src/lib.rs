@@ -1440,11 +1440,15 @@ fn wire_dialogs(win: &GalleryWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPho
     on!(win, st, phone, on_undo, || {
         let mut s = take!(st);
         let Some(list) = s.undo.take() else { return };
-        {
+        let back = {
             let mut t = s.t();
-            let _ = gallery_logic::act::bring_back_all(&mut t, phone.as_ref(), &list);
-        }
+            gallery_logic::act::bring_back_all(&mut t, phone.as_ref(), &list).unwrap_or(0)
+        };
         win.set_message(SharedString::new());
+        if back < list.len() {
+            // still in the bin: say so, rather than let Undo look as if it worked
+            say(&win, Some(w("plenty_bin_restore_failed")));
+        }
         s.g.dirty = true;
         refresh(&win, &mut s, phone.as_ref());
     });
