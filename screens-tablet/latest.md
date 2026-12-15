@@ -1,133 +1,133 @@
 # screens-tablet: success
 
-- commit: 695c33da156747c6570d29b12af5a06bb201243e
+- commit: 4670cfb7707a310a903452294ede12bc8334c404
 - ref: main
-- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/49176107711
-- time: 2026-12-14T06:19:53Z
+- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/49668018792
+- time: 2026-12-15T23:30:25Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-- Settings > Folders and albums > About Left out folders: opened a dialog
-- Settings > Folders and albums > Extra folders, 0: opened a new screen
-- Settings > Folders and albums > About Extra folders: opened a dialog
-- Settings > Folders and albums > Show hidden folders: changed something on the page
-- Settings > Folders and albums > About Show hidden folders: opened a dialog
-- Settings > Folders and albums > Keep the date when moving: changed something on the page
-- Settings > Folders and albums > About Keep the date when moving: opened a dialog
-- Settings > Folders and albums > Use the recycle bin: changed something on the page
-- Settings > Folders and albums > About Use the recycle bin: opened a dialog
-- Settings > Hidden folders: opened a new screen
-- Settings > Hidden folders > Add folder: opened a dialog
-- Settings > Notifications: opened a new screen
-- Settings > Notifications > Notification settings: opened another app (com.android.settings)
-- Settings > Notifications > About Notification settings: opened a dialog
-- Settings > Permissions: opened a new screen
-- Settings > Permissions > Notifications, Allowed: opened another app (com.android.settings)
-- Settings > Permissions > About Notifications: opened a dialog
-- Settings > Permissions > Camera, Allowed: opened another app (com.android.settings)
-- Settings > Permissions > About Camera: opened a dialog
-- Settings > Permissions > Photos and videos, Allowed: opened another app (com.android.settings)
-- Settings > Permissions > About Photos and videos: opened a dialog
-- Settings > Permissions > All files, Allowed: opened another app (com.android.settings)
-- Settings > Permissions > About All files: opened a dialog
-- Settings > Permissions > Where photos were taken, Allowed: opened another app (com.android.settings)
-- Settings > Permissions > About Where photos were taken: opened a dialog
-- Settings > Permissions > Change photos without asking, Not allowed: opened another app (com.android.settings)
-- Settings > Permissions > About Change photos without asking: opened a dialog
-- Settings > Permissions > App permissions: opened another app (com.android.settings)
-- Settings > Permissions > About App permissions: opened a dialog
-- Settings > Make it yours: opened a new screen
-- Settings > Make it yours > Light or dark, Follow phone: opened a dialog
-- Settings > Make it yours > About Light or dark: opened a dialog
-- Settings > Make it yours > Style, Plenty: opened a dialog
-- Settings > Make it yours > About Style: opened a dialog
-- Settings > Make it yours > True black in dark mode: changed something on the page
-- Settings > Make it yours > About True black in dark mode: opened a dialog
-- Settings > Make it yours > Use the Plenty Apps colours: changed something on the page
-- Settings > Make it yours > About Use the Plenty Apps colours: opened a dialog
-- Settings > Make it yours > Accent colour, Red #E0603F: opened a dialog
-- Settings > Make it yours > About Accent colour: opened a dialog
-- Settings > Make it yours > Theme colour, Dark blue #2A2F36: opened a dialog
-- Settings > Make it yours > About Theme colour: opened a dialog
-- Settings > Make it yours > Corners, Round: opened a dialog
-- Settings > Make it yours > About Corners: opened a dialog
-- Settings > Make it yours > Spacing, Normal: opened another app (com.android.chrome)
-- Settings > Make it yours > About Spacing: **nothing happened**
-- Settings > Make it yours > Names under the tabs, Always: opened another app (com.android.chrome)
-- Settings > Make it yours > About Names under the tabs: opened a dialog
-- Settings > Make it yours > Add a folder widget: opened another app (com.google.android.apps.nexuslauncher)
-- Settings > Make it yours > About Add a folder widget: opened a dialog
-- Settings > Accessibility: opened a new screen
-- Settings > Accessibility > Bold text: changed something on the page
-- Settings > Accessibility > About Bold text: opened a dialog
-- Settings > Accessibility > High contrast: changed something on the page
-- Settings > Accessibility > About High contrast: opened a dialog
-- Settings > Accessibility > Easier reading spacing: changed something on the page
-- Settings > Accessibility > About Easier reading spacing: opened a dialog
-- Settings > Accessibility > Show ticks on switches: changed something on the page
-- Settings > Accessibility > About Show ticks on switches: opened a dialog
-- Settings > Accessibility > Bigger buttons: changed something on the page
-- Settings > Accessibility > About Bigger buttons: opened a dialog
-- Settings > Accessibility > No swiping: changed something on the page
-- Settings > Accessibility > About No swiping: opened a dialog
-- Settings > Accessibility > Less motion: changed something on the page
-- Settings > Accessibility > About Less motion: opened a dialog
-- Settings > Accessibility > Messages stay longer: changed something on the page
-- Settings > Accessibility > About Messages stay longer: opened a dialog
-- Settings > Accessibility > Phone's accessibility settings: opened another app (com.android.settings)
-- Settings > Language and region: opened a new screen
-- Settings > Language and region > Language, English: opened a dialog
-- Settings > Language and region > About Language: opened a dialog
-- Settings > Language and region > Region, As the phone: United States: opened a dialog
-- Settings > Language and region > About Region: opened a dialog
-- Settings > Language and region > Format: opened a new screen
-- Settings > Format: opened another app (com.android.chrome)
-- Settings > Privacy and security: opened a new screen
-- Settings > Privacy and security > App lock, Off: opened a dialog
-- Settings > Privacy and security > About App lock: opened a dialog
-- Settings > Privacy and security > Hide from screenshots: changed something on the page
-- Settings > Privacy and security > About Hide from screenshots: opened a dialog
-- Settings > Help: opened a new screen
-- Settings > About: opened a new screen
-- Settings > About > Version, 0.20.4 (6): changed something on the page
-- Settings > About > About Version: opened a dialog
-- Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
-- Settings > About > Privacy: opened another app (com.android.chrome)
-- Settings > About > About Privacy: opened a dialog
-- Settings > About > What's new: opened another app (com.android.chrome)
-- Settings > About > Fossify: opened another app (com.android.chrome)
-- Settings > About > About Fossify: opened a dialog
-- Settings > About > Fossify Gallery: opened another app (com.android.chrome)
-- Settings > About > AndroidX Media3: opened another app (com.android.chrome)
-- Settings > About > NextLib (FFmpeg): opened another app (com.android.chrome)
-- Settings > About > Android Image Cropper: opened another app (com.android.chrome)
-- Settings > About > Image Toolbox: opened another app (com.android.chrome)
+    Finished `release` profile [optimized] target(s) in 4m 21s
+     Copying libraries to /home/runner/work/plenty-gallery/plenty-gallery/crates/app/jniLibs
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :shell:preBuild UP-TO-DATE
+> Task :shell:preDebugBuild UP-TO-DATE
+> Task :shell:processDebugNavigationResources
+> Task :app:processDebugNavigationResources
+> Task :shell:generateDebugResources
+> Task :shell:packageDebugResources
+> Task :app:javaPreCompileDebug
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :shell:generateDebugAssets UP-TO-DATE
+> Task :shell:javaPreCompileDebug
+> Task :shell:mergeDebugAssets
+> Task :shell:parseDebugLocalResources
+> Task :app:parseDebugLocalResources
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+> Task :shell:generateDebugRFile
+> Task :app:generateDebugRFile
+> Task :app:generateDebugGlobalSynthetics
+> Task :shell:compileDebugKotlin NO-SOURCE
 
-## dark (true black)
+> Task :shell:compileDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
 
-- Settings > Plenty Connect: opened a new screen
-- Settings > Other ways to sync: opened a new screen
-- Settings > Your data: opened a new screen
-- Settings > Recycle bin: opened a new screen
-- Settings > Viewing photos: opened a new screen
-- Settings > Videos and live photos: opened a new screen
-- Settings > Editing: opened a new screen
-- Settings > Folders and albums: opened a new screen
-- Settings > Hidden folders: opened a new screen
-- Settings > Notifications: opened a new screen
-- Settings > Permissions: opened a new screen
-- Settings > Make it yours: opened a new screen
-- Settings > Accessibility: opened a new screen
-- Settings > Language and region: opened a new screen
-- Settings > Format: opened another app (com.android.chrome)
-- Settings > Privacy and security: opened a new screen
-- Settings > Help: opened a new screen
-- Settings > About: opened a new screen
+> Task :shell:compressDebugJavaRes NO-SOURCE
+> Task :shell:bundleLibCompileToJarDebug
+> Task :app:checkDebugDuplicateClasses
+> Task :app:compileDebugKotlin NO-SOURCE
+> Task :app:compileDebugJavaWithJavac
+> Task :app:compressDebugJavaRes NO-SOURCE
+> Task :app:desugarDebugFileDependencies
+> Task :app:mergeDebugJavaResource
+> Task :shell:writeDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :shell:bundleLibRuntimeToDirDebug
+> Task :app:checkDebugAarMetadata
+> Task :app:compileDebugNavigationResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :shell:extractDeepLinksDebug
+> Task :app:mergeDebugResources
+> Task :shell:mapDebugSourceSetPaths
+> Task :shell:compileDebugLibraryResources
 
-## The icon on the home screen
+> Task :shell:processDebugManifest
+/home/runner/work/plenty-gallery/plenty-gallery/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:79:9-80:96 Warning:
+	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:79 to replace other declarations but no other declaration present
 
-2 problems
+> Task :app:mergeDebugJniLibFolders
+> Task :app:mergeLibDexDebug
+
+> Task :app:processDebugMainManifest
+/home/runner/work/plenty-gallery/plenty-gallery/android/app/src/main/AndroidManifest.xml:30:37-70 Warning:
+	android:extractNativeLibs should not be specified in this source AndroidManifest.xml file. See https://d.android.com/guide/topics/manifest/application-element#extractNativeLibs for more information.
+The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
+/home/runner/work/plenty-gallery/plenty-gallery/android/app/src/debug/AndroidManifest.xml Warning:
+	uses-permission#android.permission.USE_FINGERPRINT was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
+/home/runner/work/plenty-gallery/plenty-gallery/android/app/src/debug/AndroidManifest.xml Warning:
+	uses-permission#android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
+
+> Task :app:processDebugManifest
+> Task :shell:mergeDebugJniLibFolders
+> Task :shell:mergeDebugNativeLibs NO-SOURCE
+> Task :app:processDebugManifestForPackage
+> Task :shell:copyDebugJniLibsProjectOnly
+> Task :app:mergeExtDexDebug
+> Task :app:processDebugResources
+> Task :app:validateSigningDebug
+> Task :app:dexBuilderDebug
+> Task :app:mergeProjectDexDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :shell:checkDebugAarMetadata
+> Task :shell:stripDebugDebugSymbols NO-SOURCE
+> Task :app:mergeDebugNativeLibs
+> Task :shell:copyDebugJniLibsProjectAndLocalJars
+> Task :shell:extractDebugAnnotations
+> Task :shell:extractDeepLinksForAarDebug
+> Task :shell:mergeDebugGeneratedProguardFiles
+> Task :shell:mergeDebugConsumerProguardFiles
+> Task :shell:prepareDebugArtProfile
+> Task :shell:prepareLintJarForPublish
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libplenty_gallery.so. Run with --info option to learn more.
+
+> Task :shell:mergeDebugJavaResource
+> Task :shell:syncDebugLibJars
+> Task :shell:bundleDebugAar
+> Task :shell:assembleDebug
+
+> Task :app:packageDebug
+There are no .so files available to package in the APK for arm64-v8a.
+There are no .so files available to package in the APK for armeabi-v7a.
+
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797375548500.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/plenty-gallery/plenty-gallery/android/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1m 12s
+63 actionable tasks: 63 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
+124 screenshots, 0 problems: out/report.md
 ```

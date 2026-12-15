@@ -1,856 +1,274 @@
-# Screen check: org.plentysoftware.gallery.debug
+# Screens check: org.plentysoftware.gallery.debug
 
 ## Problems
 
-- Nothing happened after tapping **Settings > Viewing photos > About Swipe down to close**
-- Nothing happened after tapping **Settings > Make it yours > About Spacing**
-Screen: tablet, 1600x2560, text 1x
-
-
-## light
-
-
-![light: first open 1](shots/001-light-first-open-1.png)  
-light: first open 1
-
-![light: first open 2](shots/002-light-first-open-2.png)  
-light: first open 2
-
-![light: first open 3](shots/003-light-first-open-3.png)  
-light: first open 3
-
-![light: first open 4](shots/004-light-first-open-4.png)  
-light: first open 4
-
-![light: main screen](shots/005-light-main-screen.png)  
-light: main screen
-
-![light: tab Photos, tab 1 of 3](shots/006-light-tab-photos-tab-1-of-3.png)  
-light: tab Photos, tab 1 of 3
-
-![light: tab Albums, tab 2 of 3](shots/007-light-tab-albums-tab-2-of-3.png)  
-light: tab Albums, tab 2 of 3
-
-![light: tab Favourites, tab 3 of 3](shots/008-light-tab-favourites-tab-3-of-3.png)  
-light: tab Favourites, tab 3 of 3
-
-![light: top bar More](shots/009-light-top-bar-more.png)  
-light: top bar More
-
-![light: settings](shots/010-light-settings.png)  
-light: settings
-
-![Settings > Plenty Connect](shots/011-settings-plenty-connect.png)  
-Settings > Plenty Connect
-
-- Settings > Plenty Connect: opened a new screen
-
-![Settings > Plenty Connect > Scan the QR code](shots/012-settings-plenty-connect-scan-the-qr-code.png)  
-Settings > Plenty Connect > Scan the QR code
-
-- Settings > Plenty Connect > Scan the QR code: opened a dialog
-
-![Settings > Plenty Connect > About Scan the QR code](shots/013-settings-plenty-connect-about-scan-the-qr-code.png)  
-Settings > Plenty Connect > About Scan the QR code
-
-- Settings > Plenty Connect > About Scan the QR code: opened a dialog
-
-![Settings > Plenty Connect > Paste a join link](shots/014-settings-plenty-connect-paste-a-join-link.png)  
-Settings > Plenty Connect > Paste a join link
-
-- Settings > Plenty Connect > Paste a join link: opened a dialog
-
-![Settings > Other ways to sync](shots/015-settings-other-ways-to-sync.png)  
-Settings > Other ways to sync
-
-- Settings > Other ways to sync: opened a new screen
-
-![Settings > Other ways to sync > Sync with your other phone, Off](shots/016-settings-other-ways-to-sync-sync-with-your-other-phone-off.png)  
-Settings > Other ways to sync > Sync with your other phone, Off
-
-- Settings > Other ways to sync > Sync with your other phone, Off: opened a new screen
-
-![Settings > Other ways to sync > About Sync with your other phone](shots/017-settings-other-ways-to-sync-about-sync-with-your-other-phone.png)  
-Settings > Other ways to sync > About Sync with your other phone
-
-- Settings > Other ways to sync > About Sync with your other phone: opened a dialog
-
-![Settings > Other ways to sync > Sync through a folder, Off](shots/018-settings-other-ways-to-sync-sync-through-a-folder-off.png)  
-Settings > Other ways to sync > Sync through a folder, Off
-
-- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen
-
-![Settings > Other ways to sync > About Sync through a folder](shots/019-settings-other-ways-to-sync-about-sync-through-a-folder.png)  
-Settings > Other ways to sync > About Sync through a folder
-
-- Settings > Other ways to sync > About Sync through a folder: opened a dialog
-
-![Settings > Your data](shots/020-settings-your-data.png)  
-Settings > Your data
-
-- Settings > Your data: opened a new screen
-
-![Settings > Your data > Choose what to export](shots/021-settings-your-data-choose-what-to-export.png)  
-Settings > Your data > Choose what to export
-
-- Settings > Your data > Choose what to export: opened a dialog
-
-![Settings > Your data > About Choose what to export](shots/022-settings-your-data-about-choose-what-to-export.png)  
-Settings > Your data > About Choose what to export
-
-- Settings > Your data > About Choose what to export: opened a dialog
-
-- Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
-
-![Settings > Your data > About Choose what to import](shots/023-settings-your-data-about-choose-what-to-import.png)  
-Settings > Your data > About Choose what to import
-
-- Settings > Your data > About Choose what to import: opened a dialog
-
-![Settings > Your data > Move to a new phone](shots/024-settings-your-data-move-to-a-new-phone.png)  
-Settings > Your data > Move to a new phone
-
-- Settings > Your data > Move to a new phone: opened a new screen
-
-![Settings > Your data > About Move to a new phone](shots/025-settings-your-data-about-move-to-a-new-phone.png)  
-Settings > Your data > About Move to a new phone
-
-- Settings > Your data > About Move to a new phone: opened a dialog
-
-![Settings > Your data > What's stored](shots/026-settings-your-data-what-s-stored.png)  
-Settings > Your data > What's stored
-
-- Settings > Your data > What's stored: opened a dialog
-
-![Settings > Your data > About What's stored](shots/027-settings-your-data-about-what-s-stored.png)  
-Settings > Your data > About What's stored
-
-- Settings > Your data > About What's stored: opened a dialog
-
-![Settings > Recycle bin](shots/028-settings-recycle-bin.png)  
-Settings > Recycle bin
-
-- Settings > Recycle bin: opened a new screen
-
-![Settings > Recycle bin > More](shots/029-settings-recycle-bin-more.png)  
-Settings > Recycle bin > More
-
-- Settings > Recycle bin > More: opened a new screen
-
-![Settings > Viewing photos](shots/030-settings-viewing-photos.png)  
-Settings > Viewing photos
-
-- Settings > Viewing photos: opened a new screen
-
-![Settings > Viewing photos > Photos across, 4 across](shots/031-settings-viewing-photos-photos-across-4-across.png)  
-Settings > Viewing photos > Photos across, 4 across
-
-- Settings > Viewing photos > Photos across, 4 across: opened a dialog
-
-- Settings > Viewing photos > Memories: changed something on the page
-
-![Settings > Viewing photos > Memories (changed)](shots/032-settings-viewing-photos-memories-changed.png)  
-Settings > Viewing photos > Memories (changed)
-
-![Settings > Viewing photos > About Memories](shots/033-settings-viewing-photos-about-memories.png)  
-Settings > Viewing photos > About Memories
-
-- Settings > Viewing photos > About Memories: opened a dialog
-
-- Settings > Viewing photos > Black behind photos: changed something on the page
-
-![Settings > Viewing photos > Black behind photos (changed)](shots/034-settings-viewing-photos-black-behind-photos-changed.png)  
-Settings > Viewing photos > Black behind photos (changed)
-
-![Settings > Viewing photos > About Black behind photos](shots/035-settings-viewing-photos-about-black-behind-photos.png)  
-Settings > Viewing photos > About Black behind photos
-
-- Settings > Viewing photos > About Black behind photos: opened a dialog
-
-- Settings > Viewing photos > Full brightness for photos: changed something on the page
-
-![Settings > Viewing photos > Full brightness for photos (changed)](shots/036-settings-viewing-photos-full-brightness-for-photos-changed.png)  
-Settings > Viewing photos > Full brightness for photos (changed)
-
-![Settings > Viewing photos > About Full brightness for photos](shots/037-settings-viewing-photos-about-full-brightness-for-photos.png)  
-Settings > Viewing photos > About Full brightness for photos
-
-- Settings > Viewing photos > About Full brightness for photos: opened a dialog
-
-- Settings > Viewing photos > Hide the buttons when a photo opens: changed something on the page
-
-![Settings > Viewing photos > Hide the buttons when a photo opens (changed)](shots/038-settings-viewing-photos-hide-the-buttons-when-a-photo-opens-.png)  
-Settings > Viewing photos > Hide the buttons when a photo opens (changed)
-
-![Settings > Viewing photos > About Hide the buttons when a photo opens](shots/039-settings-viewing-photos-about-hide-the-buttons-when-a-photo-.png)  
-Settings > Viewing photos > About Hide the buttons when a photo opens
-
-- Settings > Viewing photos > About Hide the buttons when a photo opens: opened a dialog
-
-- Settings > Viewing photos > Show details on photos: changed something on the page
-
-![Settings > Viewing photos > Show details on photos (changed)](shots/040-settings-viewing-photos-show-details-on-photos-changed.png)  
-Settings > Viewing photos > Show details on photos (changed)
-
-![Settings > Viewing photos > About Show details on photos](shots/041-settings-viewing-photos-about-show-details-on-photos.png)  
-Settings > Viewing photos > About Show details on photos
-
-- Settings > Viewing photos > About Show details on photos: opened a dialog
-
-- Settings > Viewing photos > Keep the screen on: changed something on the page
-
-![Settings > Viewing photos > Keep the screen on (changed)](shots/042-settings-viewing-photos-keep-the-screen-on-changed.png)  
-Settings > Viewing photos > Keep the screen on (changed)
-
-![Settings > Viewing photos > About Keep the screen on](shots/043-settings-viewing-photos-about-keep-the-screen-on.png)  
-Settings > Viewing photos > About Keep the screen on
-
-- Settings > Viewing photos > About Keep the screen on: opened a dialog
-
-![Settings > Viewing photos > Turning the screen, Like the rest of the phone](shots/044-settings-viewing-photos-turning-the-screen-like-the-rest-of-.png)  
-Settings > Viewing photos > Turning the screen, Like the rest of the phone
-
-- Settings > Viewing photos > Turning the screen, Like the rest of the phone: opened a dialog
-
-![Settings > Viewing photos > About Turning the screen](shots/045-settings-viewing-photos-about-turning-the-screen.png)  
-Settings > Viewing photos > About Turning the screen
-
-- Settings > Viewing photos > About Turning the screen: opened a dialog
-
-- Settings > Viewing photos > Sharpest when zoomed in: changed something on the page
-
-![Settings > Viewing photos > Sharpest when zoomed in (changed)](shots/046-settings-viewing-photos-sharpest-when-zoomed-in-changed.png)  
-Settings > Viewing photos > Sharpest when zoomed in (changed)
-
-![Settings > Viewing photos > About Sharpest when zoomed in](shots/047-settings-viewing-photos-about-sharpest-when-zoomed-in.png)  
-Settings > Viewing photos > About Sharpest when zoomed in
-
-- Settings > Viewing photos > About Sharpest when zoomed in: opened a dialog
-
-- Settings > Viewing photos > Zoom in all the way: changed something on the page
-
-![Settings > Viewing photos > Zoom in all the way (changed)](shots/048-settings-viewing-photos-zoom-in-all-the-way-changed.png)  
-Settings > Viewing photos > Zoom in all the way (changed)
-
-![Settings > Viewing photos > About Zoom in all the way](shots/049-settings-viewing-photos-about-zoom-in-all-the-way.png)  
-Settings > Viewing photos > About Zoom in all the way
-
-- Settings > Viewing photos > About Zoom in all the way: opened a dialog
-
-- Settings > Viewing photos > Swipe down to close: opened another app (com.android.chrome)
-
-- Settings > Viewing photos > About Swipe down to close: **nothing happened**
-
-![Settings > Videos and live photos](shots/050-settings-videos-and-live-photos.png)  
-Settings > Videos and live photos
-
-- Settings > Videos and live photos: opened a new screen
-
-- Settings > Videos and live photos > Play videos when they open: changed something on the page
-
-![Settings > Videos and live photos > Play videos when they open (changed)](shots/051-settings-videos-and-live-photos-play-videos-when-they-open-c.png)  
-Settings > Videos and live photos > Play videos when they open (changed)
-
-- Settings > Videos and live photos > Play videos again when they end: changed something on the page
-
-![Settings > Videos and live photos > Play videos again when they end (changed)](shots/052-settings-videos-and-live-photos-play-videos-again-when-they-.png)  
-Settings > Videos and live photos > Play videos again when they end (changed)
-
-- Settings > Videos and live photos > Pick up where you left off: changed something on the page
-
-![Settings > Videos and live photos > Pick up where you left off (changed)](shots/053-settings-videos-and-live-photos-pick-up-where-you-left-off-c.png)  
-Settings > Videos and live photos > Pick up where you left off (changed)
-
-![Settings > Videos and live photos > About Pick up where you left off](shots/054-settings-videos-and-live-photos-about-pick-up-where-you-left.png)  
-Settings > Videos and live photos > About Pick up where you left off
-
-- Settings > Videos and live photos > About Pick up where you left off: opened a dialog
-
-- Settings > Videos and live photos > Slide for brightness and volume: changed something on the page
-
-![Settings > Videos and live photos > Slide for brightness and volume (changed)](shots/055-settings-videos-and-live-photos-slide-for-brightness-and-vol.png)  
-Settings > Videos and live photos > Slide for brightness and volume (changed)
-
-![Settings > Videos and live photos > About Slide for brightness and volume](shots/056-settings-videos-and-live-photos-about-slide-for-brightness-a.png)  
-Settings > Videos and live photos > About Slide for brightness and volume
-
-- Settings > Videos and live photos > About Slide for brightness and volume: opened a dialog
-
-- Settings > Videos and live photos > Play them when they open: changed something on the page
-
-![Settings > Videos and live photos > Play them when they open (changed)](shots/057-settings-videos-and-live-photos-play-them-when-they-open-cha.png)  
-Settings > Videos and live photos > Play them when they open (changed)
-
-![Settings > Videos and live photos > About Play them when they open](shots/058-settings-videos-and-live-photos-about-play-them-when-they-op.png)  
-Settings > Videos and live photos > About Play them when they open
-
-- Settings > Videos and live photos > About Play them when they open: opened a dialog
-
-- Settings > Videos and live photos > Keep iPhone live videos with their photo: changed something on the page
-
-![Settings > Videos and live photos > Keep iPhone live videos with their photo (changed)](shots/059-settings-videos-and-live-photos-keep-iphone-live-videos-with.png)  
-Settings > Videos and live photos > Keep iPhone live videos with their photo (changed)
-
-![Settings > Videos and live photos > About Keep iPhone live videos with their photo](shots/060-settings-videos-and-live-photos-about-keep-iphone-live-video.png)  
-Settings > Videos and live photos > About Keep iPhone live videos with their photo
-
-- Settings > Videos and live photos > About Keep iPhone live videos with their photo: opened a dialog
-
-![Settings > Editing](shots/061-settings-editing.png)  
-Settings > Editing
-
-- Settings > Editing: opened a new screen
-
-![Settings > Editing > When you save an edit, Save a copy](shots/062-settings-editing-when-you-save-an-edit-save-a-copy.png)  
-Settings > Editing > When you save an edit, Save a copy
-
-- Settings > Editing > When you save an edit, Save a copy: opened a dialog
-
-![Settings > Editing > About When you save an edit](shots/063-settings-editing-about-when-you-save-an-edit.png)  
-Settings > Editing > About When you save an edit
-
-- Settings > Editing > About When you save an edit: opened a dialog
-
-![Settings > Folders and albums](shots/064-settings-folders-and-albums.png)  
-Settings > Folders and albums
-
-- Settings > Folders and albums: opened a new screen
-
-![Settings > Folders and albums > Left out folders, 0](shots/065-settings-folders-and-albums-left-out-folders-0.png)  
-Settings > Folders and albums > Left out folders, 0
-
-- Settings > Folders and albums > Left out folders, 0: opened a new screen
-
-![Settings > Folders and albums > About Left out folders](shots/066-settings-folders-and-albums-about-left-out-folders.png)  
-Settings > Folders and albums > About Left out folders
-
-- Settings > Folders and albums > About Left out folders: opened a dialog
-
-![Settings > Folders and albums > Extra folders, 0](shots/067-settings-folders-and-albums-extra-folders-0.png)  
-Settings > Folders and albums > Extra folders, 0
-
-- Settings > Folders and albums > Extra folders, 0: opened a new screen
-
-![Settings > Folders and albums > About Extra folders](shots/068-settings-folders-and-albums-about-extra-folders.png)  
-Settings > Folders and albums > About Extra folders
-
-- Settings > Folders and albums > About Extra folders: opened a dialog
-
-- Settings > Folders and albums > Show hidden folders: changed something on the page
-
-![Settings > Folders and albums > Show hidden folders (changed)](shots/069-settings-folders-and-albums-show-hidden-folders-changed.png)  
-Settings > Folders and albums > Show hidden folders (changed)
-
-![Settings > Folders and albums > About Show hidden folders](shots/070-settings-folders-and-albums-about-show-hidden-folders.png)  
-Settings > Folders and albums > About Show hidden folders
-
-- Settings > Folders and albums > About Show hidden folders: opened a dialog
-
-- Settings > Folders and albums > Keep the date when moving: changed something on the page
-
-![Settings > Folders and albums > Keep the date when moving (changed)](shots/071-settings-folders-and-albums-keep-the-date-when-moving-change.png)  
-Settings > Folders and albums > Keep the date when moving (changed)
-
-![Settings > Folders and albums > About Keep the date when moving](shots/072-settings-folders-and-albums-about-keep-the-date-when-moving.png)  
-Settings > Folders and albums > About Keep the date when moving
-
-- Settings > Folders and albums > About Keep the date when moving: opened a dialog
-
-- Settings > Folders and albums > Use the recycle bin: changed something on the page
-
-![Settings > Folders and albums > Use the recycle bin (changed)](shots/073-settings-folders-and-albums-use-the-recycle-bin-changed.png)  
-Settings > Folders and albums > Use the recycle bin (changed)
-
-![Settings > Folders and albums > About Use the recycle bin](shots/074-settings-folders-and-albums-about-use-the-recycle-bin.png)  
-Settings > Folders and albums > About Use the recycle bin
-
-- Settings > Folders and albums > About Use the recycle bin: opened a dialog
-
-![Settings > Hidden folders](shots/075-settings-hidden-folders.png)  
-Settings > Hidden folders
-
-- Settings > Hidden folders: opened a new screen
-
-![Settings > Hidden folders > Add folder](shots/076-settings-hidden-folders-add-folder.png)  
-Settings > Hidden folders > Add folder
-
-- Settings > Hidden folders > Add folder: opened a dialog
-
-![Settings > Notifications](shots/077-settings-notifications.png)  
-Settings > Notifications
-
-- Settings > Notifications: opened a new screen
-
-- Settings > Notifications > Notification settings: opened another app (com.android.settings)
-
-![Settings > Notifications > About Notification settings](shots/078-settings-notifications-about-notification-settings.png)  
-Settings > Notifications > About Notification settings
-
-- Settings > Notifications > About Notification settings: opened a dialog
-
-![Settings > Permissions](shots/079-settings-permissions.png)  
-Settings > Permissions
-
-- Settings > Permissions: opened a new screen
-
-- Settings > Permissions > Notifications, Allowed: opened another app (com.android.settings)
-
-![Settings > Permissions > About Notifications](shots/080-settings-permissions-about-notifications.png)  
-Settings > Permissions > About Notifications
-
-- Settings > Permissions > About Notifications: opened a dialog
-
-- Settings > Permissions > Camera, Allowed: opened another app (com.android.settings)
-
-![Settings > Permissions > About Camera](shots/081-settings-permissions-about-camera.png)  
-Settings > Permissions > About Camera
-
-- Settings > Permissions > About Camera: opened a dialog
-
-- Settings > Permissions > Photos and videos, Allowed: opened another app (com.android.settings)
-
-![Settings > Permissions > About Photos and videos](shots/082-settings-permissions-about-photos-and-videos.png)  
-Settings > Permissions > About Photos and videos
-
-- Settings > Permissions > About Photos and videos: opened a dialog
-
-- Settings > Permissions > All files, Allowed: opened another app (com.android.settings)
-
-![Settings > Permissions > About All files](shots/083-settings-permissions-about-all-files.png)  
-Settings > Permissions > About All files
-
-- Settings > Permissions > About All files: opened a dialog
-
-- Settings > Permissions > Where photos were taken, Allowed: opened another app (com.android.settings)
-
-![Settings > Permissions > About Where photos were taken](shots/084-settings-permissions-about-where-photos-were-taken.png)  
-Settings > Permissions > About Where photos were taken
-
-- Settings > Permissions > About Where photos were taken: opened a dialog
-
-- Settings > Permissions > Change photos without asking, Not allowed: opened another app (com.android.settings)
-
-![Settings > Permissions > About Change photos without asking](shots/085-settings-permissions-about-change-photos-without-asking.png)  
-Settings > Permissions > About Change photos without asking
-
-- Settings > Permissions > About Change photos without asking: opened a dialog
-
-- Settings > Permissions > App permissions: opened another app (com.android.settings)
-
-![Settings > Permissions > About App permissions](shots/086-settings-permissions-about-app-permissions.png)  
-Settings > Permissions > About App permissions
-
-- Settings > Permissions > About App permissions: opened a dialog
-
-![Settings > Make it yours](shots/087-settings-make-it-yours.png)  
-Settings > Make it yours
-
-- Settings > Make it yours: opened a new screen
-
-![Settings > Make it yours > Light or dark, Follow phone](shots/088-settings-make-it-yours-light-or-dark-follow-phone.png)  
-Settings > Make it yours > Light or dark, Follow phone
-
-- Settings > Make it yours > Light or dark, Follow phone: opened a dialog
-
-![Settings > Make it yours > About Light or dark](shots/089-settings-make-it-yours-about-light-or-dark.png)  
-Settings > Make it yours > About Light or dark
-
-- Settings > Make it yours > About Light or dark: opened a dialog
-
-![Settings > Make it yours > Style, Plenty](shots/090-settings-make-it-yours-style-plenty.png)  
-Settings > Make it yours > Style, Plenty
-
-- Settings > Make it yours > Style, Plenty: opened a dialog
-
-![Settings > Make it yours > About Style](shots/091-settings-make-it-yours-about-style.png)  
-Settings > Make it yours > About Style
-
-- Settings > Make it yours > About Style: opened a dialog
-
-- Settings > Make it yours > True black in dark mode: changed something on the page
-
-![Settings > Make it yours > True black in dark mode (changed)](shots/092-settings-make-it-yours-true-black-in-dark-mode-changed.png)  
-Settings > Make it yours > True black in dark mode (changed)
-
-![Settings > Make it yours > About True black in dark mode](shots/093-settings-make-it-yours-about-true-black-in-dark-mode.png)  
-Settings > Make it yours > About True black in dark mode
-
-- Settings > Make it yours > About True black in dark mode: opened a dialog
-
-- Settings > Make it yours > Use the Plenty Apps colours: changed something on the page
-
-![Settings > Make it yours > Use the Plenty Apps colours (changed)](shots/094-settings-make-it-yours-use-the-plenty-apps-colours-changed.png)  
-Settings > Make it yours > Use the Plenty Apps colours (changed)
-
-![Settings > Make it yours > About Use the Plenty Apps colours](shots/095-settings-make-it-yours-about-use-the-plenty-apps-colours.png)  
-Settings > Make it yours > About Use the Plenty Apps colours
-
-- Settings > Make it yours > About Use the Plenty Apps colours: opened a dialog
-
-![Settings > Make it yours > Accent colour, Red #E0603F](shots/096-settings-make-it-yours-accent-colour-red-e0603f.png)  
-Settings > Make it yours > Accent colour, Red #E0603F
-
-- Settings > Make it yours > Accent colour, Red #E0603F: opened a dialog
-
-![Settings > Make it yours > About Accent colour](shots/097-settings-make-it-yours-about-accent-colour.png)  
-Settings > Make it yours > About Accent colour
-
-- Settings > Make it yours > About Accent colour: opened a dialog
-
-![Settings > Make it yours > Theme colour, Dark blue #2A2F36](shots/098-settings-make-it-yours-theme-colour-dark-blue-2a2f36.png)  
-Settings > Make it yours > Theme colour, Dark blue #2A2F36
-
-- Settings > Make it yours > Theme colour, Dark blue #2A2F36: opened a dialog
-
-![Settings > Make it yours > About Theme colour](shots/099-settings-make-it-yours-about-theme-colour.png)  
-Settings > Make it yours > About Theme colour
-
-- Settings > Make it yours > About Theme colour: opened a dialog
-
-![Settings > Make it yours > Corners, Round](shots/100-settings-make-it-yours-corners-round.png)  
-Settings > Make it yours > Corners, Round
-
-- Settings > Make it yours > Corners, Round: opened a dialog
-
-![Settings > Make it yours > About Corners](shots/101-settings-make-it-yours-about-corners.png)  
-Settings > Make it yours > About Corners
-
-- Settings > Make it yours > About Corners: opened a dialog
-
-- Settings > Make it yours > Spacing, Normal: opened another app (com.android.chrome)
-
-- Settings > Make it yours > About Spacing: **nothing happened**
-
-- Settings > Make it yours > Names under the tabs, Always: opened another app (com.android.chrome)
-
-![Settings > Make it yours > About Names under the tabs](shots/102-settings-make-it-yours-about-names-under-the-tabs.png)  
-Settings > Make it yours > About Names under the tabs
-
-- Settings > Make it yours > About Names under the tabs: opened a dialog
-
-- Settings > Make it yours > Add a folder widget: opened another app (com.google.android.apps.nexuslauncher)
-
-![Settings > Make it yours > About Add a folder widget](shots/103-settings-make-it-yours-about-add-a-folder-widget.png)  
-Settings > Make it yours > About Add a folder widget
-
-- Settings > Make it yours > About Add a folder widget: opened a dialog
-
-![Settings > Accessibility](shots/104-settings-accessibility.png)  
-Settings > Accessibility
-
-- Settings > Accessibility: opened a new screen
-
-- Settings > Accessibility > Bold text: changed something on the page
-
-![Settings > Accessibility > Bold text (changed)](shots/105-settings-accessibility-bold-text-changed.png)  
-Settings > Accessibility > Bold text (changed)
-
-![Settings > Accessibility > About Bold text](shots/106-settings-accessibility-about-bold-text.png)  
-Settings > Accessibility > About Bold text
-
-- Settings > Accessibility > About Bold text: opened a dialog
-
-- Settings > Accessibility > High contrast: changed something on the page
-
-![Settings > Accessibility > High contrast (changed)](shots/107-settings-accessibility-high-contrast-changed.png)  
-Settings > Accessibility > High contrast (changed)
-
-![Settings > Accessibility > About High contrast](shots/108-settings-accessibility-about-high-contrast.png)  
-Settings > Accessibility > About High contrast
-
-- Settings > Accessibility > About High contrast: opened a dialog
-
-- Settings > Accessibility > Easier reading spacing: changed something on the page
-
-![Settings > Accessibility > Easier reading spacing (changed)](shots/109-settings-accessibility-easier-reading-spacing-changed.png)  
-Settings > Accessibility > Easier reading spacing (changed)
-
-![Settings > Accessibility > About Easier reading spacing](shots/110-settings-accessibility-about-easier-reading-spacing.png)  
-Settings > Accessibility > About Easier reading spacing
-
-- Settings > Accessibility > About Easier reading spacing: opened a dialog
-
-- Settings > Accessibility > Show ticks on switches: changed something on the page
-
-![Settings > Accessibility > Show ticks on switches (changed)](shots/111-settings-accessibility-show-ticks-on-switches-changed.png)  
-Settings > Accessibility > Show ticks on switches (changed)
-
-![Settings > Accessibility > About Show ticks on switches](shots/112-settings-accessibility-about-show-ticks-on-switches.png)  
-Settings > Accessibility > About Show ticks on switches
-
-- Settings > Accessibility > About Show ticks on switches: opened a dialog
-
-- Settings > Accessibility > Bigger buttons: changed something on the page
-
-![Settings > Accessibility > Bigger buttons (changed)](shots/113-settings-accessibility-bigger-buttons-changed.png)  
-Settings > Accessibility > Bigger buttons (changed)
-
-![Settings > Accessibility > About Bigger buttons](shots/114-settings-accessibility-about-bigger-buttons.png)  
-Settings > Accessibility > About Bigger buttons
-
-- Settings > Accessibility > About Bigger buttons: opened a dialog
-
-- Settings > Accessibility > No swiping: changed something on the page
-
-![Settings > Accessibility > No swiping (changed)](shots/115-settings-accessibility-no-swiping-changed.png)  
-Settings > Accessibility > No swiping (changed)
-
-![Settings > Accessibility > About No swiping](shots/116-settings-accessibility-about-no-swiping.png)  
-Settings > Accessibility > About No swiping
-
-- Settings > Accessibility > About No swiping: opened a dialog
-
-- Settings > Accessibility > Less motion: changed something on the page
-
-![Settings > Accessibility > Less motion (changed)](shots/117-settings-accessibility-less-motion-changed.png)  
-Settings > Accessibility > Less motion (changed)
-
-![Settings > Accessibility > About Less motion](shots/118-settings-accessibility-about-less-motion.png)  
-Settings > Accessibility > About Less motion
-
-- Settings > Accessibility > About Less motion: opened a dialog
-
-- Settings > Accessibility > Messages stay longer: changed something on the page
-
-![Settings > Accessibility > Messages stay longer (changed)](shots/119-settings-accessibility-messages-stay-longer-changed.png)  
-Settings > Accessibility > Messages stay longer (changed)
-
-![Settings > Accessibility > About Messages stay longer](shots/120-settings-accessibility-about-messages-stay-longer.png)  
-Settings > Accessibility > About Messages stay longer
-
-- Settings > Accessibility > About Messages stay longer: opened a dialog
-
-- Settings > Accessibility > Phone's accessibility settings: opened another app (com.android.settings)
-
-![Settings > Language and region](shots/121-settings-language-and-region.png)  
-Settings > Language and region
-
-- Settings > Language and region: opened a new screen
-
-![Settings > Language and region > Language, English](shots/122-settings-language-and-region-language-english.png)  
-Settings > Language and region > Language, English
-
-- Settings > Language and region > Language, English: opened a dialog
-
-![Settings > Language and region > About Language](shots/123-settings-language-and-region-about-language.png)  
-Settings > Language and region > About Language
-
-- Settings > Language and region > About Language: opened a dialog
-
-![Settings > Language and region > Region, As the phone: United States](shots/124-settings-language-and-region-region-as-the-phone-united-stat.png)  
-Settings > Language and region > Region, As the phone: United States
-
-- Settings > Language and region > Region, As the phone: United States: opened a dialog
-
-![Settings > Language and region > About Region](shots/125-settings-language-and-region-about-region.png)  
-Settings > Language and region > About Region
-
-- Settings > Language and region > About Region: opened a dialog
-
-![Settings > Language and region > Format](shots/126-settings-language-and-region-format.png)  
-Settings > Language and region > Format
-
-- Settings > Language and region > Format: opened a new screen
-
-- Settings > Format: opened another app (com.android.chrome)
-
-![Settings > Privacy and security](shots/127-settings-privacy-and-security.png)  
-Settings > Privacy and security
-
-- Settings > Privacy and security: opened a new screen
-
-![Settings > Privacy and security > App lock, Off](shots/128-settings-privacy-and-security-app-lock-off.png)  
-Settings > Privacy and security > App lock, Off
-
-- Settings > Privacy and security > App lock, Off: opened a dialog
-
-![Settings > Privacy and security > About App lock](shots/129-settings-privacy-and-security-about-app-lock.png)  
-Settings > Privacy and security > About App lock
-
-- Settings > Privacy and security > About App lock: opened a dialog
-
-- Settings > Privacy and security > Hide from screenshots: changed something on the page
-
-![Settings > Privacy and security > Hide from screenshots (changed)](shots/130-settings-privacy-and-security-hide-from-screenshots-changed.png)  
-Settings > Privacy and security > Hide from screenshots (changed)
-
-![Settings > Privacy and security > About Hide from screenshots](shots/131-settings-privacy-and-security-about-hide-from-screenshots.png)  
-Settings > Privacy and security > About Hide from screenshots
-
-- Settings > Privacy and security > About Hide from screenshots: opened a dialog
-
-![Settings > Help](shots/132-settings-help.png)  
-Settings > Help
-
-- Settings > Help: opened a new screen
-
-![Settings > About](shots/133-settings-about.png)  
-Settings > About
-
-- Settings > About: opened a new screen
-
-- Settings > About > Version, 0.20.4 (6): changed something on the page
-
-![Settings > About > Version, 0.20.4 (6) (changed)](shots/134-settings-about-version-0-20-4-6-changed.png)  
-Settings > About > Version, 0.20.4 (6) (changed)
-
-![Settings > About > About Version](shots/135-settings-about-about-version.png)  
-Settings > About > About Version
-
-- Settings > About > About Version: opened a dialog
-
-- Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
-
-- Settings > About > Privacy: opened another app (com.android.chrome)
-
-![Settings > About > About Privacy](shots/136-settings-about-about-privacy.png)  
-Settings > About > About Privacy
-
-- Settings > About > About Privacy: opened a dialog
-
-- Settings > About > What's new: opened another app (com.android.chrome)
-
-- Settings > About > Fossify: opened another app (com.android.chrome)
-
-![Settings > About > About Fossify](shots/137-settings-about-about-fossify.png)  
-Settings > About > About Fossify
-
-- Settings > About > About Fossify: opened a dialog
-
-- Settings > About > Fossify Gallery: opened another app (com.android.chrome)
-
-- Settings > About > AndroidX Media3: opened another app (com.android.chrome)
-
-- Settings > About > NextLib (FFmpeg): opened another app (com.android.chrome)
-
-- Settings > About > Android Image Cropper: opened another app (com.android.chrome)
-
-- Settings > About > Image Toolbox: opened another app (com.android.chrome)
-
-
-## dark (true black)
-
-
-![dark (true black): first open 1](shots/138-dark-true-black-first-open-1.png)  
-dark (true black): first open 1
-
-![dark (true black): first open 2](shots/139-dark-true-black-first-open-2.png)  
-dark (true black): first open 2
-
-![dark (true black): first open 3](shots/140-dark-true-black-first-open-3.png)  
-dark (true black): first open 3
-
-![dark (true black): first open 4](shots/141-dark-true-black-first-open-4.png)  
-dark (true black): first open 4
-
-![dark (true black): main screen](shots/142-dark-true-black-main-screen.png)  
-dark (true black): main screen
-
-![dark (true black): tab Photos, tab 1 of 3](shots/143-dark-true-black-tab-photos-tab-1-of-3.png)  
-dark (true black): tab Photos, tab 1 of 3
-
-![dark (true black): tab Albums, tab 2 of 3](shots/144-dark-true-black-tab-albums-tab-2-of-3.png)  
-dark (true black): tab Albums, tab 2 of 3
-
-![dark (true black): tab Favourites, tab 3 of 3](shots/145-dark-true-black-tab-favourites-tab-3-of-3.png)  
-dark (true black): tab Favourites, tab 3 of 3
-
-![dark (true black): top bar More](shots/146-dark-true-black-top-bar-more.png)  
-dark (true black): top bar More
-
-![dark (true black): settings](shots/147-dark-true-black-settings.png)  
-dark (true black): settings
-
-![Settings > Plenty Connect](shots/148-settings-plenty-connect.png)  
-Settings > Plenty Connect
-
-- Settings > Plenty Connect: opened a new screen
-
-![Settings > Other ways to sync](shots/149-settings-other-ways-to-sync.png)  
-Settings > Other ways to sync
-
-- Settings > Other ways to sync: opened a new screen
-
-![Settings > Your data](shots/150-settings-your-data.png)  
-Settings > Your data
-
-- Settings > Your data: opened a new screen
-
-![Settings > Recycle bin](shots/151-settings-recycle-bin.png)  
-Settings > Recycle bin
-
-- Settings > Recycle bin: opened a new screen
-
-![Settings > Viewing photos](shots/152-settings-viewing-photos.png)  
-Settings > Viewing photos
-
-- Settings > Viewing photos: opened a new screen
-
-![Settings > Videos and live photos](shots/153-settings-videos-and-live-photos.png)  
-Settings > Videos and live photos
-
-- Settings > Videos and live photos: opened a new screen
-
-![Settings > Editing](shots/154-settings-editing.png)  
-Settings > Editing
-
-- Settings > Editing: opened a new screen
-
-![Settings > Folders and albums](shots/155-settings-folders-and-albums.png)  
-Settings > Folders and albums
-
-- Settings > Folders and albums: opened a new screen
-
-![Settings > Hidden folders](shots/156-settings-hidden-folders.png)  
-Settings > Hidden folders
-
-- Settings > Hidden folders: opened a new screen
-
-![Settings > Notifications](shots/157-settings-notifications.png)  
-Settings > Notifications
-
-- Settings > Notifications: opened a new screen
-
-![Settings > Permissions](shots/158-settings-permissions.png)  
-Settings > Permissions
-
-- Settings > Permissions: opened a new screen
-
-![Settings > Make it yours](shots/159-settings-make-it-yours.png)  
-Settings > Make it yours
-
-- Settings > Make it yours: opened a new screen
-
-![Settings > Accessibility](shots/160-settings-accessibility.png)  
-Settings > Accessibility
-
-- Settings > Accessibility: opened a new screen
-
-![Settings > Language and region](shots/161-settings-language-and-region.png)  
-Settings > Language and region
-
-- Settings > Language and region: opened a new screen
-
-- Settings > Format: opened another app (com.android.chrome)
-
-![Settings > Privacy and security](shots/162-settings-privacy-and-security.png)  
-Settings > Privacy and security
-
-- Settings > Privacy and security: opened a new screen
-
-![Settings > Help](shots/163-settings-help.png)  
-Settings > Help
-
-- Settings > Help: opened a new screen
-
-![Settings > About](shots/164-settings-about.png)  
-Settings > About
-
-- Settings > About: opened a new screen
-
-
-## The icon on the home screen
-
-
-![app drawer](shots/165-app-drawer.png)  
-app drawer
+None.
+
+## tablet
+
+- `001.png` tablet: first open 1
+- `002.png` tablet: main screen
+- `003.png` tablet: Settings
+- `004.png` tablet: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+  - Scan the QR code: opened another app or Android's own screen
+- `005.png` tablet: Settings › Plenty Connect › OK (over the page)
+  - OK: changed the page
+- `006.png` tablet: Settings › Plenty Connect › Paste a join link (over the page)
+  - Paste a join link: opened a dialog
+- `007.png` tablet: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+- `008.png` tablet: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `009.png` tablet: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `010.png` tablet: Settings › Other ways to sync › Sync through a folder, Off
+  - Sync through a folder, Off: opened Sync through a folder
+  - Choose folder, None: opened another app or Android's own screen
+- `011.png` tablet: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
+  - Lock the sync files, With the backup password: opened a dialog
+- `012.png` tablet: Settings › Your data
+  - Your data: opened Your data
+  - Choose what to export: did nothing on screen
+  - Choose what to import: did nothing on screen
+- `013.png` tablet: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+- `014.png` tablet: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+  - Save to a folder: opened a dialog
+- `015.png` tablet: Settings › Your data › Transfer between devices › Share (over the page)
+  - Share: opened a dialog
+  - Send to a device nearby: did nothing on screen
+  - From a file: did nothing on screen
+  - Scan another device's code: did nothing on screen
+  - Favourites, folders and settings. A .json file Plenty Gallery (and 0.20.4) can bring back in: opened another app or Android's own screen
+  - Bring in a file. Gallery's own .json, or a .zip of photos from another phone: opened another app or Android's own screen
+- `016.png` tablet: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `017.png` tablet: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `018.png` tablet: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `019.png` tablet: Settings › Recycle bin › Cancel (over the page)
+  - Cancel: changed the page
+- `020.png` tablet: Settings › Viewing photos
+  - Viewing photos: opened Viewing photos
+- `021.png` tablet: Settings › Viewing photos › Photos across, 4 across (over the page)
+  - Photos across, 4 across: opened a dialog
+- `022.png` tablet: Settings › Viewing photos › Memories. Photos from this day in earlier years (switched)
+  - Memories. Photos from this day in earlier years: switched on, then back
+- `023.png` tablet: Settings › Viewing photos › Memories (switched)
+  - Memories: switched on, then back
+- `024.png` tablet: Settings › Viewing photos › Fill the squares (switched)
+  - Fill the squares: switched on, then back
+- `025.png` tablet: Settings › Viewing photos › Show file names (switched)
+  - Show file names: switched on, then back
+- `026.png` tablet: Settings › Viewing photos › Black behind photos (switched)
+  - Black behind photos: switched on, then back
+- `027.png` tablet: Settings › Viewing photos › Full brightness for photos (switched)
+  - Full brightness for photos: switched on, then back
+- `028.png` tablet: Settings › Viewing photos › Hide the buttons when a photo opens (switched)
+  - Hide the buttons when a photo opens: switched on, then back
+- `029.png` tablet: Settings › Viewing photos › Show details on photos (switched)
+  - Show details on photos: switched on, then back
+- `030.png` tablet: Settings › Viewing photos › Keep the screen on (switched)
+  - Keep the screen on: switched on, then back
+- `031.png` tablet: Settings › Viewing photos › Turning the screen, Like the rest of the phone (over the page)
+  - Turning the screen, Like the rest of the phone: opened a dialog
+- `032.png` tablet: Settings › Viewing photos › Zoom photos (switched)
+  - Zoom photos: switched on, then back
+- `033.png` tablet: Settings › Viewing photos › Sharpest when zoomed in (switched)
+  - Sharpest when zoomed in: switched on, then back
+- `034.png` tablet: Settings › Viewing photos › Zoom in all the way (switched)
+  - Zoom in all the way: switched on, then back
+- `035.png` tablet: Settings › Viewing photos › Turn photos with two fingers (switched)
+  - Turn photos with two fingers: switched on, then back
+- `036.png` tablet: Settings › Viewing photos › Slide for brightness on photos (switched)
+  - Slide for brightness on photos: switched on, then back
+- `037.png` tablet: Settings › Viewing photos › Swipe down to close (switched)
+  - Swipe down to close: switched on, then back
+- `038.png` tablet: Settings › Videos and live photos
+  - Videos and live photos: opened Videos and live photos
+- `039.png` tablet: Settings › Videos and live photos › Play videos when they open (switched)
+  - Play videos when they open: switched on, then back
+- `040.png` tablet: Settings › Videos and live photos › Play videos again when they end (switched)
+  - Play videos again when they end: switched on, then back
+- `041.png` tablet: Settings › Videos and live photos › Pick up where you left off (switched)
+  - Pick up where you left off: switched on, then back
+- `042.png` tablet: Settings › Videos and live photos › Slide for brightness and volume (switched)
+  - Slide for brightness and volume: switched on, then back
+- `043.png` tablet: Settings › Videos and live photos › Tapping a video, Shows the buttons (over the page)
+  - Tapping a video, Shows the buttons: opened a dialog
+- `044.png` tablet: Settings › Videos and live photos › Play them when they open (switched)
+  - Play them when they open: switched on, then back
+- `045.png` tablet: Settings › Videos and live photos › Keep iPhone live videos with their photo (switched)
+  - Keep iPhone live videos with their photo: switched on, then back
+- `046.png` tablet: Settings › Editing
+  - Editing: opened Editing
+- `047.png` tablet: Settings › Editing › When you save an edit, Save a copy (over the page)
+  - When you save an edit, Save a copy: opened a dialog
+- `048.png` tablet: Settings › Sharing
+  - Sharing: opened Sharing
+- `049.png` tablet: Settings › Sharing › Save them straight away. Into Pictures › Shared with me, with no tap (switched)
+  - Save them straight away. Into Pictures › Shared with me, with no tap: switched on, then back
+- `050.png` tablet: Settings › Sharing › Save them straight away (switched)
+  - Save them straight away: switched on, then back
+- `051.png` tablet: Settings › Sharing › On mobile data too. Off: they wait for Wi-Fi (switched)
+  - On mobile data too. Off: they wait for Wi-Fi: switched on, then back
+- `052.png` tablet: Settings › Sharing › On mobile data too (switched)
+  - On mobile data too: switched on, then back
+- `053.png` tablet: Settings › Sharing › Where they go, Pictures › Shared with me (over the page)
+  - Where they go, Pictures › Shared with me: changed the page
+- `054.png` tablet: Settings › Sharing › Take out where they were taken (switched)
+  - Take out where they were taken: switched on, then back
+- `055.png` tablet: Settings › Folders and albums
+  - Folders and albums: opened Folders and albums
+- `056.png` tablet: Settings › Folders and albums › Left out folders. 0
+  - Left out folders. 0: opened Left out folders
+- `057.png` tablet: Settings › Folders and albums › Left out folders. 0 › Add a folder (over the page)
+  - Add a folder: opened a dialog
+- `058.png` tablet: Settings › Folders and albums › Lock left out folders (switched)
+  - Lock left out folders: switched on, then back
+- `059.png` tablet: Settings › Folders and albums › Pattern (switched)
+  - Pattern: switched on, then back
+- `060.png` tablet: Settings › Folders and albums › PIN (switched)
+  - PIN: switched on, then back
+- `061.png` tablet: Settings › Folders and albums › Fingerprint (switched)
+  - Fingerprint: switched on, then back
+  - Extra folders. 0: did nothing on screen
+- `062.png` tablet: Settings › Folders and albums › Show hidden folders (switched)
+  - Show hidden folders: switched on, then back
+- `063.png` tablet: Settings › Folders and albums › Keep the date when moving (switched)
+  - Keep the date when moving: switched (no change shown), then back
+- `064.png` tablet: Settings › Folders and albums › Use the recycle bin (switched)
+  - Use the recycle bin: switched (no change shown), then back
+- `065.png` tablet: Settings › Folders and albums › Cancel (over the page)
+  - Cancel: changed the page
+- `066.png` tablet: Settings › Hidden folders
+  - Hidden folders: opened Hidden folders
+- `067.png` tablet: Settings › Hidden folders › Hide a folder (over the page)
+  - Hide a folder: opened a dialog
+- `068.png` tablet: Settings › Hidden folders › Lock hidden folders. Ask for a PIN, pattern or fingerprint before they show (switched)
+  - Lock hidden folders. Ask for a PIN, pattern or fingerprint before they show: switched on, then back
+- `069.png` tablet: Settings › Hidden folders › Pattern (switched)
+  - Pattern: switched on, then back
+- `070.png` tablet: Settings › Hidden folders › PIN (switched)
+  - PIN: switched on, then back
+- `071.png` tablet: Settings › Hidden folders › Fingerprint (switched)
+  - Fingerprint: switched on, then back
+- `072.png` tablet: Settings › Hidden folders › Lock hidden folders (switched)
+  - Lock hidden folders: switched (no change shown), then back
+- `073.png` tablet: Settings › Hidden folders › Cancel (over the page)
+  - Cancel: changed the page
+- `074.png` tablet: Settings › Notifications
+  - Notifications: opened Notifications
+- `075.png` tablet: Settings › Notifications › Photos waiting for you. When someone in your family sends you photos or videos (switched)
+  - Photos waiting for you. When someone in your family sends you photos or videos: switched on, then back
+- `076.png` tablet: Settings › Notifications › Photos waiting for you (switched)
+  - Photos waiting for you: switched on, then back
+- `077.png` tablet: Settings › Notifications › Photos from your family. Sent the older way, from a phone without the newest Plenty Gallery (switched)
+  - Photos from your family. Sent the older way, from a phone without the newest Plenty Gallery: switched on, then back
+- `078.png` tablet: Settings › Notifications › Photos from your family (switched)
+  - Photos from your family: switched on, then back
+  - Notification settings: opened another app or Android's own screen
+- `079.png` tablet: Settings › Permissions
+  - Permissions: opened Permissions
+  - Notifications, Allowed. To tell you when someone in your family sends you photos.: opened another app or Android's own screen
+- `080.png` tablet: Settings › Permissions › Where photos were taken, Not allowed. To show where a photo was taken in its details, and to take the place out when you share it. Plenty Gallery never sends it anywhere by itself. (over the page)
+  - Where photos were taken, Not allowed. To show where a photo was taken in its details, and to take the place out when you share it. Plenty Gallery never sends it anywhere by itself.: changed the page
+  - Where photos were taken, Allowed. To show where a photo was taken in its details, and to take the place out when you share it. Plenty Gallery never sends it anywhere by itself.: did nothing on screen
+  - Change photos without asking, Not allowed. Lets Plenty Gallery move photos to the recycle bin, put them back and save edits without Android asking you each time.: opened another app or Android's own screen
+  - Camera, Not allowed. Only for scanning a code (Receive photos, joining Plenty Connect).: opened another app or Android's own screen
+  - App permissions: opened another app or Android's own screen
+- `081.png` tablet: Settings › Make it yours
+  - Make it yours: opened Make it yours
+- `082.png` tablet: Settings › Make it yours › Add a folder widget (over the page)
+  - Add a folder widget: changed the page
+- `083.png` tablet: Settings › Make it yours › Widget style, Match the app (over the page)
+  - Widget style, Match the app: opened a dialog
+- `084.png` tablet: Settings › Make it yours › Theme, True black (over the page)
+  - Theme, True black: opened a dialog
+- `085.png` tablet: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+- `086.png` tablet: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `087.png` tablet: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `088.png` tablet: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+- `089.png` tablet: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+- `090.png` tablet: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+- `091.png` tablet: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog
+- `092.png` tablet: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `093.png` tablet: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `094.png` tablet: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
+- `095.png` tablet: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched on, then back
+- `096.png` tablet: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `097.png` tablet: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `098.png` tablet: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `099.png` tablet: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `100.png` tablet: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `101.png` tablet: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `102.png` tablet: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `103.png` tablet: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `104.png` tablet: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched on, then back
+- `105.png` tablet: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `106.png` tablet: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: opened another app or Android's own screen
+- `107.png` tablet: Settings › Language and region
+  - Language and region: opened Language and region
+- `108.png` tablet: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `109.png` tablet: Settings › Language and region › Region, As the phone: United States (a list of 14)
+  - Region, As the phone: United States: opened a list of 14 choices
+- `110.png` tablet: Settings › Language and region › Format
+  - Format: opened Format
+- `111.png` tablet: Settings › Language and region › Format › Units, Region default: Imperial (over the page)
+  - Units, Region default: Imperial: opened a dialog
+- `112.png` tablet: Settings › Language and region › Format › Temperature, Region default: Fahrenheit (°F) (over the page)
+  - Temperature, Region default: Fahrenheit (°F): opened a dialog
+- `113.png` tablet: Settings › Language and region › Format › Currency, Region default: USD (a list of 14)
+  - Currency, Region default: USD: opened a list of 14 choices
+- `114.png` tablet: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `115.png` tablet: Settings › Language and region › Format › Date format, Region default: 12/15/2026 (a list of 10)
+  - Date format, Region default: 12/15/2026: opened a list of 10 choices
+- `116.png` tablet: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `117.png` tablet: Settings › Language and region › Format › First day of the week, Region default: Sunday (over the page)
+  - First day of the week, Region default: Sunday: opened a dialog
+- `118.png` tablet: Settings › Format
+  - Format: opened Format
+- `119.png` tablet: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `120.png` tablet: Settings › Privacy and security › App lock, Off (a list of 16)
+  - App lock, Off: opened a list of 16 choices
+- `121.png` tablet: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+  - Help: opened another app or Android's own screen
+- `122.png` tablet: Settings › About
+  - About: opened About
+- `123.png` tablet: Settings › About › App version, 0.21.0 (over the page)
+  - App version, 0.21.0: changed the page
+- `124.png` tablet: Settings › About › Core version, 0.22.0 (over the page)
+  - Core version, 0.22.0: changed the page
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - Privacy: opened another app or Android's own screen
+  - What's new: opened another app or Android's own screen
