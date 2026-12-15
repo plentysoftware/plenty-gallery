@@ -603,7 +603,7 @@ pub(crate) fn save(win: &GalleryWindow, st: &mut Ui, phone: &dyn AppPhone) {
     let recipe = st.ed.recipe;
     let drawn = st.ed.marks.clone();
     phone.picture(
-        &path,
+        &st.ed.path,
         plenty_shell::media::MAX_SIDE,
         Box::new(move |d| {
             let made = d.and_then(|d| {
@@ -1016,7 +1016,7 @@ pub(crate) fn save_video(win: &GalleryWindow, st: &mut Ui, phone: &dyn AppPhone)
     let source = st.ed.v_path.clone();
     let out2 = out.clone();
     phone.trim(
-        &source,
+        &st.ed.v_path,
         &out.to_string_lossy(),
         how,
         Box::new(move |r| {
