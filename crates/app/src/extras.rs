@@ -289,8 +289,9 @@ fn resize(win: &GalleryWindow, st: &mut Ui, phone: &dyn AppPhone, text: &str) {
     };
     win.set_busy(true);
     win.set_busy_line(w("pg_preparing").into());
+    let at = path.clone();
     phone.picture(
-        &path,
+        &at,
         plenty_shell::media::MAX_SIDE,
         Box::new(move |d| {
             let made = d.and_then(|d| {
