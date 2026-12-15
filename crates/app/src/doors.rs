@@ -1,8 +1,8 @@
 //! The doors that hand photos back to another app (handover §5.15): Pick and Get content (Photos and Albums in picking
 //! mode, then Use these), Edit (the photo editor, its result handed back), Crop (the editor's Crop tab alone) and Set
-//! as wallpaper (Home screen, Lock screen or Both). Handing files back needs Plenty Core's "reply" piece (being built on
-//! `files-core` for Plenty Files); until it's in, [`AppPhone::reply`] says it can't, and these doors say so instead of
-//! answering (STATUS, "waiting for the reply piece").
+//! as wallpaper (Home screen, Lock screen or Both). Files go back through Plenty Core's reply piece (the shell's `reply`,
+//! from `files-core` 6961c35 and de8ebd2, cherry-picked onto `gallery-core` unchanged): only what the asking app takes,
+//! one unless it takes several.
 
 use gallery_logic::w;
 

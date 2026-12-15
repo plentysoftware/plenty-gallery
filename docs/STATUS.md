@@ -7,10 +7,21 @@
 
 ## Where part A got to
 
-- Build green on `rust` (da06ca2, run 49618656961): the engine's 47 and the logic's 13 tests, the app's tests, Clippy for Android, three APKs. Check green on `gallery-core` (6dcd80f, run 49612027726). Screens: first open passes, then "no Settings button on the main screen" (from this push the emulator is given photo access first); Household now has its test-server script.
-
-- Done: every setting with 0.20.4's keys; the takeover (Prefs, `gallery.db` favourites, dates, widgets, the bin with its days, the inbox key in place); Photos (by day, memories, Waiting for you card, search, chips), Albums (camera first, sort, the bin tile), Favourites, an album, picking with ✕, the viewer (app-colour bars, tap hides, swipe, double-tap zoom, buttons from Settings, Details, Live, videos in Android's player), the bin, Share (family sealed parcels, QR phone to phone, Another app, location taken out), Waiting for you (Save, Turn down), Shared with me in the background round, Receive photos, Your data, every Settings page (§7), first open.
-- **Next (part A, second pass, before part B):** the photo editor and video editor (the recipe and filters are in the engine, tested); slideshow; Turn; Resize; Print; pinch to change the grid; pinch zoom; the older family share (PhotoShares); Other ways to sync (albums and settings records are in the engine); the folder widget (`.helpers.MyWidgetProvider`) and pinned shortcuts; the doors that answer another app (Pick, Get content, Edit, Crop, Set as wallpaper: they need a Plenty Core "reply" piece); the boot job; the locks on hidden and left-out folders.
+- First pass (16 Dec): every setting with 0.20.4's keys; the takeover (Prefs, `gallery.db`, the bin with its days, the inbox key in place); Photos, Albums, Favourites, an album, picking, the viewer, the bin, Share (sealed parcels, QR phone to phone, Another app), Waiting for you, Shared with me, Receive photos, Your data, every Settings page, first open.
+- Second pass (16 Dec), built and on `rust`; Plenty Core `gallery-core` e7d43d4:
+  - **Photo editor** (screen 14): Crop (turn, mirror, flip, Start again, Straighten, the seven shapes, drag the corners or the frame), Adjust (Auto, the four groups, one slider, Reset light and colour), Filters (the strip with each filter drawn small, Strength), Draw (pen, marker, arrow, line, box, circle, blur, eraser; ten colours, Size); Undo, Redo, hold to compare; Save draws the full-size photo away from the screen and keeps the original's EXIF upright; "Save the edit?" on leaving.
+  - **Video editor** (screen 15): Trim (film strip with two handles, also two sliders for TalkBack), Turn, Sound (Keep the sound / Mute), Frame (Save this frame as a photo, full size, beside the video); saved as a new video beside it (or Movies › Plenty Gallery › Edited) through the shell's `media::trim`.
+  - **Slideshow** (screen 16) with 0.20.4's choices in a dialog (seconds, videos, GIFs, random, backwards, loop, None / Slide / Fade); a tap stops it on the photo it reached.
+  - **Turn** (left, right, upside down: the JPEG's orientation entry only; others drawn again), **Resize** (10 to 90%, a copy beside it), **Print** (`plenty-pdf` page to Android's print screen), **Make a shortcut** (a photo or an album).
+  - **Pinch** to change Photos across (2 to 6, spoken), **pinch zoom** and dragging in the viewer (Zooming settings: up to 4×, 8× with one-to-one).
+  - **The older family share** (0.20.4's `PhotoShares`, unchanged on the wire) for people without an inbox key, in Send and in the background round (saved into Pictures › Shared with me).
+  - **Other ways to sync**: Sync with another device and Sync through a folder on Core's runner, albums' favourites and settings as 0.20.4's `GalleryPhoneSync` (same ids).
+  - **Folder widget** under 0.20.4's names (`.helpers.MyWidgetProvider`, `.activities.WidgetConfigureActivity`, placed widgets kept); set-up picks the folder; the newest photo, its name, Widget style; tap opens the album. Old pinned shortcuts (`directory`, `path`) still open.
+  - **Locks on hidden and left-out folders**: their own PIN, pattern or fingerprint under 0.20.4's keys, asked before showing them for now, opening their Settings pages, or turning on Show hidden folders.
+  - **Boot job** (`.receivers.BootCompletedReceiver`, through the shell's `PlentyAlarm`): looks again for new photos, empties the bin's old ones, draws the widgets, plans the next sync.
+  - **Doors**: Pick and Get content (Use these), Edit (the editor, its result handed back), Crop (Crop tab alone), Set as wallpaper / Attach data, under 0.20.4's component names; files go back through the shell's `reply` (Files' `files-core` 6961c35 and de8ebd2, cherry-picked unchanged).
+- Engine 54 tests, logic 20 tests (local, green).
+- Screens and Household on GitHub: see "Emulator checks" below.
 
 ## Decisions made for Declan
 
@@ -19,14 +30,31 @@
 - 16 Dec: videos sent to you go into Pictures › Shared with me with the photos (the handover's one folder), not Movies.
 - 16 Dec: Hide from screenshots starts on (answer 23); "device" in pairing and Transfer (answer 34).
 - 16 Dec: the location is taken out of JPEGs by blanking their GPS block in place (nothing else in the photo moves); PNG and WebP go as they are.
+- 16 Dec: an edited photo is saved as a JPEG (a PNG or WebP's edit is a JPEG copy); the copy is named `<name>-edited.jpg` beside the original when that's under DCIM, Pictures or Movies, else in Pictures › Plenty Gallery › Edited; "Change the original" writes JPEGs in place only. The full-size edit is at most 4096 pixels on its long side (the shell's decoding limit).
+- 16 Dec: Text on photos and videos (the editors' Text tabs) is held: it needs fonts drawn into the picture, which Rust can't do without a font library; suggested: Android draws the words through a small shell call, in part B or after.
+- 16 Dec: a video is cut by copying its samples (no encoding), so a trim starts at the key frame before the chosen start; Turn sets the file's turn.
+- 16 Dec: Turning the screen (the viewer's ⋮) is held: it needs a shell call to hold the screen's turn; until then "That comes in the next part".
+- 16 Dec: the slideshow shows a video's first frame rather than playing it (playing would leave the slideshow for the full-screen player).
+- 16 Dec: the folder locks keep their own PIN, pattern or fingerprint under 0.20.4's keys (`password_hash`, `excluded_password_hash`, …), so locks set in 0.20.4 carry over; turning a lock on sets it (typed twice).
+- 16 Dec: the older share saves into Pictures › Shared with me (with sealed parcels), not 0.20.4's Pictures › Plenty Gallery › <who sent them>; its pull starts from the beginning once (nothing already ticked off comes twice).
+- 16 Dec: Other ways to sync's settings record is `{"Prefs": {…}}` with this phone's own keys left out (0.20.4's settings file shape); only Gallery's own known keys are taken from it.
+- 16 Dec: the boot job also runs after an update (MY_PACKAGE_REPLACED); 0.20.4's QUICKBOOT_POWERON is dropped (only some old phones sent it).
+- 16 Dec: Set as wallpaper from the home screen's Wallpapers opens Photos, where Set as puts one on; from a photo (Attach data) it asks Home screen, Lock screen or Both.
 
 ## Held (suggested answers; the suggestion is built)
 
 - FFmpeg's fallback decoders: add after part B shows which test videos the Pixel can't play; until then "This video can't be played here".
 - HEIC and AVIF on Android 8 to 10 without a decoder: a plain tile, no C library.
+- Text on photos and videos; Turning the screen (see Decisions).
 - A live photo's clip plays in the full-screen player when Live is tapped; playing it over the photo as it opens is part B's (Settings › Videos and live photos keeps the switch).
 
 ## Click-test first (part B)
+
+- The editor: open a photo › Edit; each tab; Undo; hold to compare; Save (a copy beside it, date kept); Crop door from another app.
+- The video editor: trim, mute, turn, Save; Save this frame.
+- Pinch on Photos (columns) and in the viewer (zoom, drag); Slideshow from the viewer and an album.
+- Pick from another app (e.g. a messaging app's attach): Use these hands the photos back.
+- The folder widget: place it, pick a folder, tap it; a 0.20.4 widget still showing after the update.
 
 - Open after 0.20.4: favourites, bin items with days left, left-out folders and settings are there; no first open.
 - Photos grid scrolls with thumbnails; open, swipe, Details, Live, a video.
@@ -40,4 +68,5 @@
 
 ## For the Plenty Core chat
 
-- Merge `gallery-core` (plenty-photo, `plenty_sync::parcels` for Gallery and Files, the shell's `media`). A "reply" piece (`setResult` with picked files) for Gallery's Pick and Get content doors.
+- Merge `gallery-core` (plenty-photo with Turn and EXIF copying, `plenty_sync::parcels` for Gallery and Files, the shell's `media` with `video_info`/`frame`/`trim`, a widget's `photo`; the `reply` piece cherry-picked from `files-core` unchanged, so merging both branches meets the same commits' content).
+- Later: a shell call to hold the screen's turn (Turning the screen), and drawing words into a picture (Text tabs).

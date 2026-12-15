@@ -533,6 +533,42 @@ impl crate::AppPhone for Android<'static> {
     fn pick_folder(&self, then: crate::GotText) {
         let _ = plenty_shell::files::pick(self.0, &plenty_shell::files::Pick::Folder, then);
     }
+    fn reply(&self, paths: &[String]) -> Result<(), String> {
+        if paths.is_empty() {
+            plenty_shell::reply::cancel(self.0);
+            return Ok(());
+        }
+        // only what the asking app takes, and one unless it takes several
+        let asked = plenty_shell::reply::asked(self.0);
+        let mut list: Vec<String> = paths
+            .iter()
+            .filter(|p| {
+                asked
+                    .as_ref()
+                    .is_none_or(|a| a.takes(plenty_photo::kinds::mime_of(p)))
+            })
+            .cloned()
+            .collect();
+        if asked.as_ref().is_some_and(|a| !a.multiple) {
+            list.truncate(1);
+        }
+        if list.is_empty() {
+            return Err(gallery_logic::w("pg_share_failed"));
+        }
+        let kinds: std::collections::BTreeSet<&str> = list
+            .iter()
+            .map(|p| plenty_photo::kinds::mime_of(p))
+            .collect();
+        let mime = match kinds.iter().next() {
+            Some(m) if kinds.len() == 1 => (*m).to_string(),
+            _ => "*/*".to_string(),
+        };
+        if plenty_shell::reply::give(self.0, &list, &mime, false) {
+            Ok(())
+        } else {
+            Err(gallery_logic::w("pg_share_failed"))
+        }
+    }
     fn wallpaper(&self, path: &str, which: i32) -> bool {
         let on = match which {
             1 => plenty_shell::media::Wallpaper::Home,
