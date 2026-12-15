@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What Gallery hands to other apps (Share › Another app, Open with): photos and videos on the phone's storage, and
+     the copies without where they were taken in its cache. Takes the place of plenty-shell's own file. -->
+<paths>
+    <cache-path name="plenty" path="plenty/" />
+    <cache-path name="cache" path="." />
+    <external-path name="storage" path="." />
+</paths>

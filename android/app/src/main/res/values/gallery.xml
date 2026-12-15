@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The names and icon colour Android shows, the only words Android needs outside Rust -->
+<resources>
+    <string name="app_name">Plenty Gallery</string>
+    <string name="app_home_name">Gallery</string>
+    <string name="settings">Settings</string>
+    <color name="gallery_icon_background">#FF2A2F36</color>
+</resources>
