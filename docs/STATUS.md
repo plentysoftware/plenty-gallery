@@ -20,7 +20,7 @@
   - **Locks on hidden and left-out folders**: their own PIN, pattern or fingerprint under 0.20.4's keys, asked before showing them for now, opening their Settings pages, or turning on Show hidden folders.
   - **Boot job** (`.receivers.BootCompletedReceiver`, through the shell's `PlentyAlarm`): looks again for new photos, empties the bin's old ones, draws the widgets, plans the next sync.
   - **Doors**: Pick and Get content (Use these), Edit (the editor, its result handed back), Crop (Crop tab alone), Set as wallpaper / Attach data, under 0.20.4's component names; files go back through the shell's `reply` (Files' `files-core` 6961c35 and de8ebd2, cherry-picked unchanged).
-- Engine 54 tests, logic 20 tests (local, green). Build green on `rust` (05747e3, run 49651613255; part B's fixes on 1a3eccb, run 49638839693); Check green on `gallery-core` (e7d43d4, run 49633862346).
+- Engine 54 tests, logic 20 tests (local, green). Build green on `rust` (0294da4, run 49656140803, after the last pass; earlier 05747e3, run 49651613255); Check green on `gallery-core` (e7d43d4, run 49633862346).
 - Emulator checks on the Rust app (run 49638839830 Screens, 49638839762 Household; each takes 1.5 to 2.5 hours, as Recipes'): Screens sideways passed (first open, main screen, Settings, Plenty Connect: the first pass's "no Settings button" is fixed by giving the emulator photo access); the other five screens and Household (its test server now starts; joining) were still running at the end of part A. Part B: read `screens-rust*/report.md` and `household-rust/latest.md` on `ci-results` first.
 
 ## Part B: the Pixel 9a (16 Dec, debug build of 1a3eccb, limited photo access to made-up test pictures only)
@@ -40,6 +40,8 @@
   - Crop: the photo sits 16px in from the editor's edges, so the frame's corner handles are never cut off by the bar.
   - Permissions: with limited access, Photos and videos says "Some photos only" ("You chose which photos and videos Gallery can see, so it shows only those. Tap to choose more, or to allow all of them."); the tap asks Android again with the chosen-photos permission, which brings back its choice (Android 14 and newer).
 - Engine 55 tests, logic 21 tests (local, green).
+- **Checks:** Build green on `rust` (0294da4, run 49656140803); Check green on `gallery-core` (02f09ae, run 49656110025). Emulator runs on 0294da4 (they replaced 05747e3's, which the push cancelled): Screens 49656141319 (normal, dark, large text, sideways, small phone, tablet) and Household 49656141243 (joining, Sync now) all green, "Problems: None" on `ci-results`; the same seven rows as before "did nothing on screen" (they open Android's own pickers, the camera or look for phones nearby, which the emulator check can't see).
+- **Next:** the main session releases Plenty Core 0.22.0 (merge `gallery-core`) and Gallery 0.21.0.
 
 ## Decisions made for Declan
 
