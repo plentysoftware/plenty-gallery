@@ -1,133 +1,133 @@
 # household-rust: cancelled
 
-- commit: 46a03c9ed6943f1d6a223489305a76b2b3a46790
+- commit: 6d76f393be16ab0a6be224b92024571621bbe8b6
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/49632251822
-- time: 2026-12-15T19:54:26Z
+- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/49632810724
+- time: 2026-12-15T19:58:39Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-   Compiling weezl v0.1.12
-   Compiling arrayref v0.3.9
-   Compiling quick-error v2.0.1
-   Compiling image-webp v0.2.5
-   Compiling gif v0.14.2
-   Compiling tiny-skia-path v0.12.0
-   Compiling spki v0.7.3
-   Compiling zune-jpeg v0.5.15
-   Compiling kurbo v0.13.1
-   Compiling num_enum_derive v0.7.6
-   Compiling euclid v0.22.14
-   Compiling yeslogic-fontconfig-sys v6.0.2
-   Compiling siphasher v1.0.5
-   Compiling base64 v0.23.1
-   Compiling utf_types v1.0.0
-   Compiling tinyvec v1.13.3
-   Compiling glob v0.3.4
-   Compiling fontdb v0.24.0
-   Compiling clang-sys v1.9.1
-   Compiling utf8_iter v1.1.0
-   Compiling svgtypes v0.16.2
-   Compiling pkcs8 v0.10.2
-   Compiling strum_macros v0.28.0
-   Compiling dlib v0.5.3
-   Compiling simplecss v0.2.2
-   Compiling jni-sys-macros v0.4.1
-   Compiling harfrust v0.15.0
-   Compiling skrifa v0.49.0
-   Compiling ff v0.13.1
-   Compiling roxmltree v0.21.3
-   Compiling base16ct v0.2.0
-   Compiling unicase v2.10.0
-   Compiling prettyplease v0.3.0
-   Compiling crossbeam-utils v0.8.23
-   Compiling imagesize v0.15.0
-   Compiling pico-args v0.5.0
-   Compiling bytes v1.12.2
-   Compiling unicode-bidi v0.3.18
-   Compiling unicode-script v0.5.9
-   Compiling unicode-vo v0.1.0
-   Compiling xmlwriter v0.1.0
-   Compiling data-url v0.3.2
-   Compiling rustix v1.1.6
-   Compiling usvg v0.50.0
-   Compiling sec1 v0.7.3
-   Compiling group v0.13.0
-   Compiling jni-sys v0.4.1
-   Compiling icu_locale_fallback v2.3.0
-   Compiling icu_collections v2.3.0
-   Compiling tiny-skia v0.12.0
-   Compiling hkdf v0.12.4
-   Compiling fixed_decimal v0.7.3
-   Compiling rgb v0.8.53
-   Compiling inout v0.1.4
-   Compiling crypto-bigint v0.5.5
-   Compiling aho-corasick v1.1.5
-   Compiling memmap2 v0.9.12
-   Compiling linebender_resource_handle v0.1.1
-   Compiling khronos_api v3.1.0
-   Compiling regex-syntax v0.8.12
-   Compiling cfg_aliases v0.2.2
-   Compiling jni-sys v0.3.1
-   Compiling linux-raw-sys v0.12.1
-   Compiling filetime v0.2.30
-   Compiling crossbeam-epoch v0.9.21
-   Compiling parlance v0.1.2
-   Compiling minimal-lexical v0.2.1
-   Compiling regex-automata v0.4.19
-   Compiling fontique v0.13.0
-   Compiling nom v7.1.3
-   Compiling elliptic-curve v0.13.8
-   Compiling resvg v0.50.0
-   Compiling cipher v0.4.4
-   Compiling icu_decimal v2.3.0
-   Compiling derive_more v2.1.1
-   Compiling universal-hash v0.5.1
-   Compiling android_system_properties v0.1.7
-   Compiling icu_segmenter_data v2.3.0
-   Compiling thiserror v1.0.69
-   Compiling opaque-debug v0.3.1
-   Compiling crossbeam-deque v0.8.8
-   Compiling serde v1.0.230
-   Compiling htmlparser v0.2.1
-   Compiling bindgen v0.73.2
-   Compiling i-slint-common v1.20.0 (/home/runner/work/_temp/slint/internal/common)
-   Compiling polyval v0.6.2
-   Compiling icu_normalizer v2.3.0
-   Compiling icu_properties v2.3.0
-   Compiling xattr v1.7.0
-   Compiling cexpr v0.6.0
-   Compiling regex v1.13.2
-   Compiling rfc6979 v0.4.0
-   Compiling sha2 v0.10.9
-   Compiling field-offset v0.3.6
-   Compiling signature v2.2.0
-   Compiling ring v0.17.14
-   Compiling thiserror-impl v1.0.69
-   Compiling serde_spanned v1.1.3
-   Compiling xml-rs v0.8.29
-   Compiling rayon-core v1.13.0
-   Compiling pxfm v0.2.2
-   Compiling rustc-hash v2.1.4
-   Compiling moxcms v0.8.2
-   Compiling gl_generator v0.14.0
-   Compiling toml v1.2.3+spec-1.1.0
-   Compiling ecdsa v0.16.9
-   Compiling tar v0.4.47
-   Compiling idna_adapter v1.2.2
-   Compiling ghash v0.5.1
-   Compiling lyon_geom v1.0.20
-   Compiling aes v0.8.4
-   Compiling ctr v0.9.2
-   Compiling primeorder v0.13.6
-   Compiling jni-macros v0.22.5
-   Compiling read-fonts v0.47.0
-   Compiling snafu-derive v0.8.9
-   Compiling aead v0.5.2
-   Compiling unicode-width v0.2.3
-   Compiling raw-window-handle v0.6.2
-   Compiling base64 v0.22.1
+   Compiling sha1 v0.10.7
+   Compiling const-field-offset-macro v0.2.1 (/home/runner/work/_temp/slint/helper_crates/const-field-offset/macro)
+   Compiling rustls-pki-types v1.16.0
+   Compiling yazi v0.2.2
+   Compiling jni v0.22.5
+   Compiling i-slint-compiler v1.20.0 (/home/runner/work/_temp/slint/internal/compiler)
+   Compiling lazy_static v1.5.1
+   Compiling natord v1.0.9
+   Compiling httparse v1.10.1
+   Compiling anstyle v1.0.15
+   Compiling vcpkg v0.2.15
+   Compiling untrusted v0.9.0
+   Compiling hashbrown v0.14.5
+   Compiling unicode-linebreak v0.1.5
+   Compiling rustc-hash v1.1.0
+   Compiling text-size v1.1.1
+   Compiling countme v3.0.1
+   Compiling zeno v0.3.3
+   Compiling parley_emoji v0.13.0
+   Compiling parley_engine v0.13.0
+   Compiling swash v0.2.11
+   Compiling rowan v0.17.0
+   Compiling libsqlite3-sys v0.35.0
+   Compiling annotate-snippets v0.12.18
+   Compiling const-field-offset v0.2.1 (/home/runner/work/_temp/slint/helper_crates/const-field-offset)
+   Compiling plenty-crypto v0.20.0 (/home/runner/work/plenty-gallery/plenty-gallery/plenty-core/crates/plenty-crypto)
+   Compiling url v2.5.9
+   Compiling rayon v1.12.0
+   Compiling lyon_extra v1.1.0
+   Compiling itertools v0.15.0
+   Compiling ndk-sys v0.6.0+11769913
+   Compiling iana-time-zone v0.1.65
+   Compiling glutin v0.32.3
+   Compiling combine v4.6.10
+   Compiling strum v0.28.0
+   Compiling num_enum v0.7.6
+   Compiling android-activity v0.6.1
+   Compiling pin-project-internal v1.2.0
+   Compiling vtable-macro v0.5.2 (/home/runner/work/_temp/slint/helper_crates/vtable/macro)
+   Compiling typed-index-collections v3.5.0
+   Compiling cesu8 v1.1.0
+   Compiling by_address v1.2.1
+   Compiling foldhash v0.1.5
+   Compiling rustls v0.23.49
+   Compiling allocator-api2 v0.2.22
+   Compiling smol_str v0.3.7
+   Compiling hashbrown v0.16.1
+   Compiling pin-project v1.2.0
+   Compiling hashbrown v0.15.5
+   Compiling vtable v0.5.2 (/home/runner/work/_temp/slint/helper_crates/vtable)
+   Compiling ndk v0.9.0
+   Compiling jni v0.21.1
+   Compiling chrono v0.4.46
+   Compiling plenty-model v0.20.0 (/home/runner/work/plenty-gallery/plenty-gallery/plenty-core/crates/plenty-model)
+   Compiling rustls-webpki v0.103.17
+   Compiling parley v0.13.0
+   Compiling lyon_algorithms v1.0.22
+   Compiling taffy v0.15.1
+   Compiling i-slint-renderer-skia v1.20.0 (/home/runner/work/_temp/slint/internal/renderers/skia)
+   Compiling http v1.6.0
+   Compiling i-slint-core-macros v1.20.0 (/home/runner/work/_temp/slint/internal/core-macros)
+   Compiling constant_time_eq v0.6.2
+   Compiling sys-locale v0.3.2
+   Compiling android-properties v0.2.2
+   Compiling pin-weak v1.1.0
+   Compiling getrandom v0.4.4
+   Compiling scopeguard v1.2.0
+   Compiling ndk-context v0.1.1
+   Compiling ryu v1.0.23
+   Compiling slab v0.4.12
+   Compiling android-build v0.1.4
+   Compiling i-slint-backend-android-activity v1.20.0 (/home/runner/work/_temp/slint/internal/backends/android-activity)
+   Compiling i-slint-core v1.20.0 (/home/runner/work/_temp/slint/internal/core)
+   Compiling pdf-writer v0.16.0
+   Compiling ureq-proto v0.7.2
+   Compiling skia-safe v0.157.0
+   Compiling hashlink v0.10.0
+   Compiling clru v0.6.3
+   Compiling webpki-roots v1.0.12
+   Compiling accesskit_consumer v0.39.3
+   Compiling fallible-iterator v0.3.0
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling glow v0.18.0
+   Compiling utf8-zero v0.8.1
+   Compiling ureq v3.6.0
+   Compiling rusqlite v0.37.0
+   Compiling accesskit_android v0.9.1 (/home/runner/work/plenty-gallery/plenty-gallery/plenty-core/vendor/accesskit_android-0.9.1)
+   Compiling plenty-pdf v0.20.0 (/home/runner/work/plenty-gallery/plenty-gallery/plenty-core/crates/plenty-pdf)
+   Compiling i-slint-backend-selector v1.20.0 (/home/runner/work/_temp/slint/internal/backends/selector)
+   Compiling plenty-protocol v0.20.0 (/home/runner/work/plenty-gallery/plenty-gallery/plenty-core/crates/plenty-protocol)
+   Compiling jiff-tzdb v0.1.10
+   Compiling typed-path v0.13.0
+   Compiling jiff-core v0.1.8
+   Compiling qrcode v0.15.0
+   Compiling plenty-ui v0.20.0 (/home/runner/work/plenty-gallery/plenty-gallery/plenty-core/crates/plenty-ui)
+   Compiling zip v9.9.0
+   Compiling jiff v0.2.46
+   Compiling plenty-sync v0.20.0 (/home/runner/work/plenty-gallery/plenty-gallery/plenty-core/crates/plenty-sync)
+   Compiling plenty-store v0.20.0 (/home/runner/work/plenty-gallery/plenty-gallery/plenty-core/crates/plenty-store)
+   Compiling slint-build v1.20.0 (/home/runner/work/_temp/slint/api/rs/build)
+warning: i-slint-backend-android-activity@1.20.0: ANDROID_BUILD_TOOLS_VERSION environment variable is not set, using '37.0.0'.
+   Compiling plenty-photo v0.20.0 (/home/runner/work/plenty-gallery/plenty-gallery/plenty-core/crates/plenty-photo)
+   Compiling gallery v0.21.0 (/home/runner/work/plenty-gallery/plenty-gallery/crates/gallery)
+   Compiling plenty-gallery v0.21.0 (/home/runner/work/plenty-gallery/plenty-gallery/crates/app)
+   Compiling slint-macros v1.20.0 (/home/runner/work/_temp/slint/api/rs/macros)
+   Compiling gallery-logic v0.21.0 (/home/runner/work/plenty-gallery/plenty-gallery/crates/logic)
+   Compiling slint v1.20.0 (/home/runner/work/_temp/slint/api/rs/slint)
+   Compiling plenty-shell v0.20.0 (/home/runner/work/plenty-gallery/plenty-gallery/plenty-core/crates/plenty-shell)
+   Compiling plenty-backup v0.20.0 (/home/runner/work/plenty-gallery/plenty-gallery/plenty-core/crates/plenty-backup)
+warning: field `v_sound` is never read
+  --> src/editor.rs:58:5
+   |
+29 | pub(crate) struct Editing {
+   |                   ------- field in this struct
+...
+58 |     v_sound: bool,
+   |     ^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
 ```
