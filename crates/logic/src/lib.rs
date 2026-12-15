@@ -9,6 +9,9 @@
 //! - [`act`]: the changes people make: favourites, deleting to Gallery's own bin with Undo, bringing back, rename,
 //!   copy, move, hide and leave out folders.
 //! - [`connect`]: sealed parcels (Shared with me, Waiting for you, sending to family).
+//! - [`older`]: the older family share (0.20.4's `PhotoShares`) for people without an inbox key.
+//! - [`edits`]: saving what the editors made, Turn, Resize and Print's page.
+//! - [`devices`]: Other ways to sync (albums' favourites and settings with your other device, or a folder).
 //! - [`data`]: Your data (the file both ways, a .zip of photos, What's stored, Reset all settings).
 //! - [`pages`]: Gallery's own Settings pages and the main page's parts.
 
@@ -25,8 +28,11 @@
 pub mod act;
 pub mod connect;
 pub mod data;
+pub mod devices;
+pub mod edits;
 pub mod keep;
 pub mod library;
+pub mod older;
 pub mod pages;
 pub mod phone;
 pub mod takeover;

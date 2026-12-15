@@ -375,6 +375,8 @@ dependencies = [
  "jiff",
  "p256",
  "plenty-crypto",
+ "plenty-model",
+ "plenty-pdf",
  "plenty-photo",
  "plenty-store",
  "plenty-sync",
