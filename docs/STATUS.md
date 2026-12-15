@@ -2,7 +2,7 @@
 
 ## Version
 
-- **Released:** 0.20.4 (beta) on `main` (Kotlin, Fossify Gallery with the Plenty layer; holds the parcels work).
+- **Released:** **0.21.0 (beta), rewritten in Rust** (16 Dec 2026), on `main` and `rust`, VERSION_CODE 10 (APKs 101, 102, 103), on **Plenty Core 0.22.0** (67a15d2, Gallery's pieces released). Before it: 0.20.4 (beta), Kotlin.
 - **Rust rewrite, 0.21.0 (beta), branch `rust`, part A (16 Dec):** engine (`crates/gallery`), logic (`crates/logic`), screens (`crates/app`), `android/`, Build and Release; Plenty Core on `gallery-core` (plenty-photo, `plenty_sync::parcels`, the shell's `media`). Outline: inbox `4-Apps/Gallery/20261216 Plenty Gallery Rust outline 1.0.0.md`.
 
 ## Where part A got to
