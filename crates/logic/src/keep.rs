@@ -81,6 +81,19 @@ pub struct Own {
     pub noticed: BTreeSet<String>,
     /// The server takes parcels.
     pub server_has_parcels: bool,
+    /// Other ways to sync: how often (minutes; 0 is the usual hour).
+    pub sync_minutes: i64,
+}
+
+impl Own {
+    /// Other ways to sync's interval in minutes.
+    pub fn every(&self) -> i64 {
+        if self.sync_minutes <= 0 {
+            60
+        } else {
+            self.sync_minutes.clamp(15, 24 * 60)
+        }
+    }
 }
 
 /// This phone's own state, beside the store.
@@ -145,6 +158,7 @@ impl State {
                     .get("server_has_parcels")
                     .and_then(Value::as_bool)
                     .unwrap_or(false),
+                sync_minutes: p.get("sync_minutes").and_then(Value::as_i64).unwrap_or(0),
             },
             welcomed: b("welcomed"),
             taken_over: b("takenOver"),
@@ -164,6 +178,7 @@ impl State {
                 "inbox_public": self.own.inbox_public,
                 "noticed": self.own.noticed,
                 "server_has_parcels": self.own.server_has_parcels,
+                "sync_minutes": self.own.sync_minutes,
             },
             "welcomed": self.welcomed,
             "takenOver": self.taken_over,

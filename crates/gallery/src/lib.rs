@@ -10,6 +10,8 @@
 //! - [`export`]: Your data's file both ways;
 //! - [`albumsync`]: Other ways to sync's album records;
 //! - [`edit`]: the photo editor's recipe, filters and sliders; the video editor's times;
+//! - [`marks`]: the editor's Draw tab (pen, marker, arrow, line, box, circle, blur, the eraser);
+//! - [`show`]: slideshow's order, Resize, pinching the grid;
 //! - [`words`]: every word.
 
 #![cfg_attr(
@@ -27,10 +29,12 @@ pub mod bin;
 pub mod days;
 pub mod edit;
 pub mod export;
+pub mod marks;
 pub mod media;
 pub mod motion;
 pub mod pack;
 pub mod settings;
+pub mod show;
 pub mod words;
 
 /// The sources, for the words test.
@@ -41,8 +45,10 @@ pub(crate) const SOURCES: &[&str] = &[
     include_str!("days.rs"),
     include_str!("edit.rs"),
     include_str!("export.rs"),
+    include_str!("marks.rs"),
     include_str!("media.rs"),
     include_str!("motion.rs"),
     include_str!("pack.rs"),
     include_str!("settings.rs"),
+    include_str!("show.rs"),
 ];

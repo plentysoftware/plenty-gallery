@@ -81,6 +81,8 @@ pub trait Phone {
     }
     /// Runs a background job soon, on a network when `network`.
     fn run_job(&self, _job: &str, _network: bool) {}
+    /// Runs a background job once, after `secs` seconds.
+    fn run_later(&self, _job: &str, _secs: i64) {}
     /// Runs a background job every `minutes` (0: stops it).
     fn every(&self, _job: &str, _minutes: i64) {}
     /// The folder widgets changed: draw them again.
@@ -130,4 +132,8 @@ pub mod jobs {
     pub const SYNC: &str = "sync";
     /// Looking again for new photos (after a restart, as 0.20.4's `NewPhotoFetcher`).
     pub const NEW_PHOTOS: &str = "new_photos";
+    /// Sync with your other devices and through a folder (Other ways to sync).
+    pub const OTHER: &str = "other_sync";
+    /// Drawing the folder widgets again.
+    pub const WIDGETS: &str = "widgets";
 }

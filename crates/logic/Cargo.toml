@@ -15,8 +15,10 @@ flate2 = { version = "1", default-features = false, features = ["rust_backend"] 
 plenty-store = { path = "../../plenty-core/crates/plenty-store" }
 plenty-ui = { path = "../../plenty-core/crates/plenty-ui" }
 plenty-sync = { path = "../../plenty-core/crates/plenty-sync" }
+plenty-model = { path = "../../plenty-core/crates/plenty-model" }
 plenty-crypto = { path = "../../plenty-core/crates/plenty-crypto" }
 plenty-photo = { path = "../../plenty-core/crates/plenty-photo" }
+plenty-pdf = { path = "../../plenty-core/crates/plenty-pdf" }
 p256 = { version = "0.13", features = ["ecdh", "pkcs8"] }
 
 [dev-dependencies]
