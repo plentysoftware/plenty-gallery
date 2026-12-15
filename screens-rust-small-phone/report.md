@@ -2,8 +2,158 @@
 
 ## Problems
 
-- small-phone: no Settings button on the main screen
+None.
 
 ## small-phone
 
 - `001.png` small-phone: first open 1
+- `002.png` small-phone: main screen
+- `003.png` small-phone: Settings
+- `004.png` small-phone: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+  - Scan the QR code: opened another app or Android's own screen
+- `005.png` small-phone: Settings › Plenty Connect › OK (over the page)
+  - OK: changed the page
+- `006.png` small-phone: Settings › Other ways to sync (over the page)
+  - Other ways to sync: changed the page
+- `007.png` small-phone: Settings › Your data
+  - Your data: opened Your data
+  - Choose what to export: did nothing on screen
+  - Choose what to import: did nothing on screen
+- `008.png` small-phone: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+- `009.png` small-phone: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+  - Save to a folder: opened a dialog
+- `010.png` small-phone: Settings › Your data › Transfer between devices › Share (over the page)
+  - Share: opened a dialog
+  - Send to a device nearby: did nothing on screen
+  - From a file: did nothing on screen
+  - Scan another device's code: did nothing on screen
+  - Favourites, folders and settings. A .json file Plenty Gallery (and 0.20.4) can bring back in: opened another app or Android's own screen
+  - Bring in a file. Gallery's own .json, or a .zip of photos from another phone: opened another app or Android's own screen
+- `011.png` small-phone: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `012.png` small-phone: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `013.png` small-phone: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `014.png` small-phone: Settings › Recycle bin › Cancel (over the page)
+  - Cancel: changed the page
+- `015.png` small-phone: Settings › Viewing photos
+  - Viewing photos: opened Viewing photos
+- `016.png` small-phone: Settings › Viewing photos › Photos across, 4 across (over the page)
+  - Photos across, 4 across: opened a dialog
+- `017.png` small-phone: Settings › Viewing photos › Memories. Photos from this day in earlier years (switched)
+  - Memories. Photos from this day in earlier years: switched on, then back
+- `018.png` small-phone: Settings › Viewing photos › Memories (switched)
+  - Memories: switched on, then back
+- `019.png` small-phone: Settings › Viewing photos › Fill the squares (switched)
+  - Fill the squares: switched on, then back
+- `020.png` small-phone: Settings › Viewing photos › Show file names (switched)
+  - Show file names: switched on, then back
+- `021.png` small-phone: Settings › Viewing photos › Black behind photos (switched)
+  - Black behind photos: switched on, then back
+- `022.png` small-phone: Settings › Viewing photos › Full brightness for photos (switched)
+  - Full brightness for photos: switched on, then back
+- `023.png` small-phone: Settings › Viewing photos › Hide the buttons when a photo opens (switched)
+  - Hide the buttons when a photo opens: switched on, then back
+- `024.png` small-phone: Settings › Viewing photos › Show details on photos (switched)
+  - Show details on photos: switched on, then back
+- `025.png` small-phone: Settings › Viewing photos › Keep the screen on (switched)
+  - Keep the screen on: switched on, then back
+- `026.png` small-phone: Settings › Viewing photos › Turning the screen, Like the rest of the phone (over the page)
+  - Turning the screen, Like the rest of the phone: opened a dialog
+- `027.png` small-phone: Settings › Viewing photos › Zoom photos (switched)
+  - Zoom photos: switched on, then back
+- `028.png` small-phone: Settings › Viewing photos › Sharpest when zoomed in (switched)
+  - Sharpest when zoomed in: switched on, then back
+- `029.png` small-phone: Settings › Viewing photos › Zoom in all the way (switched)
+  - Zoom in all the way: switched on, then back
+- `030.png` small-phone: Settings › Viewing photos › Turn photos with two fingers (switched)
+  - Turn photos with two fingers: switched on, then back
+- `031.png` small-phone: Settings › Viewing photos › Slide for brightness on photos (switched)
+  - Slide for brightness on photos: switched on, then back
+- `032.png` small-phone: Settings › Viewing photos › Swipe down to close (switched)
+  - Swipe down to close: switched on, then back
+- `033.png` small-phone: Settings › Videos and live photos
+  - Videos and live photos: opened Videos and live photos
+- `034.png` small-phone: Settings › Videos and live photos › Play videos when they open (switched)
+  - Play videos when they open: switched on, then back
+- `035.png` small-phone: Settings › Videos and live photos › Play videos again when they end (switched)
+  - Play videos again when they end: switched on, then back
+- `036.png` small-phone: Settings › Videos and live photos › Pick up where you left off (switched)
+  - Pick up where you left off: switched on, then back
+- `037.png` small-phone: Settings › Videos and live photos › Slide for brightness and volume (switched)
+  - Slide for brightness and volume: switched on, then back
+- `038.png` small-phone: Settings › Videos and live photos › Tapping a video, Shows the buttons (over the page)
+  - Tapping a video, Shows the buttons: opened a dialog
+- `039.png` small-phone: Settings › Videos and live photos › Play them when they open (switched)
+  - Play them when they open: switched on, then back
+- `040.png` small-phone: Settings › Videos and live photos › Keep iPhone live videos with their photo (switched)
+  - Keep iPhone live videos with their photo: switched on, then back
+- `041.png` small-phone: Settings › Editing
+  - Editing: opened Editing
+- `042.png` small-phone: Settings › Editing › When you save an edit, Save a copy (over the page)
+  - When you save an edit, Save a copy: opened a dialog
+- `043.png` small-phone: Settings › Sharing
+  - Sharing: opened Sharing
+- `044.png` small-phone: Settings › Sharing › Save them straight away. Into Pictures › Shared with me, with no tap (switched)
+  - Save them straight away. Into Pictures › Shared with me, with no tap: switched on, then back
+- `045.png` small-phone: Settings › Sharing › Save them straight away (switched)
+  - Save them straight away: switched on, then back
+- `046.png` small-phone: Settings › Sharing › On mobile data too. Off: they wait for Wi-Fi (switched)
+  - On mobile data too. Off: they wait for Wi-Fi: switched on, then back
+- `047.png` small-phone: Settings › Sharing › On mobile data too (switched)
+  - On mobile data too: switched on, then back
+- `048.png` small-phone: Settings › Sharing › Where they go, Pictures › Shared with me (over the page)
+  - Where they go, Pictures › Shared with me: changed the page
+- `049.png` small-phone: Settings › Sharing › Take out where they were taken (switched)
+  - Take out where they were taken: switched on, then back
+- `050.png` small-phone: Settings › Folders and albums
+  - Folders and albums: opened Folders and albums
+- `051.png` small-phone: Settings › Folders and albums › Left out folders. 0
+  - Left out folders. 0: opened Left out folders
+- `052.png` small-phone: Settings › Folders and albums › Left out folders. 0 › Add a folder (over the page)
+  - Add a folder: opened a dialog
+- `053.png` small-phone: Settings › Folders and albums › Lock left out folders (switched)
+  - Lock left out folders: switched on, then back
+- `054.png` small-phone: Settings › Folders and albums › Extra folders. 0
+  - Extra folders. 0: opened Extra folders
+- `055.png` small-phone: Settings › Folders and albums › Extra folders. 0 › Add a folder (over the page)
+  - Add a folder: opened a dialog
+- `056.png` small-phone: Settings › Folders and albums › Show hidden folders (switched)
+  - Show hidden folders: switched on, then back
+- `057.png` small-phone: Settings › Folders and albums › Keep the date when moving (switched)
+  - Keep the date when moving: switched on, then back
+- `058.png` small-phone: Settings › Folders and albums › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `059.png` small-phone: Settings › Folders and albums › Cancel (over the page)
+  - Cancel: changed the page
+- `060.png` small-phone: Settings › Hidden folders
+  - Hidden folders: opened Hidden folders
+- `061.png` small-phone: Settings › Hidden folders › Hide a folder (over the page)
+  - Hide a folder: opened a dialog
+- `062.png` small-phone: Settings › Hidden folders › Lock hidden folders. Ask for a PIN, pattern or fingerprint before they show (switched)
+  - Lock hidden folders. Ask for a PIN, pattern or fingerprint before they show: switched on, then back
+- `063.png` small-phone: Settings › Hidden folders › Lock hidden folders (switched)
+  - Lock hidden folders: switched on, then back
+- `064.png` small-phone: Settings › Notifications
+  - Notifications: opened Notifications
+- `065.png` small-phone: Settings › Notifications › Photos waiting for you. When someone in your family sends you photos or videos (switched)
+  - Photos waiting for you. When someone in your family sends you photos or videos: switched on, then back
+- `066.png` small-phone: Settings › Notifications › Photos waiting for you (switched)
+  - Photos waiting for you: switched on, then back
+- `067.png` small-phone: Settings › Notifications › Photos from your family. Sent the older way, from a phone without the newest Plenty Gallery (switched)
+  - Photos from your family. Sent the older way, from a phone without the newest Plenty Gallery: switched on, then back
+- `068.png` small-phone: Settings › Notifications › Photos from your family (switched)
+  - Photos from your family: switched on, then back
+  - Notification settings: opened another app or Android's own screen
+- `069.png` small-phone: Settings › Permissions
+  - Permissions: opened Permissions
+  - Notifications, Allowed. To tell you when someone in your family sends you photos.: opened another app or Android's own screen
+- `070.png` small-phone: Settings › Permissions › Where photos were taken, Not allowed. To show where a photo was taken in its details, and to take the place out when you share it. Plenty Gallery never sends it anywhere by itself. (over the page)
+  - Where photos were taken, Not allowed. To show where a photo was taken in its details, and to take the place out when you share it. Plenty Gallery never sends it anywhere by itself.: changed the page
+  - Where photos were taken, Allowed. To show where a photo was taken in its details, and to take the place out when you share it. Plenty Gallery never sends it anywhere by itself.: did nothing on screen
+  - Change photos without asking, Not allowed. Lets Plenty Gallery move photos to the recycle bin, put them back and save edits without Android asking you each time.: opened another app or Android's own screen
+  - Camera, Not allowed. Only for scanning a code (Receive photos, joining Plenty Connect).: opened another app or Android's own screen
+  - App permissions: opened another app or Android's own screen
