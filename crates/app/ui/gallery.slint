@@ -1278,7 +1278,7 @@ export component GalleryWindow inherits PlentyWindow {
                     for t[i] in root.e-tabs: Rectangle {
                         horizontal-stretch: 1;
                         min-height: PlentyTheme.touch;
-                        accessible-role: tab;
+                        accessible-role: AccessibleRole.tab;
                         accessible-label: t;
                         accessible-checkable: true;
                         accessible-checked: i == root.e-tab;
@@ -1410,7 +1410,7 @@ export component GalleryWindow inherits PlentyWindow {
                     for t[i] in root.ve-tabs: Rectangle {
                         horizontal-stretch: 1;
                         min-height: PlentyTheme.touch;
-                        accessible-role: tab;
+                        accessible-role: AccessibleRole.tab;
                         accessible-label: t;
                         accessible-checkable: true;
                         accessible-checked: i == root.ve-tab;
