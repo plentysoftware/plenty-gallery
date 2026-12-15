@@ -1,0 +1,18 @@
+[package]
+name = "gallery"
+description = "Plenty Gallery's engine: which files show, every setting with its key and default, the grid by day and memories, search, sorting and grouping, albums, live photos and silent clips (as 0.20.4's Motion), the recycle bin's days, the parcel zip's rules, safe names, the export file both ways, album sync records, the photo editor's recipe with its filters and sliders, the video editor's times, and the words"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+jiff = { version = "0.2", default-features = false, features = ["std"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+plenty-crypto = { path = "../../plenty-core/crates/plenty-crypto" }
+plenty-photo = { path = "../../plenty-core/crates/plenty-photo" }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true

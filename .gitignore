@@ -7,3 +7,7 @@ local.properties
 .kotlin/
 *.jks
 *.keystore
+target/
+crates/app/target/
+crates/app/jniLibs/
+android/app/src/main/assets/
