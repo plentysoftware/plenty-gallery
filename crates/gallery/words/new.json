@@ -16,6 +16,9 @@
     "gn_act_share": "Share",
     "gn_act_slideshow": "Slideshow",
     "gn_act_turn": "Turn",
+    "gn_buttons_most": "Up to 5 buttons fit. Take one off first.",
+    "gn_deleted_n#one": "Deleted %d photo for good",
+    "gn_deleted_n#other": "Deleted %d photos for good",
     "gn_ext_album": "Album",
     "gn_ext_artist": "Artist",
     "gn_ext_camera": "Camera",
@@ -40,6 +43,10 @@
     "gn_filter_sunset": "Sunset",
     "gn_filter_vivid": "Vivid",
     "gn_filter_warm": "Warm",
+    "gn_in_shared_with_me": "In Pictures › Shared with me",
+    "gn_moved_to_bin": "Moved to the bin",
+    "gn_name_needed": "Type a name first.",
+    "gn_name_taken": "There's already a photo with that name here.",
     "gn_shape_16_9": "16:9",
     "gn_shape_3_4": "3:4",
     "gn_shape_4_3": "4:3",
@@ -47,7 +54,9 @@
     "gn_shape_free": "Free",
     "gn_shape_original": "Original",
     "gn_shape_square": "Square",
+    "gn_thumbnails": "Thumbnails and live photo clips (cleared when the phone needs room)",
     "gn_today": "Today",
+    "gn_waits_for_wifi": "They'll be saved when you're on Wi-Fi.",
     "gn_yesterday": "Yesterday"
   }
 }

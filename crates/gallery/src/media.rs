@@ -77,6 +77,8 @@ pub struct Folders {
     pub show_hidden: bool,
     /// Show left-out folders for now.
     pub show_excluded: bool,
+    /// The phone's storage: only folders under it count as hidden by a leading dot.
+    pub root: String,
 }
 
 fn under(path: &str, folder: &str) -> bool {
@@ -92,6 +94,7 @@ impl Folders {
         }
         if !self.show_hidden {
             let folder = path.rsplit_once('/').map(|(d, _)| d).unwrap_or("");
+            let folder = folder.strip_prefix(self.root.as_str()).unwrap_or(folder);
             if folder.split('/').any(|p| p.starts_with('.') && p.len() > 1) {
                 return false;
             }
