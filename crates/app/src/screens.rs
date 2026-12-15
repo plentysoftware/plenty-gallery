@@ -834,11 +834,20 @@ fn details_line(m: &Medium, bits: i64, phone: &dyn AppPhone) -> String {
             today,
         ));
     }
-    if bits & ext::DATE_TAKEN != 0 && m.taken > 0 {
-        parts.push(gallery::days::day_heading(
-            gallery::days::day_of(m.taken, &tz),
-            today,
-        ));
+    // the date taken from Android's index, else from the photo's own EXIF (an index without one shows the
+    // modified day above, as 0.20.4 did)
+    let taken_day = if m.taken > 0 {
+        Some(gallery::days::day_of(m.taken, &tz))
+    } else {
+        exif
+            .as_ref()
+            .and_then(|e| e.taken)
+            .and_then(gallery::days::exif_day)
+    };
+    if bits & ext::DATE_TAKEN != 0 {
+        if let Some(d) = taken_day {
+            parts.push(gallery::days::day_heading(d, today));
+        }
     }
     if let Some(e) = &exif {
         if bits & ext::CAMERA_MODEL != 0 {

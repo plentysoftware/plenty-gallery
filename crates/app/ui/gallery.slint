@@ -768,10 +768,11 @@ export component GalleryWindow inherits PlentyWindow {
                 count: root.pick-count;
                 close-label: root.w-end-picking;
                 close => { root.pick-ended(); }
-                if !root.pick-albums: BarAction { label: root.w-share; icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/share.svg"); has-icon: true; clicked => { root.pick-share(); } }
-                if !root.pick-albums: BarAction { label: root.w-favourite; icon: root.pick-all-fav ? @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/heart-filled.svg") : @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/heart.svg"); has-icon: true; clicked => { root.pick-favourite(); } }
-                BarAction { label: root.w-delete; icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/bin.svg"); has-icon: true; clicked => { root.pick-delete(); } }
-                BarAction { label: root.w-more; icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/more.svg"); has-icon: true; clicked => { root.pick-more(); } }
+                // picking for another app: only the count here, and Use these below
+                if !root.pick-albums && !root.for-app: BarAction { label: root.w-share; icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/share.svg"); has-icon: true; clicked => { root.pick-share(); } }
+                if !root.pick-albums && !root.for-app: BarAction { label: root.w-favourite; icon: root.pick-all-fav ? @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/heart-filled.svg") : @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/heart.svg"); has-icon: true; clicked => { root.pick-favourite(); } }
+                if !root.for-app: BarAction { label: root.w-delete; icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/bin.svg"); has-icon: true; clicked => { root.pick-delete(); } }
+                if !root.for-app: BarAction { label: root.w-more; icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/more.svg"); has-icon: true; clicked => { root.pick-more(); } }
             }
             if !root.picking: TopBar {
                 title: root.screen == 11 ? root.al-title : root.main-title;
@@ -1054,8 +1055,11 @@ export component GalleryWindow inherits PlentyWindow {
                 vertical-stretch: 1;
                 clip: true;
                 property <float> ratio: max(0.01, root.e-ratio);
-                property <length> iw: (self.width / max(1px, self.height) > self.ratio) ? self.height * self.ratio : self.width;
-                property <length> ih: (self.width / max(1px, self.height) > self.ratio) ? self.height : self.width / self.ratio;
+                // the photo sits 16px in from every edge, so the crop frame's corner handles are never cut off by the bar
+                property <length> room-w: max(1px, self.width - 32px);
+                property <length> room-h: max(1px, self.height - 32px);
+                property <length> iw: (self.room-w / self.room-h > self.ratio) ? self.room-h * self.ratio : self.room-w;
+                property <length> ih: (self.room-w / self.room-h > self.ratio) ? self.room-h : self.room-w / self.ratio;
                 property <length> ix: (self.width - self.iw) / 2;
                 property <length> iy: (self.height - self.ih) / 2;
                 if root.e-has-photo: Image {

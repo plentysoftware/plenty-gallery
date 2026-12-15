@@ -28,10 +28,23 @@
 - **Checked and working:** takeover from placed 0.20.4 files (settings, the bin with its days, no first open); Photos grid, Albums, Favourites (heart in the viewer), the viewer with a JPEG's orientation tag upright; Details; photo editor Crop, Adjust, Filters, Draw then Save (copy `-edited.jpg` upright, EXIF date and camera kept, in Pictures › Plenty Gallery › Edited because the original was in Download); video editor Trim (starts at the key frame before, as decided) and Mute then Save (a new video, no sound stream); slideshow (stops on the photo reached); Resize (a copy, 50%); delete with Undo (for a file the app made); the bin and its days; Pick door with Use these (the system picker catches a bare GET_CONTENT, so Gallery's own door was started by name); every Settings page tried, with Back; About; Hide from screenshots.
 - **Fixed after the check (one push):** Turn, Delete and Bring it back on a file made by another app silently did nothing (Delete even said "Moved to the bin" with Undo): they now say "Your phone won't let Gallery change this one. Allow All files in Settings › Permissions."; Undo that can't put a file back now says so; "Moved to the bin. It keeps them 30 days…" had no full stop.
 - **Not checked:** pinch on the grid and in the viewer (adb can't send two fingers without root); the folder widget (placing it means touching the home screen); the Edit and Crop doors from another app; Help and Send feedback (they leave the app); Turning an original, Move, and a real Delete under All files (limited access can't change other apps' files); Share, Waiting for you and Shared with me (no server on the phone); the 0.20.4 widget after the update.
-- **To look at (not changed):** a test file's EXIF date isn't used by the grid or Details when Android's index has none (shows "Today"); with Pick door on, the picking bar still shows Share, Heart and Bin; crop's top handles are clipped by the bar; Permissions says "Allowed" for limited photo access.
+- **To look at (done in the last pass, below):** a test file's EXIF date isn't used by the grid or Details when Android's index has none (shows "Today"); with Pick door on, the picking bar still shows Share, Heart and Bin; crop's top handles are clipped by the bar; Permissions says "Allowed" for limited photo access.
 - Emulator runs finished green at 1a3eccb (Screens 49638839830: normal, dark, large text, sideways, small phone and tablet, no problems; Household 49638839762: joining and Sync now, no problems).
 
+## Last laptop pass (16 Dec, before release)
+
+- **Plenty Core:** `gallery-core` merged with main (Plenty Core 0.21.0, f316b3d); the one conflict (the shell's list of pieces) keeps media and reply beside audio and codec. The app's `plenty-core` points at a5768f3 (the merge, 019085f, and the release note for Plenty Core 0.22.0). About shows Core's version from Core's own number, so it reads 0.21.0 now and 0.22.0 once Core is released with Gallery's pieces; the version wasn't bumped here.
+- **Part B's four left-over items:**
+  - Dates: the grid and Details already fall back to the file's modified date when Android's index has no date taken, exactly as 0.20.4 (`MediaFetcher`: `DATE_TAKEN`, else `DATE_MODIFIED`); the Pixel's test picture was made that day, so its modified date was Today. Details now also shows the photo's own EXIF date taken when the index has none.
+  - Picking for another app: the bar shows only the count (with ✕), and Use these underneath; Share, Heart, Bin and ⋮ are gone there.
+  - Crop: the photo sits 16px in from the editor's edges, so the frame's corner handles are never cut off by the bar.
+  - Permissions: with limited access, Photos and videos says "Some photos only" ("You chose which photos and videos Gallery can see, so it shows only those. Tap to choose more, or to allow all of them."); the tap asks Android again with the chosen-photos permission, which brings back its choice (Android 14 and newer).
+- Engine 55 tests, logic 21 tests (local, green).
+
 ## Decisions made for Declan
+
+- 16 Dec (last pass): a photo with no date taken in Android's index sits under its modified day in the grid, as in 0.20.4 (reading every JPEG's EXIF to place it would slow the first listing); Details shows its EXIF date taken as well when it has one.
+- 16 Dec (last pass): when picking for another app, picking shows only the count and Use these (no Share, Heart, Bin or ⋮), so nothing there can change or send a photo by mistake.
 
 - 16 Dec: deleting goes straight to the bin with Undo (answer 36), not the handover's question; the first time explains the bin; with the bin off it asks once, in red.
 - 16 Dec: pictures are decoded and videos played by the phone through Plenty Core's shell (answer 48), not the NDK from Rust: the same decoders, no `unsafe` of ours. Videos use Android's own player and controls for now.
@@ -76,5 +89,6 @@
 
 ## For the Plenty Core chat
 
+- `gallery-core` already has main (0.21.0) merged in (019085f); its release note is written for Plenty Core 0.22.0.
 - Merge `gallery-core` (plenty-photo with Turn and EXIF copying, `plenty_sync::parcels` for Gallery and Files, the shell's `media` with `video_info`/`frame`/`trim`, a widget's `photo`; the `reply` piece cherry-picked from `files-core` unchanged, so merging both branches meets the same commits' content).
 - Later: a shell call to hold the screen's turn (Turning the screen), and drawing words into a picture (Text tabs).

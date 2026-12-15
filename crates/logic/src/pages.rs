@@ -118,6 +118,8 @@ pub fn credits() -> Vec<String> {
 pub struct Allowed {
     /// Photos and videos.
     pub media: bool,
+    /// Only the photos and videos the person chose (Android 14's "Allow limited access").
+    pub media_some: bool,
     /// All files.
     pub all_files: bool,
     /// Notifications.
@@ -661,7 +663,7 @@ fn notifications(kp: &Kept, a: Allowed) -> Page {
 }
 
 fn permissions(a: Allowed) -> Page {
-    plenty_ui::settings::permissions_grouped(
+    let mut page = plenty_ui::settings::permissions_grouped(
         &[NeedGroup {
             label: "Gallery".into(),
             needs: vec![
@@ -705,7 +707,36 @@ fn permissions(a: Allowed) -> Page {
             ],
         }],
         Some("Plenty Gallery never asks for your contacts or microphone.".into()),
-    )
+    );
+    if a.media_some {
+        some_photos_only(&mut page);
+    }
+    page
+}
+
+/// With limited access, Photos and videos says plainly it's some photos only, and that a tap chooses more or allows
+/// them all (not "Allowed").
+fn some_photos_only(page: &mut Page) {
+    let why = w("gn_perm_some_photos_why");
+    for row in page.sections.iter_mut().flat_map(|s| s.rows.iter_mut()) {
+        let (line, base) = match row {
+            Row::Lined { line, row } => (Some(line), row.as_mut()),
+            other => (None, other),
+        };
+        if let Row::Action {
+            id: "media",
+            info,
+            value,
+            ..
+        } = base
+        {
+            *value = Some(w("gn_perm_some_photos"));
+            *info = Some(why.clone());
+            if let Some(l) = line {
+                *l = why.clone();
+            }
+        }
+    }
 }
 
 fn set_bit(kp: &mut Kept, key: &str, bit: i64, on: bool) -> Result<(), Problem> {
@@ -816,5 +847,51 @@ mod tests {
         assert_eq!(p.sections[0].rows.len(), 3);
         let h = page(&kp, HIDDEN, Allowed::default(), &["/s/Secret".into()], "/s").unwrap();
         assert_eq!(h.sections[1].rows[0].title(), "Secret");
+    }
+
+    #[test]
+    fn limited_photo_access_says_some_photos_only() {
+        let value = |a: Allowed| {
+            let p = permissions(a);
+            p.sections
+                .iter()
+                .flat_map(|s| s.rows.iter())
+                .find_map(|r| match r.base() {
+                    Row::Action {
+                        id: "media", value, ..
+                    } => value.clone(),
+                    _ => None,
+                })
+        };
+        let all = value(Allowed {
+            media: true,
+            ..Allowed::default()
+        });
+        assert_ne!(all.as_deref(), Some("Some photos only"));
+        let some = value(Allowed {
+            media: true,
+            media_some: true,
+            ..Allowed::default()
+        });
+        assert_eq!(some.as_deref(), Some("Some photos only"));
+        let p = permissions(Allowed {
+            media: true,
+            media_some: true,
+            ..Allowed::default()
+        });
+        let line = p
+            .sections
+            .iter()
+            .flat_map(|s| s.rows.iter())
+            .find_map(|r| match r {
+                Row::Lined { line, row }
+                    if matches!(row.base(), Row::Action { id: "media", .. }) =>
+                {
+                    Some(line.clone())
+                }
+                _ => None,
+            })
+            .unwrap_or_default();
+        assert!(line.contains("choose more"));
     }
 }
