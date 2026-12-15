@@ -146,23 +146,21 @@ None.
   - Keep the date when moving: switched on, then back
 - `067.png` large-text: Settings › Folders and albums › Use the recycle bin (switched)
   - Use the recycle bin: switched on, then back
-- `068.png` large-text: Settings › Folders and albums › Turn off the bin (over the page)
-  - Turn off the bin: changed the page
-- `069.png` large-text: Settings › Hidden folders
+- `068.png` large-text: Settings › Hidden folders
   - Hidden folders: opened Hidden folders
-- `070.png` large-text: Settings › Hidden folders › Hide a folder (over the page)
+- `069.png` large-text: Settings › Hidden folders › Hide a folder (over the page)
   - Hide a folder: opened a dialog
-- `071.png` large-text: Settings › Hidden folders › Lock hidden folders. Ask for a PIN, pattern or fingerprint before they show (switched)
+- `070.png` large-text: Settings › Hidden folders › Lock hidden folders. Ask for a PIN, pattern or fingerprint before they show (switched)
   - Lock hidden folders. Ask for a PIN, pattern or fingerprint before they show: switched on, then back
-- `072.png` large-text: Settings › Hidden folders › Pattern (switched)
+- `071.png` large-text: Settings › Hidden folders › Pattern (switched)
   - Pattern: switched on, then back
-- `073.png` large-text: Settings › Hidden folders › PIN (switched)
+- `072.png` large-text: Settings › Hidden folders › PIN (switched)
   - PIN: switched on, then back
-- `074.png` large-text: Settings › Hidden folders › Fingerprint (switched)
+- `073.png` large-text: Settings › Hidden folders › Fingerprint (switched)
   - Fingerprint: switched on, then back
-- `075.png` large-text: Settings › Hidden folders › Cancel (over the page)
+- `074.png` large-text: Settings › Hidden folders › Cancel (over the page)
   - Cancel: changed the page
-- `076.png` large-text: Settings › Hidden folders › Lock hidden folders (switched)
+- `075.png` large-text: Settings › Hidden folders › Lock hidden folders (switched)
   - Lock hidden folders: switched on, then back
   - 1: did nothing on screen
   - 2: did nothing on screen
@@ -174,5 +172,5 @@ None.
   - 8: did nothing on screen
   - 9: did nothing on screen
   - 0: did nothing on screen
-- `077.png` large-text: Settings › Hidden folders › OK (over the page)
+- `076.png` large-text: Settings › Hidden folders › OK (over the page)
   - OK: opened a dialog
