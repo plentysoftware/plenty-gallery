@@ -7,6 +7,8 @@
 
 ## Where part A got to
 
+- Build green on `rust` (da06ca2, run 49618656961): the engine's 47 and the logic's 13 tests, the app's tests, Clippy for Android, three APKs. Check green on `gallery-core` (6dcd80f, run 49612027726). Screens: first open passes, then "no Settings button on the main screen" (from this push the emulator is given photo access first); Household now has its test-server script.
+
 - Done: every setting with 0.20.4's keys; the takeover (Prefs, `gallery.db` favourites, dates, widgets, the bin with its days, the inbox key in place); Photos (by day, memories, Waiting for you card, search, chips), Albums (camera first, sort, the bin tile), Favourites, an album, picking with ✕, the viewer (app-colour bars, tap hides, swipe, double-tap zoom, buttons from Settings, Details, Live, videos in Android's player), the bin, Share (family sealed parcels, QR phone to phone, Another app, location taken out), Waiting for you (Save, Turn down), Shared with me in the background round, Receive photos, Your data, every Settings page (§7), first open.
 - **Next (part A, second pass, before part B):** the photo editor and video editor (the recipe and filters are in the engine, tested); slideshow; Turn; Resize; Print; pinch to change the grid; pinch zoom; the older family share (PhotoShares); Other ways to sync (albums and settings records are in the engine); the folder widget (`.helpers.MyWidgetProvider`) and pinned shortcuts; the doors that answer another app (Pick, Get content, Edit, Crop, Set as wallpaper: they need a Plenty Core "reply" piece); the boot job; the locks on hidden and left-out folders.
 
