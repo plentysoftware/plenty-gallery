@@ -24,16 +24,19 @@ pub fn render(source: &Pixels, recipe: &Recipe, drawn: &[Mark]) -> Pixels {
     out
 }
 
+/// RGBA pixels as ARGB numbers (Plenty Core's picture).
+pub fn argb(p: &Pixels) -> Vec<u32> {
+    p.rgba
+        .as_chunks::<4>()
+        .0
+        .iter()
+        .map(|[r, g, b, a]| u32::from_be_bytes([*a, *r, *g, *b]))
+        .collect()
+}
+
 /// RGBA pixels as a JPEG (quality 92), keeping the original's EXIF block (upright) when it has one.
 pub fn jpeg(p: &Pixels, original: Option<&[u8]>) -> Option<Vec<u8>> {
-    let argb: Vec<u32> = p
-        .rgba
-        .chunks_exact(4)
-        .map(|c| match c {
-            [r, g, b, a] => u32::from_be_bytes([*a, *r, *g, *b]),
-            _ => 0,
-        })
-        .collect();
+    let argb = argb(p);
     let pic = plenty_ui::picture::Picture::from_argb(p.width, p.height, argb)?;
     let bytes = pic.to_jpeg(92).ok()?;
     Some(match original.and_then(plenty_photo::exif::exif_segment) {
@@ -187,14 +190,7 @@ pub fn turn_drawn(
 }
 
 fn png(p: &Pixels) -> Option<Vec<u8>> {
-    let argb: Vec<u32> = p
-        .rgba
-        .chunks_exact(4)
-        .map(|c| match c {
-            [r, g, b, a] => u32::from_be_bytes([*a, *r, *g, *b]),
-            _ => 0,
-        })
-        .collect();
+    let argb = argb(p);
     plenty_ui::picture::Picture::from_argb(p.width, p.height, argb)?
         .to_png()
         .ok()
@@ -203,14 +199,7 @@ fn png(p: &Pixels) -> Option<Vec<u8>> {
 /// A photo made smaller (Resize): each side at `percent`, saved as a JPEG copy beside it.
 pub fn resized(upright: &Pixels, percent: u32) -> Pixels {
     let (w, h) = gallery::show::resized(upright.width, upright.height, percent);
-    let argb: Vec<u32> = upright
-        .rgba
-        .chunks_exact(4)
-        .map(|c| match c {
-            [r, g, b, a] => u32::from_be_bytes([*a, *r, *g, *b]),
-            _ => 0,
-        })
-        .collect();
+    let argb = argb(upright);
     match plenty_ui::picture::Picture::from_argb(upright.width, upright.height, argb) {
         Some(p) => {
             let small = p.fitted(w.max(h));

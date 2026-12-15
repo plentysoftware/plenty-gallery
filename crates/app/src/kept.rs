@@ -102,7 +102,15 @@ pub fn round(phone: &dyn Phone) {
         let mut t = lock(&k);
         gallery_logic::connect::round(&mut t, phone)
     };
-    if r.saved > 0 {
+    let mut saved = r.saved;
+    // the older family share, for photos sent from a Gallery without an inbox key
+    if let Some(c) = phone.client().filter(|c| c.is_joined()) {
+        let notify = lock(&k).flag(gallery::settings::NOTIFY_PARCELS);
+        if let Ok(n) = gallery_logic::older::round(phone, &c, notify) {
+            saved += n;
+        }
+    }
+    if saved > 0 {
         let mut t = lock(&k);
         gallery_logic::library::refresh(&mut t, phone);
     }

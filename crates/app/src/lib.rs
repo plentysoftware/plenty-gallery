@@ -38,8 +38,14 @@ plenty_ui::lock_glue!(GalleryWindow);
 
 #[cfg(target_os = "android")]
 mod android;
+mod doors;
+mod editor;
+mod extras;
 pub mod kept;
+mod othersync;
 mod screens;
+
+pub(crate) use othersync::later;
 
 /// Gallery's own icons (`ui/icons`, from the design pack's Icons), by name.
 pub(crate) fn app_icon(name: &str) -> Option<&'static [u8]> {
@@ -214,6 +220,95 @@ pub trait AppPhone: Phone {
     fn wallpaper(&self, _path: &str, _which: i32) -> bool {
         false
     }
+    /// A video's length, sound and turn.
+    fn video_info(&self, _path: &str) -> Option<plenty_shell::media::VideoInfo> {
+        None
+    }
+    /// One moment of a video as a picture, away from the screen.
+    fn frame(
+        &self,
+        _path: &str,
+        _ms: i64,
+        _max_side: u32,
+        then: Box<dyn FnOnce(Option<Decoded>) + Send>,
+    ) {
+        then(None);
+    }
+    /// A new video from part of one (the video editor), away from the screen; Err names what went wrong.
+    fn trim(
+        &self,
+        _source: &str,
+        _out: &str,
+        _how: plenty_shell::media::Trim,
+        then: Box<dyn FnOnce(Result<(), String>) + Send>,
+    ) {
+        then(Err("error".into()));
+    }
+    /// Hands a PDF to Android's print screen.
+    fn print_pdf(&self, _pdf: &std::path::Path, _title: &str) -> Result<(), String> {
+        Err(plenty_shell::print::NONE_HERE.into())
+    }
+    /// Asks the home screen to pin a shortcut (its id, words and the place it opens); false when it can't.
+    fn pin_shortcut(&self, _id: &str, _label: &str, _place: &str) -> bool {
+        false
+    }
+    /// A widget's set-up is done: back to the home screen.
+    fn widget_setup_done(&self) {}
+    /// Keeps the screen on (a slideshow).
+    fn keep_screen_on(&self, _on: bool) {}
+    /// Hands files back to the app that asked (Pick, Get content, Edit, Crop); none: it was cancelled. Waits for
+    /// Plenty Core's reply piece.
+    fn reply(&self, _paths: &[String]) -> Result<(), String> {
+        Err(w("gn_reply_waiting"))
+    }
+    /// Other ways to sync's place on this phone.
+    fn sync_keep(&self) -> Option<Arc<plenty_sync::phone::keep::Keep>> {
+        None
+    }
+    /// One sync with your other devices and the folder, away from the screen.
+    fn other_sync(
+        &self,
+        _listen_ms: i64,
+        _manual: bool,
+        then: Box<dyn FnOnce(plenty_sync::phone::runner::Ran) + Send>,
+    ) {
+        then(plenty_sync::phone::runner::Ran::default());
+    }
+    /// Pairs with another device: shows this phone's code (`scanned` None) or uses one scanned.
+    fn pair(
+        &self,
+        _scanned: Option<String>,
+        _show: Box<dyn Fn(String) + Send + Sync>,
+        _check: Box<dyn Fn(String, String) -> bool + Send + Sync>,
+        _stop: Arc<std::sync::atomic::AtomicBool>,
+        then: Box<dyn FnOnce(Result<String, plenty_sync::phone::runner::PairProblem>) + Send>,
+    ) {
+        then(Err(plenty_sync::phone::runner::PairProblem::NoWifi));
+    }
+    /// Pairings in the sister apps on this phone.
+    fn pair_offers(
+        &self,
+        _mine: Vec<String>,
+        then: Box<dyn FnOnce(Vec<plenty_sync::family::PairOffer>) + Send>,
+    ) {
+        then(Vec::new());
+    }
+    /// The sister apps using a pairing.
+    fn pair_used_by(&self, _id: String, then: Box<dyn FnOnce(Vec<String>) + Send>) {
+        then(Vec::new());
+    }
+    /// Unpairs `id` in every Plenty app here.
+    fn unpair_everywhere(&self, _id: String) {}
+    /// Stops syncing through the folder.
+    fn stop_folder(&self) {}
+    /// A backup password is kept (the folder's lock can use it).
+    fn has_backup_password(&self) -> bool {
+        false
+    }
+    /// A folder the person picks (its tree address).
+    fn pick_folder(&self, then: GotText) {
+        then(None);
+    }
     /// The phone as Gallery's logic sees it, for work away from the screen.
     fn worker(&self) -> Box<dyn Phone + Send> {
         Box::new(kept::Quiet {
@@ -269,6 +364,12 @@ pub(crate) enum Place {
     Settings,
     /// The recycle bin.
     Bin,
+    /// The photo editor.
+    Editor,
+    /// The video editor.
+    VideoEditor,
+    /// Slideshow.
+    Slideshow,
 }
 
 /// What Undo brings back: binned photos, by where each was.
@@ -296,6 +397,9 @@ pub(crate) struct Ui {
     pub(crate) welcome: Option<(String, plenty_sync::family::Status)>,
     pub(crate) first_day: std::cell::Cell<Option<i32>>,
     pub(crate) g: screens::Shown,
+    pub(crate) ed: editor::Editing,
+    pub(crate) ss: extras::Showing,
+    pub(crate) locking: extras::Locking,
 }
 
 impl Ui {
@@ -496,6 +600,9 @@ pub(crate) fn show_place(win: &GalleryWindow, st: &mut Ui, phone: &dyn AppPhone,
             show_bin(win, st, phone);
             win.set_screen(5);
         }
+        Place::Editor => win.set_screen(14),
+        Place::VideoEditor => win.set_screen(15),
+        Place::Slideshow => win.set_screen(16),
     }
 }
 
@@ -522,6 +629,9 @@ fn own_page(st: &Ui, phone: &dyn AppPhone, id: &str) -> Option<Page> {
         if let Some(p) = gallery_logic::pages::page(&t, id, phone.allowed(), &hidden, &root) {
             return Some(p);
         }
+    }
+    if let Some(p) = othersync::page(st, phone, id) {
+        return Some(p);
     }
     let t = st.t();
     match id {
@@ -659,6 +769,16 @@ fn set_value(
             t.state.lock.after_ms = (*ms).max(0);
             let _ = t.save_state();
         }
+        return;
+    }
+    if key == gk::HIDDEN_PROTECTION || key == gk::EXCLUDED_PROTECTION {
+        extras::toggle_folder_lock(win, st, if key == gk::HIDDEN_PROTECTION { 1 } else { 2 });
+        return;
+    }
+    if key == gk::SHOW_HIDDEN_MEDIA
+        && matches!(v, Value::Bool(true))
+        && extras::locked(win, st, 1, "show_hidden")
+    {
         return;
     }
     if key == gk::USE_RECYCLE_BIN && matches!(v, Value::Bool(false)) {
@@ -945,6 +1065,28 @@ fn open_at(win: &GalleryWindow, st: &mut Ui, phone: &dyn AppPhone, place: &str) 
         _ => {
             if let Some(p) = place.strip_prefix(VIEW_PLACE) {
                 screens::view_one(win, st, phone, p);
+            } else if let Some(folder) = place.strip_prefix(extras::ALBUM_PLACE) {
+                to_tabs(win, st, phone, 1);
+                screens::open_album(win, st, phone, folder);
+            } else if let Some(id) = plenty_shell::widget::setting_up(place) {
+                to_tabs(win, st, phone, 1);
+                extras::widget_setup(win, st, phone, id);
+            } else if let Some(p) = place.strip_prefix(doors::EDIT_PLACE) {
+                editor::open(win, st, phone, p);
+                st.ed.reply = true;
+            } else if let Some(p) = place.strip_prefix(doors::CROP_PLACE) {
+                editor::open_crop(win, st, phone, p);
+            } else if let Some(p) = place.strip_prefix(doors::WALLPAPER_PLACE) {
+                screens::view_one(win, st, phone, p);
+                doors::wallpaper(win, st, p);
+            } else if place.starts_with('/') {
+                // 0.20.4's pinned shortcuts and widgets: a folder (its "directory") or a photo (its "path")
+                if std::path::Path::new(place).is_dir() {
+                    to_tabs(win, st, phone, 1);
+                    screens::open_album(win, st, phone, place);
+                } else {
+                    screens::view_one(win, st, phone, place);
+                }
             }
         }
     }
@@ -975,6 +1117,9 @@ pub fn run(win: &GalleryWindow, phone: Rc<dyn AppPhone>, opened_at: Option<Strin
         welcome: None,
         first_day: std::cell::Cell::new(None),
         g: screens::Shown::default(),
+        ed: editor::Editing::default(),
+        ss: extras::Showing::default(),
+        locking: extras::Locking::default(),
     }));
     {
         let mut t = kept::lock(&k);
@@ -1030,6 +1175,10 @@ pub fn run(win: &GalleryWindow, phone: Rc<dyn AppPhone>, opened_at: Option<Strin
         to_tabs(win, &mut s, phone.as_ref(), 0);
     }
     wire(win, &st, &phone);
+    editor::wire(win, &st, &phone);
+    extras::wire(win, &st, &phone);
+    othersync::set_screen(win, &st, &phone);
+    othersync::schedule(phone.as_ref(), st.borrow().t().state.own.every());
     handle_opened(
         win,
         &mut st.borrow_mut(),
@@ -1070,7 +1219,12 @@ fn handle_opened(
         start_join(win, st, phone, link);
     } else if let Some(place) = opened_at {
         // a photo another app hands in opens even before first open
-        if !first || place.starts_with(VIEW_PLACE) {
+        if !first
+            || place.starts_with(VIEW_PLACE)
+            || place.starts_with(doors::EDIT_PLACE)
+            || place.starts_with(doors::CROP_PLACE)
+            || place.starts_with(doors::WALLPAPER_PLACE)
+        {
             open_at(win, st, phone, place);
         }
     }
@@ -1208,7 +1362,14 @@ fn wire_dialogs(win: &GalleryWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPho
         confirmed(&win, &mut s, phone.as_ref(), &what);
     });
     on!(win, st, phone, on_confirm_cancelled, || {
-        take!(st).confirming = None;
+        let mut s = take!(st);
+        let was = s.confirming.take();
+        if let Some(w) = was.as_deref() {
+            if editor::cancelled(&win, &mut s, phone.as_ref(), w) {
+                return;
+            }
+        }
+        othersync::cancelled(was.as_deref());
     });
     on!(win, st, phone, on_text_done, |text| {
         let mut s = take!(st);
@@ -1243,11 +1404,22 @@ fn wire_dialogs(win: &GalleryWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPho
     });
     on!(win, st, phone, on_so_another_way, || {
         win.set_dialog(0);
+        othersync::code_closed();
     });
-    on!(win, st, phone, on_so_closed, || {});
+    on!(win, st, phone, on_so_closed, || {
+        othersync::code_closed();
+    });
     on!(win, st, phone, on_pw_done, |text| {
         let mut s = take!(st);
         let what = s.pass_for.clone();
+        if what == "folder_pw" {
+            win.set_dialog(0);
+            s.pass_for.clear();
+            if !text.is_empty() {
+                othersync::folder_password(&win, &s, phone.as_ref(), &text);
+            }
+            return;
+        }
         if let Some(kind) = what.strip_prefix("copy:").map(str::to_string) {
             win.set_dialog(0);
             take_copy(
@@ -1346,7 +1518,10 @@ pub(crate) fn save_then_say(
 }
 
 fn confirmed(win: &GalleryWindow, st: &mut Ui, phone: &dyn AppPhone, what: &str) {
-    if screens::confirmed(win, st, phone, what) {
+    if screens::confirmed(win, st, phone, what)
+        || editor::confirmed(win, st, phone, what)
+        || othersync::confirmed(win, st, phone, what)
+    {
         return;
     }
     match what {
@@ -1441,7 +1616,7 @@ fn do_action(win: &GalleryWindow, st: &mut Ui, phone: &dyn AppPhone, d: plenty_u
 }
 
 fn settings_action(win: &GalleryWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str) {
-    if screens::settings_action(win, st, phone, id) {
+    if othersync::action(win, st, phone, id) || screens::settings_action(win, st, phone, id) {
         return;
     }
     match id {
@@ -1628,6 +1803,18 @@ fn wire_settings(win: &GalleryWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPh
         let Some(row) = row else { return };
         match s.nav.tap(&row) {
             Tapped::Opened => {
+                let opened = s.nav.stack.last().cloned().unwrap_or_default();
+                let which = match opened.as_str() {
+                    gallery_logic::pages::HIDDEN => 1,
+                    gallery_logic::pages::LEFT_OUT => 2,
+                    _ => 0,
+                };
+                if which != 0 && extras::folder_lock(&s, which).on {
+                    s.nav.stack.pop();
+                    extras::locked(&win, &mut s, which, &opened);
+                    show_settings(&win, &s, phone.as_ref());
+                    return;
+                }
                 let privacy = s.nav.stack.last().map(String::as_str) == Some(ids::PRIVACY);
                 if privacy
                     && s.t().state.shared.ask_about_screenshots()
@@ -1648,7 +1835,11 @@ fn wire_settings(win: &GalleryWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPh
                 win.set_dialog(1);
             }
             Tapped::Set(k, v) => set_value(&win, &mut s, phone.as_ref(), &k, &v, Some(&row)),
-            Tapped::Action(id) => settings_action(&win, &mut s, phone.as_ref(), &id),
+            Tapped::Action(id) => {
+                if !othersync::row_action(&win, &mut s, phone.as_ref(), &id, r as usize) {
+                    settings_action(&win, &mut s, phone.as_ref(), &id);
+                }
+            }
             Tapped::Colour => {
                 if let Row::Colour {
                     title,
@@ -1887,11 +2078,52 @@ fn wire_start(win: &GalleryWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone
             move || {
                 st_get
                     .try_borrow()
-                    .map(|s| s.t().state.lock.clone())
+                    .map(|s| {
+                        if s.locking.which != 0 {
+                            extras::folder_lock(&s, s.locking.which)
+                        } else {
+                            s.t().state.lock.clone()
+                        }
+                    })
                     .unwrap_or_default()
             },
             move |lock, outcome| {
-                let Ok(s) = st_put.try_borrow() else { return };
+                let Ok(mut s) = st_put.try_borrow_mut() else {
+                    return;
+                };
+                let which = s.locking.which;
+                if which != 0 {
+                    // a folder lock: kept under its own keys, and what waited for it carries on once it opens
+                    let tries_only = matches!(
+                        outcome,
+                        Some(
+                            plenty_ui::lock::Outcome::Wrong(_) | plenty_ui::lock::Outcome::Wait(_)
+                        )
+                    );
+                    if !tries_only {
+                        extras::keep_folder_lock(&s, which, &lock);
+                    }
+                    if let Some(win) = w2.upgrade() {
+                        match outcome {
+                            Some(plenty_ui::lock::Outcome::Opened) => {
+                                let then = std::mem::take(&mut s.locking).then;
+                                extras::unlocked(&win, &mut s, phone3.as_ref(), &then);
+                            }
+                            Some(plenty_ui::lock::Outcome::On(said)) => {
+                                s.locking = extras::Locking::default();
+                                win.set_message(said.as_str().into());
+                            }
+                            Some(plenty_ui::lock::Outcome::Off) | None => {
+                                s.locking = extras::Locking::default()
+                            }
+                            _ => {}
+                        }
+                        if win.get_screen() == 1 {
+                            show_settings(&win, &s, phone3.as_ref());
+                        }
+                    }
+                    return;
+                }
                 {
                     let mut t = s.t();
                     t.state.lock = lock;
@@ -2001,7 +2233,14 @@ mod tests {
     /// Every word the app asks Plenty Core or Gallery for by name is there.
     #[test]
     fn every_word_asked_for_is_there() {
-        let sources = [include_str!("lib.rs"), include_str!("screens.rs")];
+        let sources = [
+            include_str!("lib.rs"),
+            include_str!("screens.rs"),
+            include_str!("editor.rs"),
+            include_str!("extras.rs"),
+            include_str!("doors.rs"),
+            include_str!("othersync.rs"),
+        ];
         let mut missing = Vec::new();
         for s in sources {
             for call in ["w(\"", "fill(\"", "word(\"", "count(\""] {

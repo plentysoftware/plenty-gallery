@@ -86,6 +86,90 @@
                 <data android:mimeType="video/*" />
             </intent-filter>
         </activity-alias>
+        <!-- Pick and Get content (0.20.4's MainActivity name): Photos and Albums in picking mode, then Use these, which
+             hands the photos back (waiting for Plenty Core's reply piece) -->
+        <activity-alias android:name="org.plentysoftware.gallery.activities.MainActivity" android:exported="true"
+            android:targetActivity="org.plentysoftware.shell.PlentyActivity">
+            <meta-data android:name="android.app.lib_name" android:value="plenty_gallery" />
+            <intent-filter>
+                <action android:name="android.intent.action.PICK" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+                <data android:mimeType="video/*" />
+                <data android:mimeType="vnd.android.cursor.dir/image" />
+                <data android:mimeType="vnd.android.cursor.dir/video" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.GET_CONTENT" />
+                <category android:name="android.intent.category.OPENABLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+                <data android:mimeType="video/*" />
+                <data android:mimeType="vnd.android.cursor.dir/image" />
+                <data android:mimeType="vnd.android.cursor.dir/video" />
+            </intent-filter>
+        </activity-alias>
+        <!-- Edit a photo (0.20.4's PlentyEditActivity name): the photo editor -->
+        <activity-alias android:name="org.plentysoftware.gallery.plenty.PlentyEditActivity" android:exported="true"
+            android:label="@string/pg_editor" android:targetActivity="org.plentysoftware.shell.PlentyActivity">
+            <meta-data android:name="android.app.lib_name" android:value="plenty_gallery" />
+            <intent-filter>
+                <action android:name="android.intent.action.EDIT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+        </activity-alias>
+        <!-- Crop (0.20.4's EditActivity name): the editor's Crop tab alone, never saving into Gallery's own files -->
+        <activity-alias android:name="org.plentysoftware.gallery.activities.EditActivity" android:exported="true"
+            android:label="@string/pg_editor" android:targetActivity="org.plentysoftware.shell.PlentyActivity">
+            <meta-data android:name="android.app.lib_name" android:value="plenty_gallery" />
+            <intent-filter>
+                <action android:name="com.android.camera.action.CROP" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="image/*" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.ALTERNATIVE" />
+                <category android:name="android.intent.category.SELECTED_ALTERNATIVE" />
+            </intent-filter>
+        </activity-alias>
+        <!-- Set as wallpaper and Attach data (0.20.4's SetWallpaperActivity name): Home screen, Lock screen or Both -->
+        <activity-alias android:name="org.plentysoftware.gallery.activities.SetWallpaperActivity" android:exported="true"
+            android:label="@string/wallpaper" android:targetActivity="org.plentysoftware.shell.PlentyActivity">
+            <meta-data android:name="android.app.lib_name" android:value="plenty_gallery" />
+            <intent-filter>
+                <action android:name="android.intent.action.ATTACH_DATA" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SET_WALLPAPER" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity-alias>
+        <!-- 0.20.4's album screen, kept by name: pinned folder shortcuts open the album (their "directory") -->
+        <activity-alias android:name="org.plentysoftware.gallery.activities.MediaActivity" android:exported="false"
+            android:targetActivity="org.plentysoftware.shell.PlentyActivity">
+            <meta-data android:name="android.app.lib_name" android:value="plenty_gallery" />
+        </activity-alias>
+        <!-- the folder widget (0.20.4's names, so placed widgets stay), drawn by plenty-shell's PlentyWidget -->
+        <receiver android:name="org.plentysoftware.gallery.helpers.MyWidgetProvider" android:exported="true"
+            android:label="@string/folder">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info" />
+        </receiver>
+        <activity android:name="org.plentysoftware.gallery.activities.WidgetConfigureActivity" android:exported="true"
+            android:excludeFromRecents="true" android:noHistory="true" android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" /></intent-filter>
+        </activity>
+        <!-- after a restart or an update (0.20.4's name): looks again for new photos, empties the bin's old ones -->
+        <receiver android:name="org.plentysoftware.gallery.receivers.BootCompletedReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
         <!-- Plenty Connect: the server's QR code holds a plentyconnect://join link -->
         <activity android:name="org.plentysoftware.connect.ConnectJoinActivity" android:exported="true"
             android:theme="@android:style/Theme.NoDisplay" android:excludeFromRecents="true" android:noHistory="true">

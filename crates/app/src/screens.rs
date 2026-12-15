@@ -702,6 +702,17 @@ pub(crate) fn show_viewer(win: &GalleryWindow, st: &mut Ui, phone: &dyn AppPhone
     win.set_v_black(black);
     win.set_v_bars(!hide_ui);
     win.set_v_zoom(1.0);
+    win.set_v_ox(0.0);
+    win.set_v_oy(0.0);
+    {
+        let t = st.t();
+        win.set_v_can_zoom(t.flag(gk::ALLOW_ZOOMING_IMAGES));
+        win.set_v_max_zoom(if t.flag(gk::ALLOW_ONE_TO_ONE_ZOOM) {
+            8.0
+        } else {
+            4.0
+        });
+    }
     win.set_v_fav(fav);
     win.set_v_video(m.video);
     win.set_v_many(st.g.viewer.len() > 1);
@@ -1203,8 +1214,14 @@ fn send_family(win: &GalleryWindow, st: &mut Ui, phone: &dyn AppPhone) {
             .filter_map(|i| st.g.people.get(*i).cloned())
             .collect()
     };
+    // people whose Gallery has no inbox key yet get the older share (0.20.4's PhotoShares)
+    let plain: Vec<String> = to
+        .iter()
+        .filter(|p| p.keys.is_empty())
+        .map(|p| p.id.clone())
+        .collect();
     let sealed: Vec<_> = to.into_iter().filter(|p| !p.keys.is_empty()).collect();
-    if sealed.is_empty() {
+    if sealed.is_empty() && plain.is_empty() {
         say(win, Some(w("pg_share_nobody")));
         return;
     }
@@ -1223,9 +1240,25 @@ fn send_family(win: &GalleryWindow, st: &mut Ui, phone: &dyn AppPhone) {
                 }
             });
         };
-        let results =
-            gallery_logic::connect::send(ph.as_ref(), &c, &paths, &sealed, strip, &progress);
-        let problems: Vec<String> = results.into_iter().filter_map(|(_, r)| r.err()).collect();
+        let mut problems: Vec<String> = Vec::new();
+        if !sealed.is_empty() {
+            let results =
+                gallery_logic::connect::send(ph.as_ref(), &c, &paths, &sealed, strip, &progress);
+            problems.extend(results.into_iter().filter_map(|(_, r)| r.err()));
+        }
+        if !plain.is_empty() {
+            let line = |i: usize, n: usize| {
+                progress(fill(
+                    "pg_sending_n",
+                    &[&(i + 1).min(n).to_string(), &n.to_string()],
+                ));
+            };
+            if let Err(e) =
+                gallery_logic::older::send(ph.as_ref(), &c, &paths, &plain, false, strip, &line)
+            {
+                problems.push(e);
+            }
+        }
         let _ = slint::invoke_from_event_loop(move || {
             if let Some(win) = weak.upgrade() {
                 if problems.is_empty() {
@@ -1436,10 +1469,16 @@ pub(crate) fn menu_picked(
             refresh_grid(win, st, phone);
         }
         ("main", "hidden_now") => {
+            if !st.g.for_now.hidden && crate::extras::locked(win, st, 1, "hidden_now") {
+                return;
+            }
             st.g.for_now.hidden = !st.g.for_now.hidden;
             refresh_grid(win, st, phone);
         }
         ("main", "excluded_now") => {
+            if !st.g.for_now.excluded && crate::extras::locked(win, st, 2, "excluded_now") {
+                return;
+            }
             st.g.for_now.excluded = !st.g.for_now.excluded;
             refresh_grid(win, st, phone);
         }
@@ -1480,8 +1519,16 @@ pub(crate) fn menu_picked(
             let _ = st.t().set(gk::DEFAULT_FOLDER, v);
         }
         ("album", "hidden_now") => {
+            if !st.g.for_now.hidden && crate::extras::locked(win, st, 1, "hidden_now") {
+                return;
+            }
             st.g.for_now.hidden = !st.g.for_now.hidden;
             refresh_grid(win, st, phone);
+        }
+        ("album", "slideshow") => crate::extras::ask_slideshow(win, st, false),
+        ("album", "shortcut") => {
+            let folder = st.g.album.clone();
+            crate::extras::shortcut(win, phone, &folder, true);
         }
         ("pick", other) | ("viewer", other) => {
             let paths = if what == "viewer" {
@@ -1603,8 +1650,38 @@ fn photo_action(
                 }
             }
         }
-        "slideshow" => say(win, Some(w("gn_coming_next"))),
-        "edit" | "resize" | "print" | "orientation" => say(win, Some(w("gn_coming_next"))),
+        "slideshow" => crate::extras::ask_slideshow(win, st, true),
+        "edit" => {
+            if let Some(p) = paths.first() {
+                if plenty_photo::kinds::is_video(p) {
+                    crate::editor::open_video(win, st, phone, p);
+                } else {
+                    crate::editor::open(win, st, phone, p);
+                }
+            }
+        }
+        "resize" => {
+            if let Some(p) = paths.first().filter(|p| !plenty_photo::kinds::is_video(p)) {
+                crate::extras::ask_resize(win, st, p);
+            }
+        }
+        "print" => {
+            if let Some(p) = paths.first().filter(|p| !plenty_photo::kinds::is_video(p)) {
+                crate::extras::print(win, phone, p);
+            }
+        }
+        "turn" => {
+            if let Some(p) = paths.first().filter(|p| !plenty_photo::kinds::is_video(p)) {
+                crate::extras::ask_turn(win, st, p);
+            }
+        }
+        "shortcut" => {
+            if let Some(p) = paths.first() {
+                crate::extras::shortcut(win, phone, p, false);
+            }
+        }
+        // Turning the screen needs the shell to hold the screen's turn (held, STATUS)
+        "orientation" => say(win, Some(w("gn_coming_next"))),
         _ => {}
     }
 }
@@ -1626,6 +1703,11 @@ impl Shown {
 
 /// A choice made.
 pub(crate) fn chose(win: &GalleryWindow, st: &mut Ui, phone: &dyn AppPhone, what: &str, v: &str) {
+    if crate::extras::chose(win, st, phone, what, v)
+        || crate::othersync::chose(win, st, phone, what, v)
+    {
+        return;
+    }
     match what {
         "across" => {
             if let Ok(n) = v.parse::<i64>() {
@@ -1731,6 +1813,9 @@ pub(crate) fn text_done(
     what: &str,
     text: &str,
 ) {
+    if crate::extras::text_done(win, st, phone, what, text) {
+        return;
+    }
     match what {
         "rename" => {
             let Some(p) = st.g.share.first().cloned() else {
@@ -2140,11 +2225,9 @@ pub(crate) fn wire(win: &GalleryWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn App
         menu(&win, &mut s, "pick", items);
     });
     on!(win, st, phone, on_for_app_pressed, || {
-        let s = take!(st);
+        let mut s = take!(st);
         let paths = picked_paths(&s);
-        if let Err(e) = phone.share_paths(&paths) {
-            say(&win, Some(e));
-        }
+        crate::doors::picked(&win, &mut s, phone.as_ref(), &paths);
     });
     on!(win, st, phone, on_more_tapped, || {
         let mut s = take!(st);
@@ -2159,6 +2242,7 @@ pub(crate) fn wire(win: &GalleryWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn App
                 ),
                 (w("gn_open_first"), "first".into(), false),
                 (w("gn_hidden_for_now"), "hidden_now".into(), false),
+                (w("gn_act_shortcut"), "shortcut".into(), false),
                 (w("gn_pick_all"), "pick_all".into(), false),
             ];
             menu(&win, &mut s, "album", items);
@@ -2272,7 +2356,7 @@ pub(crate) fn wire(win: &GalleryWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn App
                     action::EDIT => "edit",
                     action::SHARE => "share",
                     action::DELETE => "delete",
-                    action::ROTATE => "orientation",
+                    action::ROTATE => "turn",
                     action::DETAILS => "details",
                     action::ORIENTATION => "orientation",
                     action::SLIDESHOW => "slideshow",
@@ -2299,13 +2383,20 @@ pub(crate) fn wire(win: &GalleryWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn App
             (w("gn_act_hide"), "hide".into(), false),
             (w("gn_act_set_as"), "set_as".into(), false),
             (w("gn_open_with"), "open_with".into(), false),
+            (w("gn_act_shortcut"), "shortcut".into(), false),
+            (w("gn_act_print"), "print".into(), false),
+            (w("gn_act_resize"), "resize".into(), false),
             (w("gn_act_map"), "map".into(), false),
+            (w("gn_act_orientation"), "orientation".into(), false),
             (w("gn_fix_date"), "date".into(), false),
         ];
         menu(&win, &mut s, "viewer", items);
     });
     on!(win, st, phone, on_v_turn, || {
-        say(&win, Some(w("gn_coming_next")));
+        let mut s = take!(st);
+        if let Some(m) = current(&s).filter(|m| !m.video) {
+            crate::extras::ask_turn(&win, &mut s, &m.path);
+        }
     });
     on!(win, st, phone, on_v_details, || {
         let mut s = take!(st);
