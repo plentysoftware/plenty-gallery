@@ -153,6 +153,8 @@
     "gn_waiting_note": "These are waiting for Wi-Fi, or because Save them straight away is off (Settings › Sharing). Save puts them in Pictures › Shared with me, then takes them off your server.",
     "gn_waits_for_wifi": "They'll be saved when you're on Wi-Fi.",
     "gn_wallpaper_failed": "The wallpaper couldn't be set.",
+    "gn_perm_some_photos": "Some photos only",
+    "gn_perm_some_photos_why": "You chose which photos and videos Gallery can see, so it shows only those. Tap to choose more, or to allow all of them.",
     "gn_wallpaper_set": "Wallpaper set",
     "gn_yesterday": "Yesterday"
   }

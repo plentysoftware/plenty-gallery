@@ -39,6 +39,18 @@ pub fn day_of(ms: i64, tz: &TimeZone) -> Date {
         .unwrap_or_default()
 }
 
+/// The day in a photo's EXIF "taken" (year, month, day, hour, minute, second), as the camera's clock showed it; for
+/// Details when Android's index has no date taken.
+pub fn exif_day(taken: (i32, u32, u32, u32, u32, u32)) -> Option<Date> {
+    let (y, m, d, ..) = taken;
+    Date::new(
+        i16::try_from(y).ok()?,
+        i8::try_from(m).ok()?,
+        i8::try_from(d).ok()?,
+    )
+    .ok()
+}
+
 fn weekday_name(d: Date) -> &'static str {
     let i = usize::try_from(d.weekday().to_monday_zero_offset()).unwrap_or(0);
     DAYS.get(i).copied().unwrap_or("")
@@ -201,6 +213,13 @@ mod tests {
             .unwrap()
             .timestamp()
             .as_millisecond()
+    }
+
+    #[test]
+    fn an_exif_date_gives_its_day() {
+        assert_eq!(exif_day((2024, 7, 3, 9, 30, 0)), Some(date(2024, 7, 3)));
+        assert_eq!(exif_day((2024, 13, 3, 0, 0, 0)), None);
+        assert_eq!(exif_day((0, 0, 0, 0, 0, 0)), None);
     }
 
     #[test]

@@ -6,3 +6,5 @@
 - Slideshow, Turn, Resize, Print and shortcuts are all here, and you can pinch to change how many photos fit across.
 - Deleting goes straight to the recycle bin with Undo.
 - If your phone won't let Gallery change a photo another app made, it now says how to allow that instead of failing quietly.
+- When another app asks you to choose photos, the bar shows only how many you've chosen and Use these.
+- If you let Gallery see only some of your photos, Settings › Permissions now says so, and a tap lets you choose more or allow them all.

@@ -329,6 +329,13 @@ impl crate::AppPhone for Android<'static> {
     fn ask(&self, permission: &str) {
         let new = plenty_shell::phone::sdk(self.0) >= 33;
         let list: Vec<&str> = match permission {
+            // Android 14 and newer: asking again with the chosen-photos permission too brings back its choice
+            // (choose more photos, or allow all), so limited access can be changed from Permissions
+            "media" if plenty_shell::phone::sdk(self.0) >= 34 => vec![
+                plenty_shell::media::READ_IMAGES,
+                plenty_shell::media::READ_VIDEO,
+                plenty_shell::media::READ_PICKED,
+            ],
             "media" if new => vec![
                 plenty_shell::media::READ_IMAGES,
                 plenty_shell::media::READ_VIDEO,
@@ -345,6 +352,9 @@ impl crate::AppPhone for Android<'static> {
         let has = |p| plenty_shell::permission::has(self.0, p);
         gallery_logic::pages::Allowed {
             media: self.media_allowed(),
+            media_some: plenty_shell::phone::sdk(self.0) >= 34
+                && !has(plenty_shell::media::READ_IMAGES)
+                && has(plenty_shell::media::READ_PICKED),
             all_files: false,
             notifications: plenty_shell::notify::allowed(self.0),
             location: has(plenty_shell::media::MEDIA_LOCATION),
