@@ -92,7 +92,7 @@ component Grid inherits Rectangle {
     changed scroll => { root.scrolled(-root.scroll / 1px, root.height / 1px, root.width / 1px); }
     init => { root.scrolled(0, root.height / 1px, root.width / 1px); }
     ListView {
-        viewport-y <=> root.scroll;
+        content-y <=> root.scroll;
         for r[ri] in root.rows: VerticalLayout {
             padding-left: 2px;
             padding-right: 2px;
@@ -120,7 +120,7 @@ component Grid inherits Rectangle {
             }
             if r.kind == 2: Flickable {
                 height: 196px;
-                viewport-width: mem.preferred-width;
+                content-width: mem.preferred-width;
                 mem := HorizontalLayout {
                     padding: 8px;
                     spacing: 8px;
@@ -393,7 +393,7 @@ export component GalleryWindow inherits PlentyWindow {
     in property <string> w-note;
     in property <string> w-empty;
     in property <string> w-progress;
-    callback w-back();
+    callback wt-back();
     callback w-save-pressed(int);
     callback w-turn-down-pressed(int);
     callback bin-back();
@@ -836,7 +836,7 @@ export component GalleryWindow inherits PlentyWindow {
                             spacing: 12px;
                             if root.s-people.length > 0: Flickable {
                                 height: 100px;
-                                viewport-width: ppl.preferred-width;
+                                content-width: ppl.preferred-width;
                                 ppl := HorizontalLayout {
                                     spacing: 4px;
                                     for p[i] in root.s-people: Avatar { name: p.name; initials: p.initials; picked: p.picked; tapped => { root.s-person(i); } }
@@ -889,7 +889,7 @@ export component GalleryWindow inherits PlentyWindow {
     if root.screen == 13: Rectangle {
         background: PlentyTheme.page;
         VerticalLayout {
-            TopBar { title: root.wc-title; back: true; go-back => { root.w-back(); } }
+            TopBar { title: root.wc-title; back: true; go-back => { root.wt-back(); } }
             ScrollView {
                 vertical-stretch: 1;
                 VerticalLayout {
