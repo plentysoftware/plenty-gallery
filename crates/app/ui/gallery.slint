@@ -3,7 +3,7 @@
 // sub-screen; the viewer with app-colour bars (a tap hides both) and its buttons; Share and Waiting for you as their
 // own screens; first open; Settings, the recycle bin and the dialogs. Everything is made from plenty-ui pieces in
 // PlentyTheme's sizes and colours; icons are Plenty Core's or Gallery's own drawings (Designs/Icons).
-import { PlentyTheme, PlentyWindow, ColourPicker, LockScreen, FirstOpen, TextBox, SettingsList, SettingsSectionData, SettingsRowData, TopBar, BottomBar, Tab, Card, Dialog, Choice, Message, SettingsPage, IconButton, PlentyMenu, MenuItem, RecycleBin, BinItem, ScreenshotBlocked, Row, Button, SectionTitle, TimePicker, DatePicker, EmptyScreen, SendOnceDialog, JoinScreen, QrCode, SelectBar, BarAction, Switch } from "@plenty/plenty.slint";
+import { PlentyTheme, PlentyWindow, ColourPicker, LockScreen, FirstOpen, TextBox, SettingsList, SettingsSectionData, SettingsRowData, TopBar, BottomBar, Tab, Card, Dialog, Choice, Message, SettingsPage, IconButton, PlentyMenu, MenuItem, RecycleBin, BinItem, ScreenshotBlocked, Row, Button, SectionTitle, TimePicker, DatePicker, EmptyScreen, SendOnceDialog, JoinScreen, QrCode, SelectBar, BarAction, Switch, Chip, PlentySlider, SwitchRow, Stepper } from "@plenty/plenty.slint";
 import { ScrollView, ListView } from "std-widgets.slint";
 export { PlentyTheme, SettingsSectionData, SettingsRowData, BinItem, MenuItem, Tab }
 
@@ -23,6 +23,8 @@ export struct VButton { label: string, icon: image }
 export struct SPerson { name: string, initials: string, picked: bool }
 // A parcel waiting.
 export struct WCard { from: string, initials: string, line: string }
+
+export struct EFilter { name: string, thumb: image, has-thumb: bool }
 
 // One photo's square: tap opens it, hold starts picking (a hold is never also a tap).
 component PhotoCell inherits Rectangle {
@@ -89,6 +91,8 @@ component Grid inherits Rectangle {
     callback held(int, int);
     callback memory(int);
     callback scrolled(float, float, float);
+    // pinch to change the photos across (handover §6.2): out for fewer, in for more; the app snaps it
+    callback pinched(float);
     changed scroll => { root.scrolled(-root.scroll / 1px, root.height / 1px, root.width / 1px); }
     init => { root.scrolled(0, root.height / 1px, root.width / 1px); }
     ListView {
@@ -141,6 +145,12 @@ component Grid inherits Rectangle {
             }
             if r.kind == 3: Rectangle { height: root.bottom-pad; }
         }
+    }
+    ScaleRotateGestureHandler {
+        property <float> last: 1;
+        started => { self.last = 1; }
+        updated => { self.last = self.scale; }
+        ended => { root.pinched(self.last); }
     }
 }
 
@@ -232,12 +242,15 @@ export component GalleryWindow inherits PlentyWindow {
         else if (root.screen == 5) { root.bin-back(); }
         else if (root.screen == 7) { root.join-back(); }
         else if (root.screen == 10) { root.v-back(); }
+        else if (root.screen == 14) { root.e-back(); }
+        else if (root.screen == 15) { root.ve-back(); }
+        else if (root.screen == 16) { root.ss-stop(); }
         else { root.screen-back(); }
     }
     changed screen => { self.take-back-focus(); }
     changed tab => { self.take-back-focus(); }
     // 0 the tabs, 1 settings, 2 first open, 5 the bin, 7 joining, 8 use Plenty Connect?, 9 blocked for privacy,
-    // 10 the viewer, 11 an album, 12 share, 13 waiting for you
+    // 10 the viewer, 11 an album, 12 share, 13 waiting for you, 14 the photo editor, 15 the video editor, 16 slideshow
     in-out property <int> screen: 2;
     callback screen-back();
     // 0 none, 1 a choice, 5 confirm, 6 colour, 9 a QR code, 13 send once, 14 a password, 20 time, 21 date, 22 words
@@ -303,6 +316,7 @@ export component GalleryWindow inherits PlentyWindow {
     callback g-held(int, int);
     callback g-memory(int);
     callback g-scrolled(float, float, float);
+    callback g-pinched(float);
     callback thumbs-ready();
     callback picture-ready();
     callback people-ready();
@@ -351,8 +365,15 @@ export component GalleryWindow inherits PlentyWindow {
     in property <string> v-spoken;
     in property <bool> v-many;
     in-out property <float> v-zoom: 1;
+    in property <bool> v-can-zoom: true;
+    in property <float> v-max-zoom: 4;
+    in-out property <length> v-ox;
+    in-out property <length> v-oy;
+    property <float> v-start-zoom: 1;
     property <length> v-down-x;
     property <length> v-down-y;
+    property <length> v-last-x;
+    property <length> v-last-y;
     callback v-back();
     callback v-step(int);
     callback v-button(int);
@@ -363,6 +384,157 @@ export component GalleryWindow inherits PlentyWindow {
     callback v-live-pressed();
 
     // ---------------------------------------------------------------- share
+    // the photo editor
+    in property <string> e-title: "Edit";
+    in property <image> e-photo;
+    in property <image> e-original;
+    in property <bool> e-has-photo;
+    in property <float> e-ratio: 1;
+    in property <bool> e-comparing;
+    in property <bool> e-can-undo;
+    in property <bool> e-can-redo;
+    in property <[string]> e-tabs;
+    in property <int> e-tab: 1;
+    in property <float> e-cx: 0;
+    in property <float> e-cy: 0;
+    in property <float> e-cw: 1;
+    in property <float> e-ch: 1;
+    in property <float> e-angle;
+    in property <string> e-angle-text;
+    in property <[string]> e-shapes;
+    in property <int> e-shape;
+    in property <string> e-note;
+    in property <[string]> e-groups;
+    in property <int> e-group;
+    in property <[string]> e-sliders;
+    in property <int> e-slider;
+    in property <string> e-slider-label;
+    in property <bool> e-both-ways: true;
+    in property <float> e-value;
+    in property <string> e-value-text;
+    in property <[EFilter]> e-filters;
+    in property <int> e-filter;
+    in property <float> e-strength: 80;
+    in property <[string]> e-tools;
+    in property <int> e-tool;
+    in property <[color]> e-colours;
+    in property <[string]> e-colour-names;
+    in property <int> e-colour;
+    in property <float> e-size: 20;
+    in property <string> e-live-path;
+    in property <color> e-live-colour: #ff0000;
+    in property <float> e-live-width: 0.01;
+    in property <string> w-undo: "Undo";
+    in property <string> w-redo: "Redo";
+    in property <string> w-compare: "Hold to see the original";
+    in property <string> w-turn-left: "Turn left";
+    in property <string> w-turn-right: "Turn right";
+    in property <string> w-mirror: "Mirror";
+    in property <string> w-flip: "Flip upside down";
+    in property <string> w-start-again: "Start again";
+    in property <string> w-straighten: "Straighten";
+    in property <string> w-reset-light: "Reset light and colour";
+    in property <string> w-strength: "Strength";
+    in property <string> w-filters-hint;
+    in property <string> w-size: "Size";
+    in property <string> w-draw-hint;
+    in property <string> w-eraser-hint;
+    callback e-back();
+    callback e-undo();
+    callback e-redo();
+    callback e-compare(bool);
+    callback e-save();
+    callback e-tab-chosen(int);
+    callback e-touch(int, float, float);
+    callback e-turn(int);
+    callback e-mirror();
+    callback e-flip();
+    callback e-reset();
+    callback e-angle-moved(float);
+    callback e-angle-done(float);
+    callback e-shape-chosen(int);
+    callback e-group-chosen(int);
+    callback e-slider-chosen(int);
+    callback e-value-moved(float);
+    callback e-value-done(float);
+    callback e-reset-light();
+    callback e-filter-chosen(int);
+    callback e-strength-moved(float);
+    callback e-strength-done(float);
+    callback e-tool-chosen(int);
+    callback e-colour-chosen(int);
+    callback e-size-done(float);
+    // the video editor
+    in property <string> ve-title: "Edit video";
+    in property <image> ve-frame;
+    in property <bool> ve-has-frame;
+    in property <bool> ve-can-undo;
+    in property <[string]> ve-tabs;
+    in-out property <int> ve-tab;
+    in property <[image]> ve-strip;
+    in property <float> ve-start: 0;
+    in property <float> ve-end: 1;
+    in property <string> ve-start-text;
+    in property <string> ve-end-text;
+    in property <string> ve-times;
+    in property <string> ve-turned;
+    in property <bool> ve-has-sound: true;
+    in property <bool> ve-mute;
+    in property <float> ve-at;
+    in property <string> ve-at-text;
+    in property <string> w-trim-from: "From";
+    in property <string> w-trim-to: "To";
+    in property <string> w-trim-hint;
+    in property <string> w-v-turn-hint;
+    in property <string> w-keep-sound: "Keep the sound";
+    in property <string> w-mute: "Mute";
+    in property <string> w-mute-hint;
+    in property <string> w-no-sound;
+    in property <string> w-which-moment: "Which moment";
+    in property <string> w-save-frame: "Save this frame as a photo";
+    in property <string> w-frame-hint;
+    callback ve-back();
+    callback ve-undo();
+    callback ve-save();
+    callback ve-play();
+    callback ve-tab-chosen(int);
+    callback ve-touch(int, float);
+    callback ve-end-set(int, float);
+    callback ve-turn(int);
+    callback ve-mute-chosen(bool);
+    callback ve-at-set(float);
+    callback ve-save-frame();
+    // slideshow
+    in property <image> ss-photo;
+    in property <bool> ss-has-photo;
+    in property <string> ss-spoken;
+    in property <length> ss-offset;
+    in property <float> ss-opacity: 1;
+    in property <bool> ss-animate;
+    in property <int> ss-seconds: 5;
+    in property <bool> ss-running;
+    callback ss-next();
+    callback ss-stop();
+    // slideshow's choices (the shared dialog)
+    in property <string> w-slideshow: "Slideshow";
+    in property <string> w-start: "Start";
+    in property <string> w-interval: "Seconds each";
+    in property <string> w-include-videos: "Include videos";
+    in property <string> w-include-gifs: "Include GIFs";
+    in property <string> w-random: "Random order";
+    in property <string> w-backwards: "Move backwards";
+    in property <string> w-loop: "Loop slideshow";
+    in property <string> w-animation: "Animation";
+    in property <[string]> sso-animations;
+    in-out property <int> sso-seconds: 5;
+    in-out property <bool> sso-videos;
+    in-out property <bool> sso-gifs;
+    in-out property <bool> sso-random;
+    in-out property <bool> sso-backwards;
+    in-out property <bool> sso-loop;
+    in-out property <int> sso-anim: 1;
+    callback sso-start();
+
     in property <string> s-title;
     in property <string> s-size;
     in property <bool> s-joined;
@@ -653,6 +825,7 @@ export component GalleryWindow inherits PlentyWindow {
                 held(r, c) => { root.g-held(r, c); }
                 memory(i) => { root.g-memory(i); }
                 scrolled(y, h, wd) => { root.g-scrolled(y, h, wd); }
+                pinched(k) => { root.g-pinched(k); }
             }
             if (root.screen == 11 || root.tab != 1) && root.g-empty != "": Rectangle {
                 vertical-stretch: 1;
@@ -713,8 +886,8 @@ export component GalleryWindow inherits PlentyWindow {
                 source: root.v-photo;
                 width: parent.width * root.v-zoom;
                 height: parent.height * root.v-zoom;
-                x: (parent.width - self.width) / 2;
-                y: (parent.height - self.height) / 2;
+                x: (parent.width - self.width) / 2 + root.v-ox;
+                y: (parent.height - self.height) / 2 + root.v-oy;
                 image-fit: contain;
                 accessible-role: none;
             }
@@ -723,6 +896,8 @@ export component GalleryWindow inherits PlentyWindow {
                     if (e.kind == PointerEventKind.down) {
                         root.v-down-x = self.mouse-x;
                         root.v-down-y = self.mouse-y;
+                        root.v-last-x = self.mouse-x;
+                        root.v-last-y = self.mouse-y;
                     }
                     if (e.kind == PointerEventKind.up && root.v-zoom <= 1.01) {
                         if (self.mouse-x - root.v-down-x > 80px) { root.v-step(-1); }
@@ -730,8 +905,40 @@ export component GalleryWindow inherits PlentyWindow {
                         else if (self.mouse-y - root.v-down-y > 160px) { root.v-back(); }
                     }
                 }
+                // while zoomed in, a finger moves the photo about (never past its edges)
+                moved => {
+                    if (root.v-zoom > 1.01 && !vpinch.active) {
+                        root.v-ox = max(-self.width * (root.v-zoom - 1) / 2, min(self.width * (root.v-zoom - 1) / 2, root.v-ox + self.mouse-x - root.v-last-x));
+                        root.v-oy = max(-self.height * (root.v-zoom - 1) / 2, min(self.height * (root.v-zoom - 1) / 2, root.v-oy + self.mouse-y - root.v-last-y));
+                    }
+                    root.v-last-x = self.mouse-x;
+                    root.v-last-y = self.mouse-y;
+                }
                 clicked => { root.v-bars = !root.v-bars; }
-                double-clicked => { root.v-zoom = root.v-zoom > 1.01 ? 1 : 2.5; }
+                double-clicked => {
+                    if root.v-can-zoom {
+                        root.v-zoom = root.v-zoom > 1.01 ? 1 : min(2.5, root.v-max-zoom);
+                        root.v-ox = 0px;
+                        root.v-oy = 0px;
+                    }
+                }
+            }
+            // pinch to zoom (Settings › Viewing photos › Zooming), up to v-max-zoom
+            vpinch := ScaleRotateGestureHandler {
+                enabled: root.v-can-zoom && !root.v-video;
+                started => { root.v-start-zoom = root.v-zoom; }
+                updated => {
+                    root.v-zoom = max(1, min(root.v-max-zoom, root.v-start-zoom * self.scale));
+                    root.v-ox = max(-self.width * (root.v-zoom - 1) / 2, min(self.width * (root.v-zoom - 1) / 2, root.v-ox));
+                    root.v-oy = max(-self.height * (root.v-zoom - 1) / 2, min(self.height * (root.v-zoom - 1) / 2, root.v-oy));
+                }
+                ended => {
+                    if root.v-zoom <= 1.01 {
+                        root.v-zoom = 1;
+                        root.v-ox = 0px;
+                        root.v-oy = 0px;
+                    }
+                }
             }
             if root.v-video: Rectangle {
                 width: 72px;
@@ -814,6 +1021,441 @@ export component GalleryWindow inherits PlentyWindow {
             undo => { root.undo(); }
             gone => { root.message = ""; }
         }
+    }
+
+    // ---------------------------------------------------------------- the photo editor (handover §5.10)
+    if root.screen == 14: Rectangle {
+        background: #000000;
+        VerticalLayout {
+            TopBar {
+                title: root.e-title;
+                back: true;
+                go-back => { root.e-back(); }
+                if root.e-can-undo: IconButton { icon: @image-url("icons/gn-undo.svg"); label: root.w-undo; clicked => { root.e-undo(); } }
+                if root.e-can-redo: IconButton { icon: @image-url("icons/gn-redo.svg"); label: root.w-redo; clicked => { root.e-redo(); } }
+                // hold to see the original
+                Rectangle {
+                    width: PlentyTheme.touch;
+                    height: PlentyTheme.touch;
+                    accessible-role: button;
+                    accessible-label: root.w-compare;
+                    Image { source: @image-url("icons/gn-compare.svg"); colorize: PlentyTheme.on-bar; width: 24px; height: 24px; accessible-role: none; }
+                    TouchArea {
+                        pointer-event(e) => {
+                            if e.kind == PointerEventKind.down { root.e-compare(true); }
+                            if e.kind == PointerEventKind.up || e.kind == PointerEventKind.cancel { root.e-compare(false); }
+                        }
+                    }
+                }
+                Button { label: root.w-save; main: true; clicked => { root.e-save(); } }
+            }
+            // the photo, with the crop frame or what's being drawn over it
+            eview := Rectangle {
+                vertical-stretch: 1;
+                clip: true;
+                property <float> ratio: max(0.01, root.e-ratio);
+                property <length> iw: (self.width / max(1px, self.height) > self.ratio) ? self.height * self.ratio : self.width;
+                property <length> ih: (self.width / max(1px, self.height) > self.ratio) ? self.height : self.width / self.ratio;
+                property <length> ix: (self.width - self.iw) / 2;
+                property <length> iy: (self.height - self.ih) / 2;
+                if root.e-has-photo: Image {
+                    x: eview.ix;
+                    y: eview.iy;
+                    width: eview.iw;
+                    height: eview.ih;
+                    source: root.e-comparing ? root.e-original : root.e-photo;
+                    image-fit: fill;
+                    accessible-role: image;
+                    accessible-label: root.e-title;
+                }
+                if root.e-tab == 0 && !root.e-comparing: Rectangle {
+                    x: eview.ix;
+                    y: eview.iy;
+                    width: eview.iw;
+                    height: eview.ih;
+                    // the parts cut away, dimmed
+                    Rectangle { x: 0; y: 0; width: parent.width; height: parent.height * root.e-cy; background: #000000a0; }
+                    Rectangle { x: 0; y: parent.height * (root.e-cy + root.e-ch); width: parent.width; height: parent.height * (1 - root.e-cy - root.e-ch); background: #000000a0; }
+                    Rectangle { x: 0; y: parent.height * root.e-cy; width: parent.width * root.e-cx; height: parent.height * root.e-ch; background: #000000a0; }
+                    Rectangle { x: parent.width * (root.e-cx + root.e-cw); y: parent.height * root.e-cy; width: parent.width * (1 - root.e-cx - root.e-cw); height: parent.height * root.e-ch; background: #000000a0; }
+                    Rectangle {
+                        x: parent.width * root.e-cx;
+                        y: parent.height * root.e-cy;
+                        width: parent.width * root.e-cw;
+                        height: parent.height * root.e-ch;
+                        border-width: 2px;
+                        border-color: #ffffff;
+                        for k in [0, 1, 2, 3]: Rectangle {
+                            x: (k == 1 || k == 2) ? parent.width - 14px : -4px;
+                            y: k >= 2 ? parent.height - 14px : -4px;
+                            width: 18px;
+                            height: 18px;
+                            border-radius: 9px;
+                            background: #ffffff;
+                        }
+                    }
+                }
+                if root.e-tab == 3 && root.e-live-path != "": Path {
+                    x: eview.ix;
+                    y: eview.iy;
+                    width: eview.iw;
+                    height: eview.ih;
+                    viewbox-x: 0;
+                    viewbox-y: 0;
+                    viewbox-width: 1000;
+                    viewbox-height: 1000;
+                    fit: fill;
+                    commands: root.e-live-path;
+                    stroke: root.e-live-colour;
+                    stroke-width: root.e-live-width * min(eview.iw, eview.ih);
+                    fill: transparent;
+                }
+                if root.e-tab == 0 || root.e-tab == 3: TouchArea {
+                    pointer-event(e) => {
+                        if e.kind == PointerEventKind.down { root.e-touch(0, (self.mouse-x - eview.ix) / eview.iw, (self.mouse-y - eview.iy) / eview.ih); }
+                        if e.kind == PointerEventKind.up || e.kind == PointerEventKind.cancel { root.e-touch(2, (self.mouse-x - eview.ix) / eview.iw, (self.mouse-y - eview.iy) / eview.ih); }
+                    }
+                    moved => { root.e-touch(1, (self.mouse-x - eview.ix) / eview.iw, (self.mouse-y - eview.iy) / eview.ih); }
+                }
+            }
+            // the panel for the tab
+            Rectangle {
+                background: PlentyTheme.page;
+                VerticalLayout {
+                    padding: 12px;
+                    spacing: 8px;
+                    if root.e-tab == 0: VerticalLayout {
+                        spacing: 8px;
+                        HorizontalLayout {
+                            alignment: space-around;
+                            IconButton { icon: @image-url("icons/gn-turn-left.svg"); label: root.w-turn-left; tint: PlentyTheme.text; clicked => { root.e-turn(-1); } }
+                            IconButton { icon: @image-url("icons/gn-turn.svg"); label: root.w-turn-right; tint: PlentyTheme.text; clicked => { root.e-turn(1); } }
+                            IconButton { icon: @image-url("icons/gn-mirror.svg"); label: root.w-mirror; tint: PlentyTheme.text; clicked => { root.e-mirror(); } }
+                            IconButton { icon: @image-url("icons/gn-flip.svg"); label: root.w-flip; tint: PlentyTheme.text; clicked => { root.e-flip(); } }
+                            IconButton { icon: @image-url("icons/gn-undo.svg"); label: root.w-start-again; tint: PlentyTheme.text; clicked => { root.e-reset(); } }
+                        }
+                        PlentySlider {
+                            label: root.w-straighten;
+                            minimum: -45;
+                            maximum: 45;
+                            step: 0.5;
+                            value: root.e-angle;
+                            value-text: root.e-angle-text;
+                            moved(v) => { root.e-angle-moved(v); }
+                            released(v) => { root.e-angle-done(v); }
+                        }
+                        Text { text: root.w-straighten + " " + root.e-angle-text; color: PlentyTheme.quiet; font-size: 0.929rem; horizontal-alignment: center; accessible-role: none; }
+                        Flickable {
+                            height: PlentyTheme.touch;
+                            content-width: shapes.preferred-width;
+                            shapes := HorizontalLayout {
+                                spacing: 8px;
+                                for s[i] in root.e-shapes: Chip { label: s; chosen: i == root.e-shape; clicked => { root.e-shape-chosen(i); } }
+                            }
+                        }
+                        if root.e-note != "": Text { text: root.e-note; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; accessible-role: AccessibleRole.text; }
+                    }
+                    if root.e-tab == 1: VerticalLayout {
+                        spacing: 8px;
+                        Flickable {
+                            height: PlentyTheme.touch;
+                            content-width: groups.preferred-width;
+                            groups := HorizontalLayout {
+                                spacing: 8px;
+                                for g[i] in root.e-groups: Chip { label: g; chosen: i == root.e-group; clicked => { root.e-group-chosen(i); } }
+                            }
+                        }
+                        Flickable {
+                            height: PlentyTheme.touch;
+                            content-width: sliders.preferred-width;
+                            sliders := HorizontalLayout {
+                                spacing: 8px;
+                                for g[i] in root.e-sliders: Chip { label: g; chosen: i == root.e-slider; clicked => { root.e-slider-chosen(i); } }
+                            }
+                        }
+                        PlentySlider {
+                            label: root.e-slider-label;
+                            minimum: root.e-both-ways ? -100 : 0;
+                            maximum: 100;
+                            step: 1;
+                            value: root.e-value;
+                            value-text: root.e-value-text;
+                            moved(v) => { root.e-value-moved(v); }
+                            released(v) => { root.e-value-done(v); }
+                        }
+                        Text { text: root.e-slider-label + " " + root.e-value-text; color: PlentyTheme.quiet; font-size: 0.929rem; horizontal-alignment: center; accessible-role: none; }
+                        Button { label: root.w-reset-light; clicked => { root.e-reset-light(); } }
+                    }
+                    if root.e-tab == 2: VerticalLayout {
+                        spacing: 8px;
+                        Flickable {
+                            height: 112px;
+                            content-width: strip.preferred-width;
+                            strip := HorizontalLayout {
+                                spacing: 8px;
+                                for f[i] in root.e-filters: Rectangle {
+                                    width: 80px;
+                                    accessible-role: button;
+                                    accessible-label: f.name;
+                                    accessible-checkable: true;
+                                    accessible-checked: i == root.e-filter;
+                                    accessible-action-default => { root.e-filter-chosen(i); }
+                                    VerticalLayout {
+                                        spacing: 4px;
+                                        Rectangle {
+                                            height: 80px;
+                                            border-radius: 8px;
+                                            clip: true;
+                                            border-width: i == root.e-filter ? 3px : 0px;
+                                            border-color: PlentyTheme.accent;
+                                            background: PlentyTheme.card;
+                                            if f.has-thumb: Image { source: f.thumb; width: parent.width; height: parent.height; image-fit: cover; accessible-role: none; }
+                                        }
+                                        Text { text: f.name; color: PlentyTheme.text; font-size: 0.857rem; horizontal-alignment: center; overflow: elide; accessible-role: none; }
+                                    }
+                                    TouchArea { clicked => { root.e-filter-chosen(i); } }
+                                }
+                            }
+                        }
+                        if root.e-filter > 0: PlentySlider {
+                            label: root.w-strength;
+                            minimum: 0;
+                            maximum: 100;
+                            step: 1;
+                            value: root.e-strength;
+                            value-text: round(root.e-strength) + "%";
+                            moved(v) => { root.e-strength-moved(v); }
+                            released(v) => { root.e-strength-done(v); }
+                        }
+                        Text { text: root.w-filters-hint; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; accessible-role: AccessibleRole.text; }
+                    }
+                    if root.e-tab == 3: VerticalLayout {
+                        spacing: 8px;
+                        Flickable {
+                            height: PlentyTheme.touch;
+                            content-width: tools.preferred-width;
+                            tools := HorizontalLayout {
+                                spacing: 8px;
+                                for t[i] in root.e-tools: Chip { label: t; chosen: i == root.e-tool; clicked => { root.e-tool-chosen(i); } }
+                            }
+                        }
+                        if root.e-tool != 6 && root.e-tool != 7: HorizontalLayout {
+                            alignment: space-between;
+                            for c[i] in root.e-colours: Rectangle {
+                                width: 30px;
+                                height: 30px;
+                                border-radius: 15px;
+                                background: c;
+                                border-width: i == root.e-colour ? 3px : 1px;
+                                border-color: i == root.e-colour ? PlentyTheme.accent : PlentyTheme.quiet;
+                                accessible-role: button;
+                                accessible-label: root.e-colour-names[i];
+                                accessible-checkable: true;
+                                accessible-checked: i == root.e-colour;
+                                accessible-action-default => { root.e-colour-chosen(i); }
+                                TouchArea { clicked => { root.e-colour-chosen(i); } }
+                            }
+                        }
+                        PlentySlider {
+                            label: root.w-size;
+                            minimum: 0;
+                            maximum: 100;
+                            step: 1;
+                            value: root.e-size;
+                            value-text: round(root.e-size) + "%";
+                            released(v) => { root.e-size-done(v); }
+                        }
+                        Text { text: root.e-tool == 7 ? root.w-eraser-hint : root.w-draw-hint; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; accessible-role: AccessibleRole.text; }
+                    }
+                }
+            }
+            // the tabs, in the app colour
+            Rectangle {
+                background: PlentyTheme.bar;
+                HorizontalLayout {
+                    padding-top: 6px;
+                    padding-bottom: 6px + PlentyTheme.inset-bottom;
+                    for t[i] in root.e-tabs: Rectangle {
+                        horizontal-stretch: 1;
+                        min-height: PlentyTheme.touch;
+                        accessible-role: tab;
+                        accessible-label: t;
+                        accessible-checkable: true;
+                        accessible-checked: i == root.e-tab;
+                        accessible-action-default => { root.e-tab-chosen(i); }
+                        Text { text: t; color: PlentyTheme.on-bar; font-weight: i == root.e-tab ? 700 : 400; horizontal-alignment: center; vertical-alignment: center; accessible-role: none; }
+                        if i == root.e-tab: Rectangle { y: parent.height - 4px; height: 3px; width: 32px; x: (parent.width - 32px) / 2; background: PlentyTheme.on-bar; }
+                        TouchArea { clicked => { root.e-tab-chosen(i); } }
+                    }
+                }
+            }
+        }
+        if root.message != "": Message {
+            text: root.message;
+            can-undo: root.can-undo;
+            stays: root.long-messages ? 10s : 4s;
+            x: 12px;
+            width: parent.width - 24px;
+            y: parent.height - self.height - 110px - PlentyTheme.inset-bottom;
+            undo => { root.undo(); }
+            gone => { root.message = ""; }
+        }
+    }
+
+    // ---------------------------------------------------------------- the video editor (handover §5.11)
+    if root.screen == 15: Rectangle {
+        background: #000000;
+        VerticalLayout {
+            TopBar {
+                title: root.ve-title;
+                back: true;
+                go-back => { root.ve-back(); }
+                if root.ve-can-undo: IconButton { icon: @image-url("icons/gn-undo.svg"); label: root.w-undo; clicked => { root.ve-undo(); } }
+                Button { label: root.w-save; main: true; clicked => { root.ve-save(); } }
+            }
+            Rectangle {
+                vertical-stretch: 1;
+                if root.ve-has-frame: Image { source: root.ve-frame; width: parent.width; height: parent.height; image-fit: contain; accessible-role: image; accessible-label: root.ve-title; }
+                Rectangle {
+                    width: 64px;
+                    height: 64px;
+                    border-radius: 32px;
+                    background: #00000099;
+                    accessible-role: button;
+                    accessible-label: root.w-play;
+                    accessible-action-default => { root.ve-play(); }
+                    Image { source: @image-url("icons/gn-play.svg"); colorize: #ffffff; width: 32px; height: 32px; accessible-role: none; }
+                    TouchArea { clicked => { root.ve-play(); } }
+                }
+            }
+            Rectangle {
+                background: PlentyTheme.page;
+                VerticalLayout {
+                    padding: 12px;
+                    spacing: 8px;
+                    if root.ve-tab == 0: VerticalLayout {
+                        spacing: 8px;
+                        Text { text: root.ve-times; color: PlentyTheme.text; font-size: 1.071rem; font-weight: 700; horizontal-alignment: center; accessible-role: AccessibleRole.text; accessible-live-region: polite; }
+                        // the film strip, the kept part between its two handles
+                        vstrip := Rectangle {
+                            height: 64px;
+                            HorizontalLayout {
+                                for f in root.ve-strip: Image { source: f; horizontal-stretch: 1; image-fit: cover; accessible-role: none; }
+                            }
+                            Rectangle { x: 0; width: parent.width * root.ve-start; background: #000000b0; }
+                            Rectangle { x: parent.width * root.ve-end; width: parent.width * (1 - root.ve-end); background: #000000b0; }
+                            Rectangle {
+                                x: parent.width * root.ve-start;
+                                width: parent.width * (root.ve-end - root.ve-start);
+                                border-width: 3px;
+                                border-color: PlentyTheme.accent;
+                            }
+                            TouchArea {
+                                pointer-event(e) => {
+                                    if e.kind == PointerEventKind.down { root.ve-touch(0, self.mouse-x / max(1px, self.width)); }
+                                    if e.kind == PointerEventKind.up || e.kind == PointerEventKind.cancel { root.ve-touch(2, self.mouse-x / max(1px, self.width)); }
+                                }
+                                moved => { root.ve-touch(1, self.mouse-x / max(1px, self.width)); }
+                            }
+                        }
+                        // the same, for a screen reader: each end a slider
+                        HorizontalLayout {
+                            spacing: 8px;
+                            PlentySlider { label: root.w-trim-from; minimum: 0; maximum: 1; value: root.ve-start; value-text: root.ve-start-text; released(v) => { root.ve-end-set(0, v); } }
+                            PlentySlider { label: root.w-trim-to; minimum: 0; maximum: 1; value: root.ve-end; value-text: root.ve-end-text; released(v) => { root.ve-end-set(1, v); } }
+                        }
+                        Text { text: root.w-trim-hint; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; accessible-role: AccessibleRole.text; }
+                    }
+                    if root.ve-tab == 1: VerticalLayout {
+                        spacing: 8px;
+                        HorizontalLayout {
+                            alignment: center;
+                            spacing: 24px;
+                            IconButton { icon: @image-url("icons/gn-turn-left.svg"); label: root.w-turn-left; tint: PlentyTheme.text; clicked => { root.ve-turn(-1); } }
+                            IconButton { icon: @image-url("icons/gn-turn.svg"); label: root.w-turn-right; tint: PlentyTheme.text; clicked => { root.ve-turn(1); } }
+                        }
+                        Text { text: root.ve-turned; color: PlentyTheme.text; horizontal-alignment: center; accessible-role: AccessibleRole.text; accessible-live-region: polite; }
+                        Text { text: root.w-v-turn-hint; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; accessible-role: AccessibleRole.text; }
+                    }
+                    if root.ve-tab == 2: VerticalLayout {
+                        spacing: 8px;
+                        if root.ve-has-sound: HorizontalLayout {
+                            spacing: 8px;
+                            Chip { label: root.w-keep-sound; chosen: !root.ve-mute; clicked => { root.ve-mute-chosen(false); } }
+                            Chip { label: root.w-mute; chosen: root.ve-mute; clicked => { root.ve-mute-chosen(true); } }
+                        }
+                        Text { text: root.ve-has-sound ? root.w-mute-hint : root.w-no-sound; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; accessible-role: AccessibleRole.text; }
+                    }
+                    if root.ve-tab == 3: VerticalLayout {
+                        spacing: 8px;
+                        PlentySlider {
+                            label: root.w-which-moment;
+                            minimum: 0;
+                            maximum: 1;
+                            value: root.ve-at;
+                            value-text: root.ve-at-text;
+                            released(v) => { root.ve-at-set(v); }
+                        }
+                        Text { text: root.ve-at-text; color: PlentyTheme.text; horizontal-alignment: center; accessible-role: none; }
+                        Button { label: root.w-save-frame; main: true; clicked => { root.ve-save-frame(); } }
+                        Text { text: root.w-frame-hint; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; accessible-role: AccessibleRole.text; }
+                    }
+                }
+            }
+            Rectangle {
+                background: PlentyTheme.bar;
+                HorizontalLayout {
+                    padding-top: 6px;
+                    padding-bottom: 6px + PlentyTheme.inset-bottom;
+                    for t[i] in root.ve-tabs: Rectangle {
+                        horizontal-stretch: 1;
+                        min-height: PlentyTheme.touch;
+                        accessible-role: tab;
+                        accessible-label: t;
+                        accessible-checkable: true;
+                        accessible-checked: i == root.ve-tab;
+                        accessible-action-default => { root.ve-tab = i; root.ve-tab-chosen(i); }
+                        Text { text: t; color: PlentyTheme.on-bar; font-weight: i == root.ve-tab ? 700 : 400; horizontal-alignment: center; vertical-alignment: center; accessible-role: none; }
+                        if i == root.ve-tab: Rectangle { y: parent.height - 4px; height: 3px; width: 32px; x: (parent.width - 32px) / 2; background: PlentyTheme.on-bar; }
+                        TouchArea { clicked => { root.ve-tab = i; root.ve-tab-chosen(i); } }
+                    }
+                }
+            }
+        }
+        if root.message != "": Message {
+            text: root.message;
+            can-undo: root.can-undo;
+            stays: root.long-messages ? 10s : 4s;
+            x: 12px;
+            width: parent.width - 24px;
+            y: parent.height - self.height - 110px - PlentyTheme.inset-bottom;
+            undo => { root.undo(); }
+            gone => { root.message = ""; }
+        }
+    }
+
+    // ---------------------------------------------------------------- slideshow (handover §5.12): full screen, a tap stops it
+    if root.screen == 16: Rectangle {
+        background: #000000;
+        accessible-role: image;
+        accessible-label: root.ss-spoken;
+        if root.ss-has-photo: Image {
+            x: root.ss-offset;
+            width: parent.width;
+            height: parent.height;
+            source: root.ss-photo;
+            image-fit: contain;
+            opacity: root.ss-opacity;
+            animate x { duration: root.ss-animate ? 350ms : 0ms; easing: ease-out; }
+            animate opacity { duration: root.ss-animate ? 450ms : 0ms; }
+            accessible-role: none;
+        }
+        Timer {
+            interval: max(1, root.ss-seconds) * 1s;
+            running: root.ss-running;
+            triggered => { root.ss-next(); }
+        }
+        TouchArea { clicked => { root.ss-stop(); } }
     }
 
     // ---------------------------------------------------------------- share
@@ -1112,6 +1754,24 @@ export component GalleryWindow inherits PlentyWindow {
         main => { root.dialog = 0; }
     }
 
+    if root.dialog == 30: Dialog {
+        title: root.w-slideshow;
+        main-label: root.w-start;
+        cancel-label: root.w-cancel;
+        Stepper { label: root.w-interval; value: root.sso-seconds; stepped(d) => { root.sso-seconds = max(1, min(300, root.sso-seconds + d)); } }
+        SwitchRow { label: root.w-include-videos; on <=> root.sso-videos; }
+        SwitchRow { label: root.w-include-gifs; on <=> root.sso-gifs; }
+        SwitchRow { label: root.w-random; on <=> root.sso-random; }
+        SwitchRow { label: root.w-backwards; on <=> root.sso-backwards; }
+        SwitchRow { label: root.w-loop; on <=> root.sso-loop; }
+        Text { text: root.w-animation; color: PlentyTheme.text; font-size: 1.071rem; accessible-role: AccessibleRole.text; }
+        HorizontalLayout {
+            spacing: 8px;
+            for a[i] in root.sso-animations: Chip { label: a; chosen: i == root.sso-anim; clicked => { root.sso-anim = i; } }
+        }
+        main => { root.dialog = 0; root.sso-start(); }
+        cancel => { root.dialog = 0; }
+    }
     if root.dialog == 14: Dialog {
         title: root.pw-title;
         main-label: root.pw-main;

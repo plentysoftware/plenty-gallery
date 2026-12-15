@@ -188,6 +188,17 @@ impl Phone for Android<'_> {
             network,
         );
     }
+    fn widgets_changed(&self) {
+        let _ = plenty_shell::widget::refresh_all(self.0);
+    }
+    fn run_later(&self, job: &str, secs: i64) {
+        let _ = plenty_shell::background::schedule(
+            self.0,
+            job,
+            plenty_shell::background::When::Once(secs.max(0)),
+            false,
+        );
+    }
     fn every(&self, job: &str, minutes: i64) {
         if minutes > 0 {
             let _ = plenty_shell::background::schedule(
@@ -395,6 +406,133 @@ impl crate::AppPhone for Android<'static> {
     fn last_position(&self) -> i64 {
         plenty_shell::media::last_position(self.0)
     }
+    fn video_info(&self, path: &str) -> Option<plenty_shell::media::VideoInfo> {
+        plenty_shell::media::video_info(self.0, path)
+    }
+    fn frame(
+        &self,
+        path: &str,
+        ms: i64,
+        max_side: u32,
+        then: Box<dyn FnOnce(Option<crate::Decoded>) + Send>,
+    ) {
+        let p = self.0;
+        let path = path.to_string();
+        std::thread::spawn(move || {
+            let got = plenty_shell::media::frame(p, &path, ms, max_side)
+                .map(|pic| (pic.width, pic.height, pic.rgba));
+            then(got);
+        });
+    }
+    fn trim(
+        &self,
+        source: &str,
+        out: &str,
+        how: plenty_shell::media::Trim,
+        then: Box<dyn FnOnce(Result<(), String>) + Send>,
+    ) {
+        let p = self.0;
+        let (source, out) = (source.to_string(), out.to_string());
+        std::thread::spawn(move || then(plenty_shell::media::trim(p, &source, &out, &how)));
+    }
+    fn print_pdf(&self, pdf: &Path, title: &str) -> Result<(), String> {
+        if !plenty_shell::print::available(self.0) {
+            return Err(plenty_shell::print::NONE_HERE.into());
+        }
+        plenty_shell::print::print(self.0, pdf, title)
+    }
+    fn pin_shortcut(&self, id: &str, label: &str, place: &str) -> bool {
+        let s = plenty_shell::shortcut::Shortcut::new(id, label, place);
+        plenty_shell::shortcut::can_pin(self.0) && plenty_shell::shortcut::pin(self.0, &s)
+    }
+    fn widget_setup_done(&self) {
+        plenty_shell::widget::done_setting_up(self.0);
+    }
+    fn keep_screen_on(&self, on: bool) {
+        let _ = plenty_shell::screen::keep_on(self.0, on);
+    }
+    fn sync_keep(&self) -> Option<Arc<plenty_sync::phone::keep::Keep>> {
+        sync_keep(self.0)
+    }
+    fn other_sync(
+        &self,
+        listen_ms: i64,
+        manual: bool,
+        then: Box<dyn FnOnce(plenty_sync::phone::runner::Ran) + Send>,
+    ) {
+        let p = self.0;
+        std::thread::spawn(move || then(other_sync_here(p, listen_ms, manual)));
+    }
+    fn pair(
+        &self,
+        scanned: Option<String>,
+        show: Box<dyn Fn(String) + Send + Sync>,
+        check: Box<dyn Fn(String, String) -> bool + Send + Sync>,
+        stop: Arc<std::sync::atomic::AtomicBool>,
+        then: Box<dyn FnOnce(Result<String, plenty_sync::phone::runner::PairProblem>) + Send>,
+    ) {
+        use plenty_sync::phone::runner::{pair_scan, pair_show, PairProblem};
+        let p = self.0;
+        std::thread::spawn(move || {
+            let (Some(keep), Ok(wifi)) = (sync_keep(p), plenty_shell::nearby::Wifi::new(p)) else {
+                then(Err(PairProblem::NoWifi));
+                return;
+            };
+            let name = plenty_shell::phone::device_name(p);
+            let ask = |n: &str, c: &str| check(n.to_string(), c.to_string());
+            let r = match scanned {
+                Some(text) => pair_scan(&keep, gallery_logic::APP, &name, &wifi, &text, &ask, &now),
+                None => pair_show(
+                    &keep,
+                    gallery_logic::APP,
+                    &name,
+                    &wifi,
+                    &|l| show(l.to_string()),
+                    &ask,
+                    &stop,
+                    &now,
+                ),
+            };
+            then(r);
+        });
+    }
+    fn pair_offers(
+        &self,
+        mine: Vec<String>,
+        then: Box<dyn FnOnce(Vec<plenty_sync::family::PairOffer>) + Send>,
+    ) {
+        let p = self.0;
+        std::thread::spawn(move || then(plenty_shell::family::pair_offers(p, &mine)));
+    }
+    fn pair_used_by(&self, id: String, then: Box<dyn FnOnce(Vec<String>) + Send>) {
+        let p = self.0;
+        std::thread::spawn(move || then(plenty_shell::family::pair_used_by(p, &id)));
+    }
+    fn unpair_everywhere(&self, id: String) {
+        let p = self.0;
+        std::thread::spawn(move || plenty_shell::family::unpair_everywhere(p, &id));
+    }
+    fn stop_folder(&self) {
+        if let Some(keep) = sync_keep(self.0) {
+            let tree = keep.status().folder;
+            let folder = tree
+                .as_deref()
+                .map(|t| plenty_shell::files::TreeFolder::new(self.0, t));
+            plenty_sync::phone::runner::stop_folder(
+                &keep,
+                gallery_logic::APP,
+                folder
+                    .as_ref()
+                    .map(|f| f as &dyn plenty_sync::phone::folder::Folder),
+            );
+        }
+    }
+    fn has_backup_password(&self) -> bool {
+        plenty_shell::secret::has_backup_password(self.0)
+    }
+    fn pick_folder(&self, then: crate::GotText) {
+        let _ = plenty_shell::files::pick(self.0, &plenty_shell::files::Pick::Folder, then);
+    }
     fn wallpaper(&self, path: &str, which: i32) -> bool {
         let on = match which {
             1 => plenty_shell::media::Wallpaper::Home,
@@ -413,14 +551,147 @@ fn background_hook(job: &str, p: &ShellPhone) -> bool {
     let phone = Android(p);
     if job.starts_with(jobs::SYNC) {
         kept::round(&phone);
+    } else if job == jobs::OTHER {
+        other_sync_here(p, plenty_sync::phone::runner::BACKGROUND_MS, false);
+        if let Some(keep) = sync_keep(p) {
+            let k = kept::kept(&phone);
+            let minutes = kept::lock(&k).state.own.every();
+            gallery_logic::devices::schedule(&phone, &keep, minutes);
+        }
+        kept::refresh_ui();
+    } else if job == jobs::WIDGETS {
+        let _ = plenty_shell::widget::refresh_all(p);
     } else if job.starts_with(jobs::NEW_PHOTOS) {
         let k = kept::kept(&phone);
         let mut t = kept::lock(&k);
         gallery_logic::library::refresh(&mut t, &phone);
+        let _ = gallery_logic::act::tidy_bin(&mut t, &phone);
         drop(t);
+        let _ = plenty_shell::widget::refresh_all(p);
         kept::refresh_ui();
     }
     true
+}
+
+/// Other ways to sync's place (0.20.4's `<no-backup>/plenty_sync`), made once, 0.20.4's status taken over.
+fn sync_keep(p: &ShellPhone) -> Option<Arc<plenty_sync::phone::keep::Keep>> {
+    static KEEP: OnceLock<Arc<plenty_sync::phone::keep::Keep>> = OnceLock::new();
+    if let Some(k) = KEEP.get() {
+        return Some(k.clone());
+    }
+    let dir = p.no_backup()?.join("plenty_sync");
+    let sealer = plenty_shell::secret::KeystoreSealer::sync(p).ok()?;
+    let keep = plenty_sync::phone::keep::Keep::new(dir, Box::new(sealer));
+    if !keep.has_status() {
+        let xml = p
+            .files()
+            .and_then(|f| {
+                f.parent()
+                    .map(|d| d.join("shared_prefs/plenty_connect_othersync.xml"))
+            })
+            .and_then(|f| std::fs::read_to_string(f).ok());
+        let prefs: serde_json::Map<String, serde_json::Value> = xml
+            .and_then(|x| plenty_store::takeover::read_prefs(&x).ok())
+            .map(|m| m.iter().map(|(k, v)| (k.clone(), v.plain())).collect())
+            .unwrap_or_default();
+        keep.take_over(&prefs);
+    }
+    Some(KEEP.get_or_init(|| Arc::new(keep)).clone())
+}
+
+/// One sync with your other devices and the folder, here and now.
+fn other_sync_here(
+    p: &ShellPhone,
+    listen_ms: i64,
+    manual: bool,
+) -> plenty_sync::phone::runner::Ran {
+    let (Some(keep), Ok(wifi)) = (sync_keep(p), plenty_shell::nearby::Wifi::new(p)) else {
+        return plenty_sync::phone::runner::Ran::default();
+    };
+    let phone = Android(p);
+    let k = kept::kept(&phone);
+    let open = |tree: &str| -> Option<Box<dyn plenty_sync::phone::folder::Folder + '_>> {
+        Some(Box::new(plenty_shell::files::TreeFolder::new(p, tree)))
+    };
+    let password = || plenty_shell::secret::backup_password(p);
+    let name = plenty_shell::phone::device_name(p);
+    let ran = gallery_logic::devices::run(
+        &phone, &k, &keep, &wifi, &open, &password, &name, listen_ms, manual,
+    );
+    if ran.changed > 0 {
+        kept::refresh_ui();
+    }
+    ran
+}
+
+/// The folder widget (0.20.4's `MyWidgetProvider`, its rows in `gallery.db` taken over): the folder's newest photo,
+/// its name (Show the folder's name), in Widget style; a tap opens the album. Not set up yet: a tap picks the folder.
+fn widget_hook(
+    widget: i32,
+    _tap: Option<&str>,
+    p: &ShellPhone,
+) -> Option<plenty_shell::widget::WidgetView> {
+    use plenty_shell::widget::{Backdrop, WidgetView};
+    let phone = Android(p);
+    let k = kept::kept(&phone);
+    let (folder, show_name, style) = {
+        let t = kept::lock(&k);
+        (
+            t.widgets.get(&i64::from(widget)).cloned(),
+            t.flag(gallery::settings::SHOW_WIDGET_FOLDER_NAME),
+            t.state.shared.choices.widget_style,
+        )
+    };
+    let back = match style {
+        1 => Backdrop::Light,
+        2 => Backdrop::Dark,
+        _ => Backdrop::App(gallery_logic::BAR),
+    };
+    let v = WidgetView::new("widget").backdrop("widget_background", back);
+    let Some(folder) = folder else {
+        return Some(
+            v.text("widget_folder_name", &gallery_logic::w("folder_on_widget"))
+                .text_colour("widget_folder_name", back.text())
+                .open("widget_holder", &format!("widget_setup:{widget}")),
+        );
+    };
+    let name = folder.rsplit('/').next().unwrap_or(&folder).to_string();
+    let newest = phone
+        .media()
+        .into_iter()
+        .filter(|m| !m.video && m.folder() == folder)
+        .max_by_key(|m| if m.taken > 0 { m.taken } else { m.modified });
+    let mut v = v
+        .text("widget_folder_name", &name)
+        .text_colour("widget_folder_name", back.text())
+        .shown("widget_folder_name", show_name)
+        .spoken("widget_holder", &name)
+        .open(
+            "widget_holder",
+            &format!("{}{folder}", crate::extras::ALBUM_PLACE),
+        );
+    if let Some(m) = newest {
+        v = v.photo("widget_imageview", &m.path);
+    }
+    Some(v)
+}
+
+/// After a restart (0.20.4's `BootCompletedReceiver`, kept by name): look again for new photos, empty the bin of
+/// what's over 30 days, draw the widgets, and plan the next sync with your other devices.
+fn alarm_hook(event: &plenty_shell::alarm::Event, p: &ShellPhone) {
+    use plenty_shell::alarm::{Event, Reset};
+    if let Event::Reset {
+        why: Reset::Boot | Reset::Updated,
+    } = event
+    {
+        let phone = Android(p);
+        phone.run_job(jobs::NEW_PHOTOS, false);
+        if let Some(keep) = sync_keep(p) {
+            let k = kept::kept(&phone);
+            let minutes = kept::lock(&k).state.own.every();
+            gallery_logic::devices::schedule(&phone, &keep, minutes);
+        }
+    }
 }
 
 /// Gallery's family door: other Plenty apps here ask whether it's joined, ask it to sync, for a join code, to join
@@ -496,7 +767,26 @@ impl plenty_sync::family::Door for GalleryDoor<'_> {
 
 /// Where the screen's intent asks the app to open: a notice's place, a join link, Settings, a photo to view.
 fn opened_place(phone: &ShellPhone) -> Option<String> {
-    plenty_shell::widget::opened_at(phone, &[])
+    let action = plenty_shell::widget::opened_action(phone).unwrap_or_default();
+    match action.as_str() {
+        "android.intent.action.PICK" | "android.intent.action.GET_CONTENT" => {
+            return Some(crate::PICK_PLACE.to_string())
+        }
+        "android.intent.action.EDIT" => {
+            return viewed(phone).map(|p| format!("{}{p}", crate::doors::EDIT_PLACE))
+        }
+        "com.android.camera.action.CROP" => {
+            return viewed(phone).map(|p| format!("{}{p}", crate::doors::CROP_PLACE))
+        }
+        "android.intent.action.ATTACH_DATA" => {
+            return viewed(phone).map(|p| format!("{}{p}", crate::doors::WALLPAPER_PLACE))
+        }
+        // the home screen's Wallpapers: Photos, where Set as puts one on
+        "android.intent.action.SET_WALLPAPER" => return None,
+        _ => {}
+    }
+    // 0.20.4's pinned shortcuts and widgets carry "directory" (a folder) or "path" (a photo)
+    plenty_shell::widget::opened_at(phone, &["directory", "path"])
         .or_else(|| {
             plenty_shell::widget::opened_link(phone, "plentyconnect")
                 .map(|l| format!("{}{l}", crate::JOIN_PLACE))
@@ -571,4 +861,6 @@ plenty_shell::app_hooks! {
     background: background_hook,
     door: door_hook,
     notification: notification_hook,
+    widget: widget_hook,
+    alarm: alarm_hook,
 }

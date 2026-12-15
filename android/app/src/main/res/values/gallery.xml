@@ -4,5 +4,9 @@
     <string name="app_name">Plenty Gallery</string>
     <string name="app_home_name">Gallery</string>
     <string name="settings">Settings</string>
+    <string name="folder">Folder</string>
+    <string name="pg_editor">Edit</string>
+    <string name="wallpaper">Wallpaper</string>
+    <string name="folder_widget_info">A photo from a folder you pick. Tap it to open the folder.</string>
     <color name="gallery_icon_background">#FF2A2F36</color>
 </resources>

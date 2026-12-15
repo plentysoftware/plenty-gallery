@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The folder widget (0.20.4's layout and view ids, kept): the folder's newest photo and its name. Rust (the app's
+     widget hook) says what each view shows. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/widget_holder"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/widget_background" android:layout_width="match_parent"
+        android:layout_height="match_parent" android:background="@drawable/gallery_widget_bg"
+        android:importantForAccessibility="no" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical" android:padding="6dp">
+        <ImageView android:id="@+id/widget_imageview" android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="1" android:scaleType="centerCrop" android:importantForAccessibility="no" />
+        <TextView android:id="@+id/widget_folder_name" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:gravity="center" android:maxLines="1" android:ellipsize="end"
+            android:textSize="14sp" android:paddingTop="4dp" android:textColor="#FFFFFFFF" />
+    </LinearLayout>
+</FrameLayout>
