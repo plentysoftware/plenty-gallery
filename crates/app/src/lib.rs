@@ -91,7 +91,7 @@ pub struct Picked {
 pub type GotText = Box<dyn FnOnce(Option<String>) + Send>;
 
 /// A thumbnail handed back: (its path, JPEG bytes from the phone, or None).
-pub type GotThumb = Box<dyn Fn(String, Option<Vec<u8>>) + Send + Sync>;
+pub type GotThumb = Box<dyn Fn(String, Option<Vec<u8>>) + Send>;
 
 /// A picture decoded: (width, height, RGBA).
 pub type Decoded = (u32, u32, Vec<u8>);

@@ -2,38 +2,40 @@
 
 ## Version
 
-0.20.4 (beta), December 2026, on branch `p3-gallery-parcels` (not yet released). Shared code: plenty-apps 3c7eaa8.
+- **Released:** 0.20.4 (beta) on `main` (Kotlin, Fossify Gallery with the Plenty layer; holds the parcels work).
+- **Rust rewrite, 0.21.0 (beta), branch `rust`, part A (16 Dec):** engine (`crates/gallery`), logic (`crates/logic`), screens (`crates/app`), `android/`, Build and Release; Plenty Core on `gallery-core` (plenty-photo, `plenty_sync::parcels`, the shell's `media`). Outline: inbox `4-Apps/Gallery/20261216 Plenty Gallery Rust outline 1.0.0.md`.
 
-## What it does now
+## Where part A got to
 
-Fossify Gallery with the Plenty look: folders and albums, editor (photos and video), recycle bin, motion photos; photos and videos sent to family through Plenty Connect as sealed parcels; settings sync (never the photos).
+- Done: every setting with 0.20.4's keys; the takeover (Prefs, `gallery.db` favourites, dates, widgets, the bin with its days, the inbox key in place); Photos (by day, memories, Waiting for you card, search, chips), Albums (camera first, sort, the bin tile), Favourites, an album, picking with ✕, the viewer (app-colour bars, tap hides, swipe, double-tap zoom, buttons from Settings, Details, Live, videos in Android's player), the bin, Share (family sealed parcels, QR phone to phone, Another app, location taken out), Waiting for you (Save, Turn down), Shared with me in the background round, Receive photos, Your data, every Settings page (§7), first open.
+- **Next (part A, second pass, before part B):** the photo editor and video editor (the recipe and filters are in the engine, tested); slideshow; Turn; Resize; Print; pinch to change the grid; pinch zoom; the older family share (PhotoShares); Other ways to sync (albums and settings records are in the engine); the folder widget (`.helpers.MyWidgetProvider`) and pinned shortcuts; the doors that answer another app (Pick, Get content, Edit, Crop, Set as wallpaper: they need a Plenty Core "reply" piece); the boot job; the locks on hidden and left-out folders.
 
-## In 0.20.2
+## Decisions made for Declan
 
-- Sending to family seals the photos and videos on this phone (the same sealing as Plenty Files), streamed, up to 2 GB a send: one zip, sealed once, one parcel for each person. The server never sees the photos or their names.
-- Waiting parcels: a notice when someone sends photos, then **Waiting for you** (⋮ menu, or the notice) to Save or Turn down. Nothing downloads without a tap. Saved in Pictures › Plenty Gallery › sender; the parcel is taken off the server after saving.
-- Phones without the new Gallery (no inbox key on the server) get the older family share; the share screen says who.
-- Gallery's inbox key is its own (`app: "gallery"`), private half in the Android Keystore; never synced or exported.
+- 16 Dec: deleting goes straight to the bin with Undo (answer 36), not the handover's question; the first time explains the bin; with the bin off it asks once, in red.
+- 16 Dec: pictures are decoded and videos played by the phone through Plenty Core's shell (answer 48), not the NDK from Rust: the same decoders, no `unsafe` of ours. Videos use Android's own player and controls for now.
+- 16 Dec: videos sent to you go into Pictures › Shared with me with the photos (the handover's one folder), not Movies.
+- 16 Dec: Hide from screenshots starts on (answer 23); "device" in pairing and Transfer (answer 34).
+- 16 Dec: the location is taken out of JPEGs by blanking their GPS block in place (nothing else in the photo moves); PNG and WebP go as they are.
 
-## Held (waiting for Declan's go)
+## Held (suggested answers; the suggestion is built)
 
-- Nothing.
+- FFmpeg's fallback decoders: add after part B shows which test videos the Pixel can't play; until then "This video can't be played here".
+- HEIC and AVIF on Android 8 to 10 without a decoder: a plain tile, no C library.
+- A live photo's clip plays in the full-screen player when Live is tapped; playing it over the photo as it opens is part B's (Settings › Videos and live photos keeps the switch).
 
-## Known issues
+## Click-test first (part B)
 
-- None known. See the latest screens report for checker noise.
-- Sealing needs free room in the cache for one sealed copy of the send (checked first, with a plain message).
-- Big sends go only at home or over https (the shared client's rule for streams).
-
-## Click-test first
-
-- Send a big video (and a few photos) to another phone with the new Gallery: notice, Waiting for you, Save, then the photos are in Pictures › Plenty Gallery › your name.
-- Send to someone on 0.20.1: they still get the photos (older way), and the share screen names them.
-- Turn down a waiting parcel; check the server's waiting count drops.
-- Settings › Plenty Connect › leave and rejoin, then send again.
+- Open after 0.20.4: favourites, bin items with days left, left-out folders and settings are there; no first open.
+- Photos grid scrolls with thumbnails; open, swipe, Details, Live, a video.
+- Delete then Undo; the bin's Bring it back.
+- Send to family (sealed), and a parcel arriving with Save them straight away on and off.
 
 ## For the Plenty Connect chat
 
-- plenty-apps (optional): one shared copy of `Parcel`/`ParcelClient` and a Keystore secret store for Files and Gallery to use.
-- plenty-fdroid: Gallery's `apps.py` text ("sealed so your server can't see them"; "Waiting for you"; 2 GB) and a new share-screen screenshot; README regenerated from there.
-- plenty-connect: nothing needed.
+- Standard §9: Gallery has no Backups (Declan); §19.6: Gallery's new things in the rewrite release.
+- Privacy policy, `apps.py`, README and website: photos sent to you are saved straight into Pictures › Shared with me unless turned off; drop "keeping your look and settings"; "Sync with another device".
+
+## For the Plenty Core chat
+
+- Merge `gallery-core` (plenty-photo, `plenty_sync::parcels` for Gallery and Files, the shell's `media`). A "reply" piece (`setResult` with picked files) for Gallery's Pick and Get content doors.

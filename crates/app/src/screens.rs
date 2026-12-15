@@ -631,7 +631,8 @@ fn update_pick_bar(win: &GalleryWindow, st: &Ui) {
     let n = st.g.picked.len();
     win.set_picking(n > 0);
     win.set_pick_count(fill("gn_n_picked", &[&n.to_string()]).into());
-    let favs = &st.t().favourites;
+    let t = st.t();
+    let favs = &t.favourites;
     win.set_pick_all_fav(n > 0 && st.g.picked.iter().all(|p| favs.contains(p)));
     win.set_pick_albums(st.g.picking_albums);
 }
@@ -1243,10 +1244,12 @@ fn send_nearby(win: &GalleryWindow, st: &mut Ui, phone: &dyn AppPhone) {
         return;
     };
     let strip = win.get_s_strip_on();
-    let made = gallery_logic::connect::make_zip(phone, &st.g.share, strip);
-    let Ok((zip, _)) = made else {
-        say(win, made.err());
-        return;
+    let zip = match gallery_logic::connect::make_zip(phone, &st.g.share, strip) {
+        Ok((zip, _)) => zip,
+        Err(e) => {
+            say(win, Some(e));
+            return;
+        }
     };
     let bytes = std::fs::read(&zip).unwrap_or_default();
     let _ = std::fs::remove_file(&zip);
@@ -1985,7 +1988,7 @@ fn grid_index(st: &Ui, r: i32, c: i32) -> Option<usize> {
     row.get(usize::try_from(c).ok()?).copied()
 }
 
-fn album_at(st: &Ui, r: i32, c: i32) -> Option<usize> {
+fn album_at(r: i32, c: i32) -> Option<usize> {
     let i = usize::try_from(r).ok()? * 2 + usize::try_from(c).ok()?;
     Some(i)
 }
@@ -2065,7 +2068,7 @@ pub(crate) fn wire(win: &GalleryWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn App
     });
     on!(win, st, phone, on_a_tapped, |r, c| {
         let mut s = take!(st);
-        let Some(i) = album_at(&s, r, c) else { return };
+        let Some(i) = album_at(r, c) else { return };
         if let Some(a) = s.g.albums.get(i).cloned() {
             if s.g.picking_albums && !s.g.picked.is_empty() {
                 if !s.g.picked.remove(&a.path) {
@@ -2083,7 +2086,7 @@ pub(crate) fn wire(win: &GalleryWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn App
     });
     on!(win, st, phone, on_a_held, |r, c| {
         let mut s = take!(st);
-        let Some(i) = album_at(&s, r, c) else { return };
+        let Some(i) = album_at(r, c) else { return };
         if let Some(a) = s.g.albums.get(i).cloned() {
             s.g.picking_albums = true;
             s.g.picked.insert(a.path);
@@ -2378,7 +2381,7 @@ pub(crate) fn wire(win: &GalleryWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn App
         }
     });
     // waiting for you
-    on!(win, st, phone, on_w_back, || {
+    on!(win, st, phone, on_wt_back, || {
         let mut s = take!(st);
         go_back(&win, &mut s, phone.as_ref());
     });
@@ -2430,7 +2433,8 @@ pub(crate) fn wire(win: &GalleryWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn App
     });
     // the chip remembered
     if let Ok(mut s) = st.try_borrow_mut() {
-        s.g.chip = s.t().number(gk::CHIP);
+        let chip = s.t().number(gk::CHIP);
+        s.g.chip = chip;
         // the parcels for the Waiting for you card
         if crate::Ui::joined(phone.as_ref()) {
             fetch_parcels(win, &mut s, phone.as_ref());

@@ -81,7 +81,7 @@ fn make_channels(p: &ShellPhone) {
     );
 }
 
-fn is_sealed_at(at: (&str, &str, &str)) -> plenty_shell::secret::Sealed<'_> {
+fn is_sealed_at<'a>(at: (&'a str, &'a str, &'a str)) -> plenty_shell::secret::Sealed<'a> {
     plenty_shell::secret::Sealed {
         file: at.0,
         alias: at.1,
