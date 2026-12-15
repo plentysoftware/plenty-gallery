@@ -68,7 +68,7 @@ pub fn app() -> App {
         own: vec![make::section(
             Some("Gallery"),
             vec![
-                make::opens("Viewing photos", "gn-photos", VIEWING),
+                make::opens("Viewing photos", "gn-photos-tab", VIEWING),
                 make::opens("Videos and live photos", "gn-video", VIDEOS),
                 make::opens("Editing", "edit", EDITING),
                 make::opens("Sharing", "share", SHARING),
@@ -189,7 +189,7 @@ fn viewing(kp: &Kept) -> Page {
         .collect();
     viewing_rows.push(Row::Page {
         title: "Buttons under a photo".into(),
-        icon: "gn-photos",
+        icon: "gn-photos-tab",
         page: BUTTONS.into(),
         summary: Some(chosen.join(", ")),
     });
