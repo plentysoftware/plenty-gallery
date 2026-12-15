@@ -934,10 +934,10 @@ fn play_live(st: &mut Ui, phone: &dyn AppPhone, m: &Medium, quiet: bool) {
             let _ = std::fs::create_dir_all(&dir);
             let name = format!("{:x}.mp4", fxhash(&m.path, m.modified));
             let out = dir.join(name);
-            if std::fs::metadata(&out).map(|x| x.len()).ok() != Some(end - start) {
-                if copy_part(std::path::Path::new(&m.path), &out, start, end).is_err() {
-                    return;
-                }
+            if std::fs::metadata(&out).map(|x| x.len()).ok() != Some(end - start)
+                && copy_part(std::path::Path::new(&m.path), &out, start, end).is_err()
+            {
+                return;
             }
             out.to_string_lossy().to_string()
         }
