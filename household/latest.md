@@ -1,56 +1,124 @@
 # household: success
 
-- commit: 695c33da156747c6570d29b12af5a06bb201243e
+- commit: 4670cfb7707a310a903452294ede12bc8334c404
 - ref: main
-- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/49176107718
-- time: 2026-12-14T00:46:50Z
+- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/49668018754
+- time: 2026-12-15T23:23:11Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-gallery/plenty-gallery/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:57:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-gallery/plenty-gallery/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ConnectPage.kt:221:37 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-gallery/plenty-gallery/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsFile.kt:247:25 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
-w: file:///home/runner/work/plenty-gallery/plenty-gallery/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:489:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-gallery/plenty-gallery/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:574:13 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-gallery/plenty-gallery/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/share/PlentyEverything.kt:590:26 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-gallery/plenty-gallery/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/share/PlentyTransferActivity.kt:333:52 Condition is always 'true'.
-w: file:///home/runner/work/plenty-gallery/plenty-gallery/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/sync/SyncCore.kt:284:33 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Pair<String, FileRef>'.
-w: file:///home/runner/work/plenty-gallery/plenty-gallery/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/theme/PlentyRegion.kt:84:45 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-gallery/plenty-gallery/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/ui/PlentyUi.kt:436:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-gallery/plenty-gallery/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:155:16 'var statusBarColor: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-gallery/plenty-gallery/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:156:16 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-gallery/plenty-gallery/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:344:20 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-gallery/plenty-gallery/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:366:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-gallery/plenty-gallery/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:426:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+    Finished `release` profile [optimized] target(s) in 4m 17s
+     Copying libraries to /home/runner/work/plenty-gallery/plenty-gallery/crates/app/jniLibs
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :shell:preBuild UP-TO-DATE
+> Task :shell:preDebugBuild UP-TO-DATE
+> Task :shell:processDebugNavigationResources
+> Task :app:processDebugNavigationResources
+> Task :shell:generateDebugResources
+> Task :shell:packageDebugResources
+> Task :app:javaPreCompileDebug
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :shell:javaPreCompileDebug
+> Task :app:parseDebugLocalResources
+> Task :shell:generateDebugAssets UP-TO-DATE
+> Task :shell:parseDebugLocalResources
+> Task :shell:mergeDebugAssets
+> Task :app:generateDebugRFile
+> Task :shell:generateDebugRFile
+> Task :app:mergeDebugAssets
+> Task :shell:compileDebugKotlin NO-SOURCE
 
-> Task :plenty-apps:commons:compileDebugJavaWithJavac
-> Task :plenty-apps:commons:compressDebugJavaRes
-> Task :plenty-apps:commons:bundleLibCompileToJarDebug
-> Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
+> Task :shell:compileDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
 
-> Task :app:compileFossDebugKotlin
-w: file:///home/runner/work/plenty-gallery/plenty-gallery/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:114:19 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
-w: file:///home/runner/work/plenty-gallery/plenty-gallery/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:116:112 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
-w: file:///home/runner/work/plenty-gallery/plenty-gallery/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:124:51 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
-w: file:///home/runner/work/plenty-gallery/plenty-gallery/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:127:53 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
-w: file:///home/runner/work/plenty-gallery/plenty-gallery/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/JoinQr.kt:167:18 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-gallery/plenty-gallery/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/SignInActivity.kt:35:50 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
+> Task :app:compressDebugAssets
+> Task :shell:bundleLibCompileToJarDebug
+> Task :app:generateDebugGlobalSynthetics
+> Task :app:compileDebugKotlin NO-SOURCE
+> Task :app:compileDebugJavaWithJavac
+> Task :app:compressDebugJavaRes NO-SOURCE
+> Task :shell:compressDebugJavaRes NO-SOURCE
+> Task :app:mergeDebugJavaResource
+> Task :app:desugarDebugFileDependencies
+> Task :app:checkDebugDuplicateClasses
+> Task :shell:writeDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :shell:bundleLibRuntimeToDirDebug
+> Task :app:checkDebugAarMetadata
+> Task :app:compileDebugNavigationResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :shell:extractDeepLinksDebug
 
-> Task :app:compileFossDebugJavaWithJavac
-> Task :app:compressFossDebugJavaRes
-> Task :app:mergeFossDebugJavaResource
-> Task :app:dexBuilderFossDebug
-> Task :app:mergeProjectDexFossDebug
-> Task :app:mergeLibDexFossDebug
-> Task :app:packageFossDebug
-> Task :app:createFossDebugApkListingFileRedirect
-> Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797207735154.json
+> Task :shell:processDebugManifest
+/home/runner/work/plenty-gallery/plenty-gallery/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:79:9-80:96 Warning:
+	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:79 to replace other declarations but no other declaration present
 
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-gallery/plenty-gallery/.household/plenty-connect/android/build/reports/problems/problems-report.html
+> Task :app:mergeDebugResources
+
+> Task :app:processDebugMainManifest
+/home/runner/work/plenty-gallery/plenty-gallery/android/app/src/main/AndroidManifest.xml:30:37-70 Warning:
+	android:extractNativeLibs should not be specified in this source AndroidManifest.xml file. See https://d.android.com/guide/topics/manifest/application-element#extractNativeLibs for more information.
+The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
+/home/runner/work/plenty-gallery/plenty-gallery/android/app/src/debug/AndroidManifest.xml Warning:
+	uses-permission#android.permission.USE_FINGERPRINT was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
+/home/runner/work/plenty-gallery/plenty-gallery/android/app/src/debug/AndroidManifest.xml Warning:
+	uses-permission#android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
+
+> Task :app:mergeLibDexDebug
+> Task :app:processDebugManifest
+> Task :shell:mapDebugSourceSetPaths
+> Task :app:processDebugManifestForPackage
+> Task :shell:compileDebugLibraryResources
+> Task :app:mergeDebugJniLibFolders
+> Task :shell:mergeDebugJniLibFolders
+> Task :shell:mergeDebugNativeLibs NO-SOURCE
+> Task :shell:copyDebugJniLibsProjectOnly
+> Task :app:mergeExtDexDebug
+> Task :app:processDebugResources
+> Task :app:validateSigningDebug
+> Task :app:dexBuilderDebug
+> Task :app:mergeProjectDexDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :shell:checkDebugAarMetadata
+> Task :shell:stripDebugDebugSymbols NO-SOURCE
+> Task :shell:copyDebugJniLibsProjectAndLocalJars
+> Task :app:mergeDebugNativeLibs
+> Task :shell:extractDebugAnnotations
+> Task :shell:extractDeepLinksForAarDebug
+> Task :shell:mergeDebugGeneratedProguardFiles
+> Task :shell:mergeDebugConsumerProguardFiles
+> Task :shell:prepareDebugArtProfile
+> Task :shell:prepareLintJarForPublish
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libplenty_gallery.so. Run with --info option to learn more.
+
+> Task :shell:mergeDebugJavaResource
+> Task :shell:syncDebugLibJars
+> Task :shell:bundleDebugAar
+> Task :shell:assembleDebug
+
+> Task :app:packageDebug
+There are no .so files available to package in the APK for armeabi-v7a.
+There are no .so files available to package in the APK for arm64-v8a.
+
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797375557041.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/plenty-gallery/plenty-gallery/android/build/reports/problems/problems-report.html
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 
@@ -58,76 +126,8 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 32s
-62 actionable tasks: 62 executed
+BUILD SUCCESSFUL in 1m 15s
+63 actionable tasks: 63 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-Screen: normal, 1080x2400, text 1x (set up by the workflow)
-
-## Plenty Connect app first
-
-- the Plenty Connect app joined the test household
-
-## light
-
-- Settings > Plenty Connect: opened a new screen
-- Settings > Plenty Connect > Sync now: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a dialog
-- Settings > Plenty Connect > About Sync in the background: opened a dialog
-- Settings > Plenty Connect > About Encrypted link: opened a dialog
-- Settings > Plenty Connect > Sync now, Synced: synced (the row may already read Synced)
-- Settings > Plenty Connect > Photos you send to your family (nothing is backed up): changed something on the page
-- Settings > Other ways to sync: opened a new screen
-- Settings > Other ways to sync > Sync with your other phone, Off: opened a new screen
-- Settings > Other ways to sync > Sync with your other phone, Off > Pair a phone: opened a new screen
-- Settings > Other ways to sync > Sync with your other phone, Off > About Pair a phone: opened a dialog
-- Settings > Other ways to sync > About Sync with your other phone: opened a dialog
-- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen
-- Settings > Other ways to sync > Sync through a folder, Off > Choose folder, None: opened another app (com.google.android.documentsui)
-- Settings > Other ways to sync > Sync through a folder, Off > About Choose folder: opened a dialog
-- Settings > Other ways to sync > Sync through a folder, Off > Lock the sync files, With the backup password: opened a dialog
-- Settings > Other ways to sync > Sync through a folder, Off > About Lock the sync files: opened a dialog
-- Settings > Other ways to sync > About Sync through a folder: opened a dialog
-- Settings > Your data: opened a new screen
-- Settings > Your data > Choose what to export: opened a dialog
-- Settings > Your data > About Choose what to export: opened a dialog
-- Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
-- Settings > Your data > About Choose what to import: opened a dialog
-- Settings > Your data > Move to a new phone: opened a new screen
-- Settings > Your data > Move to a new phone > Save to a folder: opened a dialog
-- Settings > Your data > Move to a new phone > About Save to a folder: opened a dialog
-- Settings > Your data > Move to a new phone > Share: opened a dialog
-- Settings > Your data > Move to a new phone > About Share: opened a dialog
-- Settings > Your data > Move to a new phone > Send to a phone nearby: opened a dialog
-- Settings > Your data > Move to a new phone > About Send to a phone nearby: opened a dialog
-- Settings > Your data > Move to a new phone > From a file: opened another app (com.google.android.documentsui)
-- Settings > Your data > Move to a new phone > About From a file: opened a dialog
-- Settings > Your data > Move to a new phone > Scan another phone's code: opened a dialog
-- Settings > Your data > Move to a new phone > About Scan another phone's code: opened a dialog
-- Settings > Your data > About Move to a new phone: opened a dialog
-- Settings > Your data > What's stored: opened a dialog
-- Settings > Your data > About What's stored: opened a dialog
-- Settings > Recycle bin: opened a new screen
-- Settings > Recycle bin > More: opened a new screen
-- Settings > Recycle bin > More > Turn off the recycle bin. Deleting is then for good straight away: opened a dialog
-- Settings > Recycle bin > More > Viewing photos: opened a new screen
-- Settings > Recycle bin > More > Videos and live photos: opened a new screen
-- Settings > Recycle bin > More > Editing: opened a new screen
-- Settings > Recycle bin > More > Folders and albums: opened a new screen
-- Settings > Recycle bin > More > Hidden folders: opened a new screen
-- Settings > Recycle bin > More > Notifications: opened a new screen
-- Settings > Recycle bin > More > Permissions: opened a new screen
-- Settings > Recycle bin > More > Make it yours: opened a new screen
-- Settings > Recycle bin > More > Accessibility: opened a new screen
-- Settings > Recycle bin > More > Language and region: opened a new screen
-- Settings > Recycle bin > More > Format: opened a new screen
-- Settings > Recycle bin > More > Privacy and security: opened a new screen
-- Settings > Recycle bin > More > Help: opened a new screen
-- Settings > Recycle bin > More > About: opened a new screen
-
-## Scenarios (checked on the server)
-
-- first install, after the Plenty Connect app: {"devices": [["s1:yuj_8WS_KiTmo48S9ca6uyath_WzCmCKTwFumUvz2VojIeQKZt1SdNHBX4VxYYK3C_LUmjLv", "dev_72dCD7dJ.", "on", null]], "records": {}}
-- uninstalled and installed again: {"devices": [["s1:yuj_8WS_KiTmo48S9ca6uyath_WzCmCKTwFumUvz2VojIeQKZt1SdNHBX4VxYYK3C_LUmjLv", "dev_72dCD7dJ.", "removed", "dev_rhnEViHz6LJ4"], ["s1:yuj_8WS_KiTmo48S9ca6uyath_WzCmCKTwFumUvz2VojIeQKZt1SdNHBX4VxYYK3C_LUmjLv", "dev_rhnEViHz.", "on", null]], "records": {}}
-- left and joined again: {"devices": [["s1:yuj_8WS_KiTmo48S9ca6uyath_WzCmCKTwFumUvz2VojIeQKZt1SdNHBX4VxYYK3C_LUmjLv", "dev_72dCD7dJ.", "removed", "dev_rhnEViHz6LJ4"], ["s1:yuj_8WS_KiTmo48S9ca6uyath_WzCmCKTwFumUvz2VojIeQKZt1SdNHBX4VxYYK3C_LUmjLv", "dev_rhnEViHz.", "on", null]], "records": {}}
-0 problems
+83 screenshots, 0 problems: out/report.md
 ```

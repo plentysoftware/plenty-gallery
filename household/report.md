@@ -1,357 +1,192 @@
-# Household check: org.plentysoftware.gallery.debug
+# Screens check: org.plentysoftware.gallery.debug
 
 ## Problems
 
-None found.
-Screen: normal, 1080x2400, text 1x (set up by the workflow)
-
-
-## Plenty Connect app first
-
-
-![Plenty Connect app: joined](shots/001-plenty-connect-app-joined.png)  
-Plenty Connect app: joined
-
-- the Plenty Connect app joined the test household
-
-
-## light
-
-
-![light: first open 1](shots/002-light-first-open-1.png)  
-light: first open 1
-
-![light: first open 2](shots/003-light-first-open-2.png)  
-light: first open 2
-
-![light: first open 3](shots/004-light-first-open-3.png)  
-light: first open 3
-
-![light: main screen](shots/005-light-main-screen.png)  
-light: main screen
-
-![light: tab Photos, tab 1 of 3](shots/006-light-tab-photos-tab-1-of-3.png)  
-light: tab Photos, tab 1 of 3
-
-![light: tab Albums, tab 2 of 3](shots/007-light-tab-albums-tab-2-of-3.png)  
-light: tab Albums, tab 2 of 3
-
-![light: tab Favourites, tab 3 of 3](shots/008-light-tab-favourites-tab-3-of-3.png)  
-light: tab Favourites, tab 3 of 3
-
-![light: top bar More](shots/009-light-top-bar-more.png)  
-light: top bar More
-
-![light: settings](shots/010-light-settings.png)  
-light: settings
-
-![Settings > Plenty Connect](shots/011-settings-plenty-connect.png)  
-Settings > Plenty Connect
-
-- Settings > Plenty Connect: opened a new screen
-
-- Settings > Plenty Connect > Sync now: changed something on the page
-
-![Settings > Plenty Connect > Sync now (changed)](shots/012-settings-plenty-connect-sync-now-changed.png)  
-Settings > Plenty Connect > Sync now (changed)
-
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes](shots/013-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes
-
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a dialog
-
-![Settings > Plenty Connect > About Sync in the background](shots/014-settings-plenty-connect-about-sync-in-the-background.png)  
-Settings > Plenty Connect > About Sync in the background
-
-- Settings > Plenty Connect > About Sync in the background: opened a dialog
-
-![Settings > Plenty Connect > About Encrypted link](shots/015-settings-plenty-connect-about-encrypted-link.png)  
-Settings > Plenty Connect > About Encrypted link
-
-- Settings > Plenty Connect > About Encrypted link: opened a dialog
-
-- Settings > Plenty Connect > Sync now, Synced: synced (the row may already read Synced)
-
-- Settings > Plenty Connect > Photos you send to your family (nothing is backed up): changed something on the page
-
-![Settings > Plenty Connect > Photos you send to your family (nothing is backed up) (changed)](shots/016-settings-plenty-connect-photos-you-send-to-your-family-nothi.png)  
-Settings > Plenty Connect > Photos you send to your family (nothing is backed up) (changed)
-
-![Settings > Other ways to sync](shots/017-settings-other-ways-to-sync.png)  
-Settings > Other ways to sync
-
-- Settings > Other ways to sync: opened a new screen
-
-![Settings > Other ways to sync > Sync with your other phone, Off](shots/018-settings-other-ways-to-sync-sync-with-your-other-phone-off.png)  
-Settings > Other ways to sync > Sync with your other phone, Off
-
-- Settings > Other ways to sync > Sync with your other phone, Off: opened a new screen
-
-![Settings > Other ways to sync > Sync with your other phone, Off > Pair a phone](shots/019-settings-other-ways-to-sync-sync-with-your-other-phone-off-p.png)  
-Settings > Other ways to sync > Sync with your other phone, Off > Pair a phone
-
-- Settings > Other ways to sync > Sync with your other phone, Off > Pair a phone: opened a new screen
-
-![Settings > Other ways to sync > Sync with your other phone, Off > About Pair a phone](shots/020-settings-other-ways-to-sync-sync-with-your-other-phone-off-a.png)  
-Settings > Other ways to sync > Sync with your other phone, Off > About Pair a phone
-
-- Settings > Other ways to sync > Sync with your other phone, Off > About Pair a phone: opened a dialog
-
-![Settings > Other ways to sync > About Sync with your other phone](shots/021-settings-other-ways-to-sync-about-sync-with-your-other-phone.png)  
-Settings > Other ways to sync > About Sync with your other phone
-
-- Settings > Other ways to sync > About Sync with your other phone: opened a dialog
-
-![Settings > Other ways to sync > Sync through a folder, Off](shots/022-settings-other-ways-to-sync-sync-through-a-folder-off.png)  
-Settings > Other ways to sync > Sync through a folder, Off
-
-- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen
-
-- Settings > Other ways to sync > Sync through a folder, Off > Choose folder, None: opened another app (com.google.android.documentsui)
-
-![Settings > Other ways to sync > Sync through a folder, Off > About Choose folder](shots/023-settings-other-ways-to-sync-sync-through-a-folder-off-about-.png)  
-Settings > Other ways to sync > Sync through a folder, Off > About Choose folder
-
-- Settings > Other ways to sync > Sync through a folder, Off > About Choose folder: opened a dialog
-
-![Settings > Other ways to sync > Sync through a folder, Off > Lock the sync files, With the backup password](shots/024-settings-other-ways-to-sync-sync-through-a-folder-off-lock-t.png)  
-Settings > Other ways to sync > Sync through a folder, Off > Lock the sync files, With the backup password
-
-- Settings > Other ways to sync > Sync through a folder, Off > Lock the sync files, With the backup password: opened a dialog
-
-![Settings > Other ways to sync > Sync through a folder, Off > About Lock the sync files](shots/025-settings-other-ways-to-sync-sync-through-a-folder-off-about-.png)  
-Settings > Other ways to sync > Sync through a folder, Off > About Lock the sync files
-
-- Settings > Other ways to sync > Sync through a folder, Off > About Lock the sync files: opened a dialog
-
-![Settings > Other ways to sync > About Sync through a folder](shots/026-settings-other-ways-to-sync-about-sync-through-a-folder.png)  
-Settings > Other ways to sync > About Sync through a folder
-
-- Settings > Other ways to sync > About Sync through a folder: opened a dialog
-
-![Settings > Your data](shots/027-settings-your-data.png)  
-Settings > Your data
-
-- Settings > Your data: opened a new screen
-
-![Settings > Your data > Choose what to export](shots/028-settings-your-data-choose-what-to-export.png)  
-Settings > Your data > Choose what to export
-
-- Settings > Your data > Choose what to export: opened a dialog
-
-![Settings > Your data > About Choose what to export](shots/029-settings-your-data-about-choose-what-to-export.png)  
-Settings > Your data > About Choose what to export
-
-- Settings > Your data > About Choose what to export: opened a dialog
-
-- Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
-
-![Settings > Your data > About Choose what to import](shots/030-settings-your-data-about-choose-what-to-import.png)  
-Settings > Your data > About Choose what to import
-
-- Settings > Your data > About Choose what to import: opened a dialog
-
-![Settings > Your data > Move to a new phone](shots/031-settings-your-data-move-to-a-new-phone.png)  
-Settings > Your data > Move to a new phone
-
-- Settings > Your data > Move to a new phone: opened a new screen
-
-![Settings > Your data > Move to a new phone > Save to a folder](shots/032-settings-your-data-move-to-a-new-phone-save-to-a-folder.png)  
-Settings > Your data > Move to a new phone > Save to a folder
-
-- Settings > Your data > Move to a new phone > Save to a folder: opened a dialog
-
-![Settings > Your data > Move to a new phone > About Save to a folder](shots/033-settings-your-data-move-to-a-new-phone-about-save-to-a-folde.png)  
-Settings > Your data > Move to a new phone > About Save to a folder
-
-- Settings > Your data > Move to a new phone > About Save to a folder: opened a dialog
-
-![Settings > Your data > Move to a new phone > Share](shots/034-settings-your-data-move-to-a-new-phone-share.png)  
-Settings > Your data > Move to a new phone > Share
-
-- Settings > Your data > Move to a new phone > Share: opened a dialog
-
-![Settings > Your data > Move to a new phone > About Share](shots/035-settings-your-data-move-to-a-new-phone-about-share.png)  
-Settings > Your data > Move to a new phone > About Share
-
-- Settings > Your data > Move to a new phone > About Share: opened a dialog
-
-![Settings > Your data > Move to a new phone > Send to a phone nearby](shots/036-settings-your-data-move-to-a-new-phone-send-to-a-phone-nearb.png)  
-Settings > Your data > Move to a new phone > Send to a phone nearby
-
-- Settings > Your data > Move to a new phone > Send to a phone nearby: opened a dialog
-
-![Settings > Your data > Move to a new phone > About Send to a phone nearby](shots/037-settings-your-data-move-to-a-new-phone-about-send-to-a-phone.png)  
-Settings > Your data > Move to a new phone > About Send to a phone nearby
-
-- Settings > Your data > Move to a new phone > About Send to a phone nearby: opened a dialog
-
-- Settings > Your data > Move to a new phone > From a file: opened another app (com.google.android.documentsui)
-
-![Settings > Your data > Move to a new phone > About From a file](shots/038-settings-your-data-move-to-a-new-phone-about-from-a-file.png)  
-Settings > Your data > Move to a new phone > About From a file
-
-- Settings > Your data > Move to a new phone > About From a file: opened a dialog
-
-![Settings > Your data > Move to a new phone > Scan another phone's code](shots/039-settings-your-data-move-to-a-new-phone-scan-another-phone-s-.png)  
-Settings > Your data > Move to a new phone > Scan another phone's code
-
-- Settings > Your data > Move to a new phone > Scan another phone's code: opened a dialog
-
-![Settings > Your data > Move to a new phone > About Scan another phone's code](shots/040-settings-your-data-move-to-a-new-phone-about-scan-another-ph.png)  
-Settings > Your data > Move to a new phone > About Scan another phone's code
-
-- Settings > Your data > Move to a new phone > About Scan another phone's code: opened a dialog
-
-![Settings > Your data > About Move to a new phone](shots/041-settings-your-data-about-move-to-a-new-phone.png)  
-Settings > Your data > About Move to a new phone
-
-- Settings > Your data > About Move to a new phone: opened a dialog
-
-![Settings > Your data > What's stored](shots/042-settings-your-data-what-s-stored.png)  
-Settings > Your data > What's stored
-
-- Settings > Your data > What's stored: opened a dialog
-
-![Settings > Your data > About What's stored](shots/043-settings-your-data-about-what-s-stored.png)  
-Settings > Your data > About What's stored
-
-- Settings > Your data > About What's stored: opened a dialog
-
-![Settings > Recycle bin](shots/044-settings-recycle-bin.png)  
-Settings > Recycle bin
-
-- Settings > Recycle bin: opened a new screen
-
-![Settings > Recycle bin > More](shots/045-settings-recycle-bin-more.png)  
-Settings > Recycle bin > More
-
-- Settings > Recycle bin > More: opened a new screen
-
-![Settings > Recycle bin > More > Turn off the recycle bin. Deleting is then for good straight away](shots/046-settings-recycle-bin-more-turn-off-the-recycle-bin-deleting-.png)  
-Settings > Recycle bin > More > Turn off the recycle bin. Deleting is then for good straight away
-
-- Settings > Recycle bin > More > Turn off the recycle bin. Deleting is then for good straight away: opened a dialog
-
-![Settings > Recycle bin > More > Viewing photos](shots/047-settings-recycle-bin-more-viewing-photos.png)  
-Settings > Recycle bin > More > Viewing photos
-
-- Settings > Recycle bin > More > Viewing photos: opened a new screen
-
-![Settings > Recycle bin > More > Videos and live photos](shots/048-settings-recycle-bin-more-videos-and-live-photos.png)  
-Settings > Recycle bin > More > Videos and live photos
-
-- Settings > Recycle bin > More > Videos and live photos: opened a new screen
-
-![Settings > Recycle bin > More > Editing](shots/049-settings-recycle-bin-more-editing.png)  
-Settings > Recycle bin > More > Editing
-
-- Settings > Recycle bin > More > Editing: opened a new screen
-
-![Settings > Recycle bin > More > Folders and albums](shots/050-settings-recycle-bin-more-folders-and-albums.png)  
-Settings > Recycle bin > More > Folders and albums
-
-- Settings > Recycle bin > More > Folders and albums: opened a new screen
-
-![Settings > Recycle bin > More > Hidden folders](shots/051-settings-recycle-bin-more-hidden-folders.png)  
-Settings > Recycle bin > More > Hidden folders
-
-- Settings > Recycle bin > More > Hidden folders: opened a new screen
-
-![Settings > Recycle bin > More > Notifications](shots/052-settings-recycle-bin-more-notifications.png)  
-Settings > Recycle bin > More > Notifications
-
-- Settings > Recycle bin > More > Notifications: opened a new screen
-
-![Settings > Recycle bin > More > Permissions](shots/053-settings-recycle-bin-more-permissions.png)  
-Settings > Recycle bin > More > Permissions
-
-- Settings > Recycle bin > More > Permissions: opened a new screen
-
-![Settings > Recycle bin > More > Make it yours](shots/054-settings-recycle-bin-more-make-it-yours.png)  
-Settings > Recycle bin > More > Make it yours
-
-- Settings > Recycle bin > More > Make it yours: opened a new screen
-
-![Settings > Recycle bin > More > Accessibility](shots/055-settings-recycle-bin-more-accessibility.png)  
-Settings > Recycle bin > More > Accessibility
-
-- Settings > Recycle bin > More > Accessibility: opened a new screen
-
-![Settings > Recycle bin > More > Language and region](shots/056-settings-recycle-bin-more-language-and-region.png)  
-Settings > Recycle bin > More > Language and region
-
-- Settings > Recycle bin > More > Language and region: opened a new screen
-
-![Settings > Recycle bin > More > Format](shots/057-settings-recycle-bin-more-format.png)  
-Settings > Recycle bin > More > Format
-
-- Settings > Recycle bin > More > Format: opened a new screen
-
-![Settings > Recycle bin > More > Privacy and security](shots/058-settings-recycle-bin-more-privacy-and-security.png)  
-Settings > Recycle bin > More > Privacy and security
-
-- Settings > Recycle bin > More > Privacy and security: opened a new screen
-
-![Settings > Recycle bin > More > Help](shots/059-settings-recycle-bin-more-help.png)  
-Settings > Recycle bin > More > Help
-
-- Settings > Recycle bin > More > Help: opened a new screen
-
-![Settings > Recycle bin > More > About](shots/060-settings-recycle-bin-more-about.png)  
-Settings > Recycle bin > More > About
-
-- Settings > Recycle bin > More > About: opened a new screen
-
-
-## Scenarios (checked on the server)
-
-
-- first install, after the Plenty Connect app: {"devices": [["s1:yuj_8WS_KiTmo48S9ca6uyath_WzCmCKTwFumUvz2VojIeQKZt1SdNHBX4VxYYK3C_LUmjLv", "dev_72dCD7dJ.", "on", null]], "records": {}}
-
-![reinstalled: first open 1](shots/061-reinstalled-first-open-1.png)  
-reinstalled: first open 1
-
-![reinstalled: first open 2](shots/062-reinstalled-first-open-2.png)  
-reinstalled: first open 2
-
-![reinstalled: first open 3](shots/063-reinstalled-first-open-3.png)  
-reinstalled: first open 3
-
-![reinstalled: after Use Plenty Connect](shots/064-reinstalled-after-use-plenty-connect.png)  
-reinstalled: after Use Plenty Connect
-
-- uninstalled and installed again: {"devices": [["s1:yuj_8WS_KiTmo48S9ca6uyath_WzCmCKTwFumUvz2VojIeQKZt1SdNHBX4VxYYK3C_LUmjLv", "dev_72dCD7dJ.", "removed", "dev_rhnEViHz6LJ4"], ["s1:yuj_8WS_KiTmo48S9ca6uyath_WzCmCKTwFumUvz2VojIeQKZt1SdNHBX4VxYYK3C_LUmjLv", "dev_rhnEViHz.", "on", null]], "records": {}}
-
-![reinstalled: main screen](shots/065-reinstalled-main-screen.png)  
-reinstalled: main screen
-
-![Plenty Connect page](shots/066-plenty-connect-page.png)  
-Plenty Connect page
-
-![left Plenty Connect](shots/067-left-plenty-connect.png)  
-left Plenty Connect
-
-![join screen](shots/068-join-screen.png)  
-join screen
-
-- left and joined again: {"devices": [["s1:yuj_8WS_KiTmo48S9ca6uyath_WzCmCKTwFumUvz2VojIeQKZt1SdNHBX4VxYYK3C_LUmjLv", "dev_72dCD7dJ.", "removed", "dev_rhnEViHz6LJ4"], ["s1:yuj_8WS_KiTmo48S9ca6uyath_WzCmCKTwFumUvz2VojIeQKZt1SdNHBX4VxYYK3C_LUmjLv", "dev_rhnEViHz.", "on", null]], "records": {}}
-# The test household
-
-- Declan (admin): the app on the emulator joins as him.
-- Sam: shares a calendar (Sam's footy), a note (Holiday ideas) and a list (Camping gear) with Declan, can edit;
-  keeps a diary note and a text to himself (Declan must not see them).
-- The household: Family calendar (with Dinner at Nan's), School terms (a calendar link, from the server),
-  Groceries shopping list, a Wi-Fi note (view only), Aunty May (a family contact), a library card in Wallet.
-- Declan's old phone (removed from the server): one of each thing for every app, "From your old phone (…)". They must come back.
-- Declan's work phone (still on the server): one of each, "From your other phone (…)". They stay that phone's.
-- Recordings (with their audio): from the old phone, a plain one, a WAV meeting with a description, transcript and markers, a FLAC
-  song idea and a 41 MB WAV lecture (sent in pieces); one from the work phone; and "Sam's voice memo" shared with Declan, view only.
-- Recipes: a meal on the plan with each recipe. Warranty: a warranty. Plants: a home with a plant in it. Files: Declan's settings with two clouds, from the old phone.
-- Talk: a contact, a call and a text from each phone (and the same for Contacts, Phone and Messages on their own).
+None.
+
+## normal
+
+- `001.png` normal: joining
+- `002.png` normal: first open 1
+- `003.png` normal: main screen
+- `004.png` normal: Settings
+- `005.png` normal: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+- `006.png` normal: Settings › Plenty Connect › Sync now (over the page)
+  - Sync now: changed the page
+  - Sync now, Synced: did nothing on screen
+- `007.png` normal: Settings › Plenty Connect › Sync in the background, Every 15 minutes (over the page)
+  - Sync in the background, Every 15 minutes: opened a dialog
+  - Encrypted link, On: did nothing on screen
+- `008.png` normal: Settings › Plenty Connect › Photos you send to your family (nothing is backed up) (switched)
+  - Photos you send to your family (nothing is backed up): switched (no change shown), then back
+- `009.png` normal: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+- `010.png` normal: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `011.png` normal: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `012.png` normal: Settings › Other ways to sync › Sync through a folder, Off
+  - Sync through a folder, Off: opened Sync through a folder
+  - Choose folder, None: opened another app or Android's own screen
+- `013.png` normal: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
+  - Lock the sync files, With the backup password: opened a dialog
+- `014.png` normal: Settings › Your data
+  - Your data: opened Your data
+  - Choose what to export: did nothing on screen
+  - Choose what to import: did nothing on screen
+- `015.png` normal: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+- `016.png` normal: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+  - Save to a folder: opened a dialog
+- `017.png` normal: Settings › Your data › Transfer between devices › Share (over the page)
+  - Share: opened a dialog
+  - Send to a device nearby: did nothing on screen
+  - From a file: did nothing on screen
+  - Scan another device's code: did nothing on screen
+  - Favourites, folders and settings. A .json file Plenty Gallery (and 0.20.4) can bring back in: opened another app or Android's own screen
+  - Bring in a file. Gallery's own .json, or a .zip of photos from another phone: opened another app or Android's own screen
+- `018.png` normal: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `019.png` normal: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `020.png` normal: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `021.png` normal: Settings › Recycle bin › Cancel (over the page)
+  - Cancel: changed the page
+- `022.png` normal: Settings › Viewing photos
+  - Viewing photos: opened Viewing photos
+- `023.png` normal: Settings › Viewing photos › Photos across, 4 across (over the page)
+  - Photos across, 4 across: opened a dialog
+- `024.png` normal: Settings › Viewing photos › Memories. Photos from this day in earlier years (switched)
+  - Memories. Photos from this day in earlier years: switched on, then back
+- `025.png` normal: Settings › Viewing photos › Memories (switched)
+  - Memories: switched on, then back
+- `026.png` normal: Settings › Viewing photos › Fill the squares (switched)
+  - Fill the squares: switched on, then back
+- `027.png` normal: Settings › Viewing photos › Show file names (switched)
+  - Show file names: switched on, then back
+- `028.png` normal: Settings › Viewing photos › Black behind photos (switched)
+  - Black behind photos: switched on, then back
+- `029.png` normal: Settings › Viewing photos › Full brightness for photos (switched)
+  - Full brightness for photos: switched on, then back
+- `030.png` normal: Settings › Viewing photos › Hide the buttons when a photo opens (switched)
+  - Hide the buttons when a photo opens: switched on, then back
+- `031.png` normal: Settings › Viewing photos › Show details on photos (switched)
+  - Show details on photos: switched on, then back
+- `032.png` normal: Settings › Viewing photos › Keep the screen on (switched)
+  - Keep the screen on: switched on, then back
+- `033.png` normal: Settings › Viewing photos › Turning the screen, Like the rest of the phone (over the page)
+  - Turning the screen, Like the rest of the phone: opened a dialog
+- `034.png` normal: Settings › Viewing photos › Zoom photos (switched)
+  - Zoom photos: switched on, then back
+- `035.png` normal: Settings › Viewing photos › Sharpest when zoomed in (switched)
+  - Sharpest when zoomed in: switched on, then back
+- `036.png` normal: Settings › Viewing photos › Zoom in all the way (switched)
+  - Zoom in all the way: switched on, then back
+- `037.png` normal: Settings › Viewing photos › Turn photos with two fingers (switched)
+  - Turn photos with two fingers: switched on, then back
+- `038.png` normal: Settings › Viewing photos › Slide for brightness on photos (switched)
+  - Slide for brightness on photos: switched on, then back
+- `039.png` normal: Settings › Viewing photos › Swipe down to close (switched)
+  - Swipe down to close: switched on, then back
+- `040.png` normal: Settings › Videos and live photos
+  - Videos and live photos: opened Videos and live photos
+- `041.png` normal: Settings › Videos and live photos › Play videos when they open (switched)
+  - Play videos when they open: switched on, then back
+- `042.png` normal: Settings › Videos and live photos › Play videos again when they end (switched)
+  - Play videos again when they end: switched on, then back
+- `043.png` normal: Settings › Videos and live photos › Pick up where you left off (switched)
+  - Pick up where you left off: switched on, then back
+- `044.png` normal: Settings › Videos and live photos › Slide for brightness and volume (switched)
+  - Slide for brightness and volume: switched on, then back
+- `045.png` normal: Settings › Videos and live photos › Tapping a video, Shows the buttons (over the page)
+  - Tapping a video, Shows the buttons: opened a dialog
+- `046.png` normal: Settings › Videos and live photos › Play them when they open (switched)
+  - Play them when they open: switched on, then back
+- `047.png` normal: Settings › Videos and live photos › Keep iPhone live videos with their photo (switched)
+  - Keep iPhone live videos with their photo: switched on, then back
+- `048.png` normal: Settings › Editing
+  - Editing: opened Editing
+- `049.png` normal: Settings › Editing › When you save an edit, Save a copy (over the page)
+  - When you save an edit, Save a copy: opened a dialog
+- `050.png` normal: Settings › Sharing
+  - Sharing: opened Sharing
+- `051.png` normal: Settings › Sharing › Save them straight away. Into Pictures › Shared with me, with no tap (switched)
+  - Save them straight away. Into Pictures › Shared with me, with no tap: switched on, then back
+- `052.png` normal: Settings › Sharing › Save them straight away (switched)
+  - Save them straight away: switched on, then back
+- `053.png` normal: Settings › Sharing › On mobile data too. Off: they wait for Wi-Fi (switched)
+  - On mobile data too. Off: they wait for Wi-Fi: switched on, then back
+- `054.png` normal: Settings › Sharing › On mobile data too (switched)
+  - On mobile data too: switched on, then back
+- `055.png` normal: Settings › Sharing › Where they go, Pictures › Shared with me (over the page)
+  - Where they go, Pictures › Shared with me: changed the page
+- `056.png` normal: Settings › Sharing › Take out where they were taken (switched)
+  - Take out where they were taken: switched on, then back
+- `057.png` normal: Settings › Folders and albums
+  - Folders and albums: opened Folders and albums
+- `058.png` normal: Settings › Folders and albums › Left out folders. 0
+  - Left out folders. 0: opened Left out folders
+- `059.png` normal: Settings › Folders and albums › Left out folders. 0 › Add a folder (over the page)
+  - Add a folder: opened a dialog
+- `060.png` normal: Settings › Folders and albums › Lock left out folders (switched)
+  - Lock left out folders: switched on, then back
+- `061.png` normal: Settings › Folders and albums › Pattern (switched)
+  - Pattern: switched on, then back
+- `062.png` normal: Settings › Folders and albums › PIN (switched)
+  - PIN: switched on, then back
+- `063.png` normal: Settings › Folders and albums › Fingerprint (switched)
+  - Fingerprint: switched on, then back
+  - Extra folders. 0: did nothing on screen
+- `064.png` normal: Settings › Folders and albums › Show hidden folders (switched)
+  - Show hidden folders: switched (no change shown), then back
+- `065.png` normal: Settings › Folders and albums › Cancel (over the page)
+  - Cancel: changed the page
+- `066.png` normal: Settings › Folders and albums › Keep the date when moving (switched)
+  - Keep the date when moving: switched on, then back
+- `067.png` normal: Settings › Folders and albums › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `068.png` normal: Settings › Folders and albums › Turn off the bin (over the page)
+  - Turn off the bin: changed the page
+- `069.png` normal: Settings › Hidden folders
+  - Hidden folders: opened Hidden folders
+- `070.png` normal: Settings › Hidden folders › Hide a folder (over the page)
+  - Hide a folder: opened a dialog
+- `071.png` normal: Settings › Hidden folders › Lock hidden folders. Ask for a PIN, pattern or fingerprint before they show (switched)
+  - Lock hidden folders. Ask for a PIN, pattern or fingerprint before they show: switched on, then back
+- `072.png` normal: Settings › Hidden folders › Pattern (switched)
+  - Pattern: switched on, then back
+- `073.png` normal: Settings › Hidden folders › PIN (switched)
+  - PIN: switched on, then back
+- `074.png` normal: Settings › Hidden folders › Fingerprint (switched)
+  - Fingerprint: switched on, then back
+- `075.png` normal: Settings › Hidden folders › Lock hidden folders (switched)
+  - Lock hidden folders: switched (no change shown), then back
+- `076.png` normal: Settings › Hidden folders › Cancel (over the page)
+  - Cancel: changed the page
+- `077.png` normal: Settings › Notifications
+  - Notifications: opened Notifications
+- `078.png` normal: Settings › Notifications › Photos waiting for you. When someone in your family sends you photos or videos (switched)
+  - Photos waiting for you. When someone in your family sends you photos or videos: switched on, then back
+- `079.png` normal: Settings › Notifications › Photos waiting for you (switched)
+  - Photos waiting for you: switched on, then back
+- `080.png` normal: Settings › Notifications › Photos from your family. Sent the older way, from a phone without the newest Plenty Gallery (switched)
+  - Photos from your family. Sent the older way, from a phone without the newest Plenty Gallery: switched on, then back
+- `081.png` normal: Settings › Notifications › Photos from your family (switched)
+  - Photos from your family: switched on, then back
+  - Notification settings: opened another app or Android's own screen
+- `082.png` normal: Settings › Permissions
+  - Permissions: opened Permissions
+  - Notifications, Allowed. To tell you when someone in your family sends you photos.: opened another app or Android's own screen
+- `083.png` normal: Settings › Permissions › Where photos were taken, Not allowed. To show where a photo was taken in its details, and to take the place out when you share it. Plenty Gallery never sends it anywhere by itself. (over the page)
+  - Where photos were taken, Not allowed. To show where a photo was taken in its details, and to take the place out when you share it. Plenty Gallery never sends it anywhere by itself.: changed the page
+  - Where photos were taken, Allowed. To show where a photo was taken in its details, and to take the place out when you share it. Plenty Gallery never sends it anywhere by itself.: did nothing on screen
+  - Change photos without asking, Not allowed. Lets Plenty Gallery move photos to the recycle bin, put them back and save edits without Android asking you each time.: opened another app or Android's own screen
+  - Camera, Not allowed. Only for scanning a code (Receive photos, joining Plenty Connect).: opened another app or Android's own screen
+  - App permissions: opened another app or Android's own screen
 
 ## Server log
 ```
-plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.30.2 on port 8787, data in /tmp/household-CZcz7T
+listening http://127.0.0.1:18990
 ```
