@@ -63,6 +63,7 @@
 - 16 Dec: Other ways to sync's settings record is `{"Prefs": {…}}` with this phone's own keys left out (0.20.4's settings file shape); only Gallery's own known keys are taken from it.
 - 16 Dec: the boot job also runs after an update (MY_PACKAGE_REPLACED); 0.20.4's QUICKBOOT_POWERON is dropped (only some old phones sent it).
 - 16 Dec: Set as wallpaper from the home screen's Wallpapers opens Photos, where Set as puts one on; from a photo (Attach data) it asks Home screen, Lock screen or Both.
+- 17 Dec: the old Kotlin app/ stays on rust for now (Declan said to remove it; not yet): tour.yml (tools/tour.py) opens 0.20.4's Kotlin viewer and editors by their Android activities (ViewPager, PlentyEdit). The Rust app is one Android screen with none of these, so the check can't go through the same screens until it's rewritten for the Rust app; app/ goes then (and its model files with it), with the workflow moved to android/ as Budget's, Recipes' and To Do's were. Screens (already Plenty Core's check on the Rust app): before the first start, tools/screens-before.sh has the made-up person allow screenshots (shared_prefs/Prefs.xml, taken over at the first start); until that's answered the app hides itself, so every picture was black (Price Tracker's find, 17 Dec); a broken step fails the check.
 
 ## Held (suggested answers; the suggestion is built)
 
