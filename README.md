@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/plentysoftware/plenty-gallery/releases/latest"><img alt="Download the APK from GitHub" src="docs/badge-download-apk.svg" height="54"></a>
+  <a href="https://github.com/plentysoftware/plenty-gallery/releases"><img alt="Download the APK from GitHub" src="docs/badge-download-apk.svg" height="54"></a>
   <a href="https://plentysoftware.org/apps/gallery/#install"><img alt="Get it on F-Droid from the Plenty Apps repo" src="docs/badge-fdroid.svg" height="54"></a>
   <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/plentysoftware/plenty-gallery"><img alt="Get it on Obtainium" src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="62"></a>
 </p>
@@ -55,7 +55,7 @@ Plenty Gallery shows every photo and video on your phone, newest first, with mem
 - **Share with family**: Full quality through your own Plenty Connect server, to everyone or just some people. They're taken off the server once everyone has them.
 - **Phone to phone**: A QR code, and the photos go straight to a phone next to you over Wi-Fi. No server, no internet.
 - **Your location stays private**: Take out where photos were taken before you send them (on unless you turn it off).
-- **Everything Fossify Gallery does**: The viewer, videos, slideshows, hidden and left-out folders, wallpapers and widgets.
+- **And the rest**: The viewer, videos, slideshows, hidden and left-out folders, wallpapers and widgets.
 - **Plenty Connect**: your household's own server, for one thing only: sending photos and videos to your family. Photos sent to you are saved straight into Pictures › Shared with me. It never backs up your photos. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap.
 - **Your other phone**: Settings › Plenty Connect › Other ways to sync keeps your favourites and settings the same on your other phone (paired with a QR code, encrypted, over your Wi-Fi) or through a folder, without a server. Never the photos themselves.
 - **Your data**: favourites, hidden folders and settings to a folder you pick, or to another phone by QR code over Wi-Fi. Your settings as a readable file are there too.
@@ -73,7 +73,7 @@ Plenty Gallery shows every photo and video on your phone, newest first, with mem
 |---|---|
 | **F-Droid** (recommended) | Add the Plenty Apps repo: on your phone, open [https://plentysoftware.org/apps/gallery/](https://plentysoftware.org/apps/gallery/) and tap **Add the Plenty Apps repo**, or in F-Droid go to Settings → Repositories → + and paste the link below. Then search for Plenty Gallery. |
 | **Obtainium** | [Add Plenty Gallery to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/plentysoftware/plenty-gallery), or add `https://github.com/plentysoftware/plenty-gallery`. |
-| **APK** | Download it from [Releases](https://github.com/plentysoftware/plenty-gallery/releases/latest). |
+| **APK** | Download it from [Releases](https://github.com/plentysoftware/plenty-gallery/releases). |
 
 ```
 https://apps.plentysoftware.org/repo?fingerprint=DA44D65827E471D60B6237021C0DF362D208F990466E1C71A360FDCD469E2A87
@@ -339,14 +339,14 @@ cargo test --workspace
 
 ## Credits
 
-Built on [Fossify Gallery (what it does, written again)](https://github.com/FossifyOrg/Gallery) and [Image Toolbox (the editor's ideas, written again)](https://github.com/T8RIN/ImageToolbox) (GPL-3.0). Thank you to the Fossify team and everyone who worked on Simple Mobile Tools before them.
+With thanks to [Fossify Gallery (what it does, written again)](https://github.com/FossifyOrg/Gallery) and [Image Toolbox (the editor's ideas, written again)](https://github.com/T8RIN/ImageToolbox), and everyone who worked on them.
 
 | Also uses | Licence |
 |---|---|
 | [Plenty Core](https://github.com/plentysoftware/plenty-core) | GPL-3.0 |
 | [Slint](https://slint.dev/) | GPL-3.0 |
 
-And the libraries in every Plenty app (Android Jetpack, Material Components, Glide, ZXing and more): [every one, with its licence](https://plentysoftware.org/apps/credits/).
+Every library it uses, with its licence: [the credits page](https://plentysoftware.org/apps/credits/).
 
 ## Privacy
 
