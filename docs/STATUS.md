@@ -2,7 +2,7 @@
 
 ## Version
 
-- **Released:** **0.21.0 (beta), rewritten in Rust** (16 Dec 2026), on `main` and `rust`, VERSION_CODE 10 (APKs 101, 102, 103), on **Plenty Core 0.22.0** (67a15d2, Gallery's pieces released). Before it: 0.20.4 (beta), Kotlin.
+- **Released:** **0.21.0 (beta), rewritten in Rust** (16 Dec 2026, `v0.21.0 at 2568fff`), on `main` and `rust`, VERSION_CODE 10 (APKs 101, 102, 103), on **Plenty Core 0.22.0** (67a15d2, Gallery's pieces released). Before it: 0.20.4 (beta), Kotlin.
 - **Rust rewrite, 0.21.0 (beta), branch `rust`, part A (16 Dec):** engine (`crates/gallery`), logic (`crates/logic`), screens (`crates/app`), `android/`, Build and Release; Plenty Core on `gallery-core` (plenty-photo, `plenty_sync::parcels`, the shell's `media`). Outline: inbox `4-Apps/Gallery/20261216 Plenty Gallery Rust outline 1.0.0.md`.
 
 ## Where part A got to
@@ -41,7 +41,7 @@
   - Permissions: with limited access, Photos and videos says "Some photos only" ("You chose which photos and videos Gallery can see, so it shows only those. Tap to choose more, or to allow all of them."); the tap asks Android again with the chosen-photos permission, which brings back its choice (Android 14 and newer).
 - Engine 55 tests, logic 21 tests (local, green).
 - **Checks:** Build green on `rust` (0294da4, run 49656140803); Check green on `gallery-core` (02f09ae, run 49656110025). Emulator runs on 0294da4 (they replaced 05747e3's, which the push cancelled): Screens 49656141319 (normal, dark, large text, sideways, small phone, tablet) and Household 49656141243 (joining, Sync now) all green, "Problems: None" on `ci-results`; the same seven rows as before "did nothing on screen" (they open Android's own pickers, the camera or look for phones nearby, which the emulator check can't see).
-- **Next:** the main session releases Plenty Core 0.22.0 (merge `gallery-core`) and Gallery 0.21.0.
+- **Done:** `gallery-core` merged and released as Plenty Core 0.22.0, and Gallery 0.21.0 released on it.
 
 ## Decisions made for Declan
 
@@ -91,6 +91,6 @@
 
 ## For the Plenty Core chat
 
-- `gallery-core` already has main (0.21.0) merged in (019085f); its release note is written for Plenty Core 0.22.0.
+- `gallery-core` already has main (0.21.0) merged in (019085f); it was merged and released as Plenty Core 0.22.0.
 - Merge `gallery-core` (plenty-photo with Turn and EXIF copying, `plenty_sync::parcels` for Gallery and Files, the shell's `media` with `video_info`/`frame`/`trim`, a widget's `photo`; the `reply` piece cherry-picked from `files-core` unchanged, so merging both branches meets the same commits' content).
 - Later: a shell call to hold the screen's turn (Turning the screen), and drawing words into a picture (Text tabs).

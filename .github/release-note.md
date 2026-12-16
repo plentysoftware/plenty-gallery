@@ -1,4 +1,4 @@
-**Plenty Gallery  0.21.0 (beta)**
+**Plenty Gallery 0.21.0 (beta)**
 
 - Gallery is rebuilt from the ground up, faster and lighter, and it still opens your photos, favourites, left-out folders, settings and recycle bin from 0.20.4 with nothing to set up again.
 - A new photo editor: Crop and straighten, Adjust light and colour, Filters and Draw (pen, marker, arrows, shapes and blur). Saving makes a copy and keeps the photo's date and details.
