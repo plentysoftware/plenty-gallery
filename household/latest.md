@@ -1,16 +1,16 @@
 # household: success
 
-- commit: 2568fff679d787c4d0ad9bd1f013de0372f5abbf
+- commit: 57e67141a71d6836601c111e042b5d52261f48cd
 - ref: main
-- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/49674650532
-- time: 2026-12-15T23:57:27Z
+- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/49732011069
+- time: 2026-12-16T07:38:26Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-    Finished `release` profile [optimized] target(s) in 1m 33s
+    Finished `release` profile [optimized] target(s) in 2m 16s
      Copying libraries to /home/runner/work/plenty-gallery/plenty-gallery/crates/app/jniLibs
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
@@ -34,8 +34,8 @@ Daemon will be stopped at the end of the build
 > Task :app:parseDebugLocalResources
 > Task :app:mergeDebugAssets
 > Task :app:compressDebugAssets
-> Task :app:generateDebugRFile
 > Task :shell:generateDebugRFile
+> Task :app:generateDebugRFile
 > Task :app:generateDebugGlobalSynthetics
 > Task :shell:compileDebugKotlin NO-SOURCE
 
@@ -45,15 +45,15 @@ Note: Recompile with -Xlint:deprecation for details.
 
 > Task :shell:compressDebugJavaRes NO-SOURCE
 > Task :shell:bundleLibCompileToJarDebug
-> Task :app:compileDebugKotlin NO-SOURCE
 > Task :app:checkDebugDuplicateClasses
+> Task :app:compileDebugKotlin NO-SOURCE
 > Task :app:compileDebugJavaWithJavac
 > Task :app:compressDebugJavaRes NO-SOURCE
 > Task :app:desugarDebugFileDependencies
 > Task :app:mergeDebugJavaResource
-> Task :shell:bundleLibRuntimeToDirDebug
 > Task :shell:writeDebugAarMetadata
 > Task :app:mapDebugSourceSetPaths
+> Task :shell:bundleLibRuntimeToDirDebug
 > Task :app:checkDebugAarMetadata
 > Task :app:compileDebugNavigationResources
 > Task :app:createDebugCompatibleScreenManifests
@@ -78,33 +78,33 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 > Task :app:processDebugManifest
 > Task :shell:mapDebugSourceSetPaths
 > Task :shell:compileDebugLibraryResources
-> Task :app:mergeDebugJniLibFolders
 > Task :app:processDebugManifestForPackage
+> Task :app:mergeDebugJniLibFolders
 > Task :shell:mergeDebugJniLibFolders
 > Task :shell:mergeDebugNativeLibs NO-SOURCE
 > Task :shell:copyDebugJniLibsProjectOnly
+> Task :app:processDebugResources
 > Task :app:mergeDebugNativeLibs
+> Task :app:dexBuilderDebug
+> Task :app:mergeProjectDexDebug
+> Task :app:mergeExtDexDebug
 
 > Task :app:stripDebugDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libplenty_gallery.so. Run with --info option to learn more.
 
-> Task :app:processDebugResources
-> Task :app:mergeExtDexDebug
 > Task :app:validateSigningDebug
-> Task :app:dexBuilderDebug
-> Task :app:mergeLibDexDebug
 > Task :app:writeDebugAppMetadata
-> Task :app:mergeProjectDexDebug
 > Task :app:writeDebugSigningConfigVersions
+> Task :app:mergeLibDexDebug
+> Task :shell:checkDebugAarMetadata
 > Task :shell:stripDebugDebugSymbols NO-SOURCE
 > Task :shell:extractDebugAnnotations
 > Task :shell:extractDeepLinksForAarDebug
 > Task :shell:mergeDebugGeneratedProguardFiles
 > Task :shell:mergeDebugConsumerProguardFiles
 > Task :shell:prepareDebugArtProfile
-> Task :shell:checkDebugAarMetadata
-> Task :shell:copyDebugJniLibsProjectAndLocalJars
 > Task :shell:prepareLintJarForPublish
+> Task :shell:copyDebugJniLibsProjectAndLocalJars
 > Task :shell:mergeDebugJavaResource
 > Task :shell:syncDebugLibJars
 > Task :shell:bundleDebugAar
@@ -116,7 +116,7 @@ There are no .so files available to package in the APK for arm64-v8a.
 
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797377657345.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797405447539.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-gallery/plenty-gallery/android/build/reports/problems/problems-report.html
 
@@ -126,8 +126,8 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 23s
+BUILD SUCCESSFUL in 24s
 63 actionable tasks: 63 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-83 screenshots, 0 problems: out/report.md
+81 screenshots, 0 problems: out/report.md
 ```
