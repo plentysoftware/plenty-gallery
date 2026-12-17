@@ -723,7 +723,11 @@ pub(crate) fn show_viewer(win: &GalleryWindow, st: &mut Ui, phone: &dyn AppPhone
     let list: Vec<i64> = if st.g.from_bin {
         vec![-1, -2]
     } else {
+        // Turning the screen isn't offered until the shell can hold the turn
         action::chosen(bits)
+            .into_iter()
+            .filter(|b| *b != action::ORIENTATION)
+            .collect()
     };
     let buttons: Vec<VButton> = list
         .iter()
@@ -1693,7 +1697,6 @@ fn photo_action(
             }
         }
         // Turning the screen needs the shell to hold the screen's turn (held, STATUS)
-        "orientation" => say(win, Some(w("gn_coming_next"))),
         _ => {}
     }
 }
@@ -2399,7 +2402,6 @@ pub(crate) fn wire(win: &GalleryWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn App
             (w("gn_act_print"), "print".into(), false),
             (w("gn_act_resize"), "resize".into(), false),
             (w("gn_act_map"), "map".into(), false),
-            (w("gn_act_orientation"), "orientation".into(), false),
             (w("gn_fix_date"), "date".into(), false),
         ];
         menu(&win, &mut s, "viewer", items);

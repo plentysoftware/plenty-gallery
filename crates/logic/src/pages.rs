@@ -186,6 +186,7 @@ fn viewing(kp: &Kept) -> Page {
     }
     let chosen: Vec<String> = action::chosen(kp.number(k::VISIBLE_BOTTOM_ACTIONS))
         .iter()
+        .filter(|b| **b != action::ORIENTATION)
         .filter_map(|b| action::ALL.iter().find(|(x, _, _)| x == b))
         .map(|(_, key, _)| w(key))
         .collect();
@@ -299,6 +300,8 @@ fn buttons(kp: &Kept) -> Page {
     let rows = action::ALL
         .iter()
         .zip(ACT_KEYS)
+        // Turning the screen isn't offered until the shell can hold the turn
+        .filter(|((b, _, _), _)| *b != action::ORIENTATION)
         .map(|((b, word, _), key)| make::toggle(&w(word), None, key, bits & b != 0, None))
         .collect();
     make::page(
