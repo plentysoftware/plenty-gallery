@@ -1,5 +1,12 @@
 # Plenty Gallery: status
 
+## Alignment round (18 Dec, on `rust`, goes out with 0.22.0)
+
+- The viewer's Turning the screen is hidden (⋮, Buttons under a photo, and the bar under a photo) until the shell can hold the turn; it said "That comes in the next part of the rewrite." A stored choice of it is kept, just not shown.
+- The reply fallback says "Photos can't be handed back to that app from here." instead of words about the rewrite.
+- Photos with nothing on the phone yet (or before access is allowed) has no search or chips over it (Standard §6.2).
+- 5c615e8 and adbf636: Build 50075564277, Screens 50075564259, Household 50075564506 green.
+
 ## Version
 
 - **Released:** **0.21.0 (beta), rewritten in Rust** (16 Dec 2026, `v0.21.0 at 2568fff`), on `main` and `rust`, VERSION_CODE 10 (APKs 101, 102, 103), on **Plenty Core 0.22.0** (67a15d2, Gallery's pieces released). Before it: 0.20.4 (beta), Kotlin.
