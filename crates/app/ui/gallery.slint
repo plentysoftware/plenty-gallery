@@ -310,6 +310,8 @@ export component GalleryWindow inherits PlentyWindow {
     in property <[GMemory]> g-memories;
     in property <bool> g-fill: true;
     in-out property <length> g-scroll;
+    // Photos with nothing on the phone yet (or no access): no search or chips over the empty screen
+    in property <bool> bare;
     in property <string> g-empty;
     in property <string> g-empty-button;
     callback g-tapped(int, int);
@@ -778,7 +780,7 @@ export component GalleryWindow inherits PlentyWindow {
                 title: root.screen == 11 ? root.al-title : root.main-title;
                 back: root.screen == 11;
                 go-back => { root.al-back(); }
-                searchable: true;
+                searchable: !root.bare;
                 search-hint: root.search-hint;
                 search <=> root.main-search;
                 searched(t) => { root.main-searched(t); }

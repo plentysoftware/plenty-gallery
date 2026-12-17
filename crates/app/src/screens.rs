@@ -276,6 +276,7 @@ pub(crate) fn refresh_grid(win: &GalleryWindow, st: &mut Ui, phone: &dyn AppPhon
     let q = st.g.query.clone();
     let chip = st.g.chip;
     let now = st.g.for_now;
+    win.set_bare(false);
     if in_album {
         let folder = st.g.album.clone();
         let grid = library::album(&st.t(), phone, now, &folder, &q, chip);
@@ -324,6 +325,11 @@ pub(crate) fn refresh_grid(win: &GalleryWindow, st: &mut Ui, phone: &dyn AppPhon
                 win.set_chips(crate::strings(chips()));
                 win.set_has_sort(false);
                 let grid = library::photos(&st.t(), phone, now, &q, chip);
+                // nothing here at all: one line (and Allow), no search or chips (Standard §6.2)
+                if !allowed || (grid.is_empty() && q.is_empty() && chip == 0) {
+                    win.set_bare(true);
+                    win.set_chips(crate::strings(Vec::new()));
+                }
                 if !allowed {
                     win.set_g_empty(w("gn_needs_access").into());
                     win.set_g_empty_button(w("gn_allow_access").into());
