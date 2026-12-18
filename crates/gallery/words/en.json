@@ -230,7 +230,7 @@
     "pg_compare": "Hold to see the original",
     "pg_connect_desc": "Send photos and videos to your family",
     "pg_connect_label": "What it does for Plenty Gallery",
-    "pg_connect_note": "Plenty Gallery doesn't back up or sync your photos. They stay on this phone. Plenty Connect is only for one thing here: sending photos and videos to people in your household at full quality. Your settings move with Your data and to your other phone instead. Photos you send are taken off the server once everyone has them, or after 30 days.",
+    "pg_connect_note": "Gallery doesn't back up your photos. Plenty Connect only sends them to your household, then clears them from the server (within 30 days).",
     "pg_crop_cleared_marks": "Markup is cleared when the crop changes",
     "pg_data_desc": "Favourites, folders and settings: copy them, move them, or bring them back",
     "pg_data_note": "Your photos and videos are files in your phone's own folders (DCIM and Pictures), so any app can see them, and copying those folders copies your photos. Plenty Gallery never backs them up. What's copied or moved from here is Plenty Gallery's own: favourites, hidden and left-out folders, and its settings.",
