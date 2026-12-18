@@ -81,6 +81,7 @@ jobs:
             adb install -r household.apk
             for p in READ_MEDIA_IMAGES READ_MEDIA_VIDEO POST_NOTIFICATIONS; do adb shell pm grant org.plentysoftware.gallery.debug android.permission.$p || true; done
             bash tools/screens-before.sh org.plentysoftware.gallery.debug
+            bash tools/household-reach.sh
             bash -c 'set -o pipefail; PLENTY_SCREEN_VARIANTS=normal python3 plenty-core/tools/screens.py org.plentysoftware.gallery.debug out 2>&1 | tee -a build.log' || touch first-walk-problems
             # Plenty Core 0.32.0: uninstalled, installed again and joined again (a new code for the same person), then walked
             # again: the server knows the phone as the same device by its group and install, and your own things come back.
@@ -89,6 +90,7 @@ jobs:
             adb install household.apk
             for p in READ_MEDIA_IMAGES READ_MEDIA_VIDEO POST_NOTIFICATIONS; do adb shell pm grant org.plentysoftware.gallery.debug android.permission.$p || true; done
             bash tools/screens-before.sh org.plentysoftware.gallery.debug
+            bash tools/household-reach.sh
             bash -c 'set -o pipefail; PLENTY_SCREENS_JOIN="$(node tools/household-code-again.mjs)" PLENTY_SCREEN_VARIANTS=normal python3 plenty-core/tools/screens.py org.plentysoftware.gallery.debug out-reinstall 2>&1 | tee -a build.log'
             test ! -f first-walk-problems
       - name: Save the screenshots and report
