@@ -92,7 +92,7 @@
     "gn_n_picked": "%1$s picked",
     "gn_name_needed": "Type a name first.",
     "gn_name_taken": "There's already a photo with that name here.",
-    "gn_needs_access": "Plenty Gallery needs to see your photos and videos to show them.",
+    "gn_needs_access": "Plenty Gallery needs to see your photos and videos to show them. Allow all of them, or choose limited access to pick just the ones Gallery may see.",
     "gn_new_folder": "Make a new folder",
     "gn_new_name": "New name",
     "gn_no_place": "This photo doesn't say where it was taken.",

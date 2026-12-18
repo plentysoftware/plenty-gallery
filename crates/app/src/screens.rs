@@ -2173,7 +2173,14 @@ pub(crate) fn wire(win: &GalleryWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn App
         open_viewer(&win, &mut s, phone.as_ref(), mem.items, 0, false);
     });
     on!(win, st, phone, on_g_empty_pressed, || {
-        phone.ask("media");
+        // Allow access: Android's own question the first time (all photos, or limited access to some); when it's
+        // been refused and Android won't ask again, Android's page for Gallery, where it can be allowed
+        static ASKED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+        if ASKED.swap(true, std::sync::atomic::Ordering::Relaxed) && !phone.allowed().media {
+            phone.open_system("app");
+        } else {
+            phone.ask("media");
+        }
     });
     on!(win, st, phone, on_wc_tapped, || {
         let mut s = take!(st);
