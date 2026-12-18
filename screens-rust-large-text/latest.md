@@ -1,15 +1,16 @@
 # screens-rust-large-text: success
 
-- commit: a49e0217e602463fca71b7e442cc0749ae4a54d3
+- commit: d374c0aaab1e42f55c60962f2fb0514cea9411ec
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/50382830519
-- time: 2026-12-18T22:04:15Z
+- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/50402621677
+- time: 2026-12-18T23:50:36Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+walk: large-text: Settings › Viewing photos › Black behind photos
 walk: large-text: Settings › Viewing photos › Full brightness for photos
 walk: large-text: Settings › Viewing photos › Hide the buttons when a photo opens
 walk: large-text: Settings › Viewing photos › Show details on photos
@@ -60,7 +61,6 @@ walk: large-text: Settings › Folders and albums › Extra folders. 0
 walk: large-text: Settings › Folders and albums › Show hidden folders
 walk: large-text: Settings › Folders and albums › Keep the date when moving
 walk: large-text: Settings › Folders and albums › Use the recycle bin
-walk: large-text: Settings › Folders and albums › Turn off the bin
 walk: large-text: Settings › Hidden folders
 walk: large-text: Settings › Hidden folders › Hide a folder
 walk: large-text: Settings › Hidden folders › Lock hidden folders. Ask for a PIN, pattern or fingerprint before they show
@@ -129,5 +129,5 @@ walk: large-text: Settings › Privacy and security › Plain file names
 walk: large-text: Settings › Help
 walk: large-text: Settings › About
 walk: large-text: Settings › Plenty Software
-114 screenshots, 0 problems: out/report.md
+110 screenshots, 0 problems: out/report.md
 ```
