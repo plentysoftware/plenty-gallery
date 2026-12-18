@@ -2,27 +2,27 @@
 
 ## Problems
 
-- small-phone: Join Plenty Connect hasn't Scan the QR code, Paste, Join (Scan and Paste go together) (picture 002.png)
+None.
 
 The app's language: en-AU.
 
 ## small-phone
 
 - `001.png` small-phone: Join Plenty Connect
-  - PROBLEM: small-phone: Join Plenty Connect hasn't Scan the QR code, Paste, Join (Scan and Paste go together) (picture 002.png)
-  - Join Plenty Connect: Scan and Paste together; backed out to Settings
-- `003.png` small-phone: main screen
-- `004.png` small-phone: the Albums tab
+- `002.png` small-phone: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `003.png` small-phone: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `004.png` small-phone: main screen
+- `005.png` small-phone: the Albums tab
   - Albums tab: pictured
-- `005.png` small-phone: the Favourites tab
+- `006.png` small-phone: the Favourites tab
   - Favourites tab: pictured
-- `006.png` small-phone: Settings
-- `007.png` small-phone: Settings › Plenty Connect
+- `007.png` small-phone: Settings
+- `008.png` small-phone: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-- `008.png` small-phone: Settings › Plenty Connect › Join Plenty Connect
+- `009.png` small-phone: Settings › Plenty Connect › Join Plenty Connect
   - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
-- `009.png` small-phone: Settings › Plenty Connect › Plenty Connect (over the page)
-  - Plenty Connect: changed the page
 - `010.png` small-phone: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
 - `011.png` small-phone: Settings › Other ways to sync › Sync with another device, Off
@@ -90,7 +90,7 @@ The app's language: en-AU.
 - `038.png` small-phone: Settings › Viewing photos › Turn photos with two fingers (switched)
   - Turn photos with two fingers: switched on, then back
 - `039.png` small-phone: Settings › Viewing photos › Slide for brightness on photos (switched)
-  - Slide for brightness on photos: switched on, then back
+  - Slide for brightness on photos: switched (no change shown), then back
 - `040.png` small-phone: Settings › Viewing photos › Swipe down to close (switched)
   - Swipe down to close: switched on, then back
 - `041.png` small-phone: Settings › Videos and live photos
@@ -215,7 +215,7 @@ The app's language: en-AU.
   - Where photos were taken, Not allowed. To show where a photo was taken in its details, and to take the place out when you share it. Plenty Gallery never sends it anywhere by itself.: changed the page
   - Where photos were taken, Allowed. To show where a photo was taken in its details, and to take the place out when you share it. Plenty Gallery never sends it anywhere by itself.: opened another app or Android's own screen
   - Change photos without asking, Not allowed. Lets Plenty Gallery move photos to the recycle bin, put them back and save edits without Android asking you each time.: opened another app or Android's own screen
-  - Camera, Not allowed. Only for scanning a code (Receive photos, joining Plenty Connect).: opened another app or Android's own screen
+  - Camera, Not allowed. Only for scanning a code (Receive photos, joining Plenty Connect).: did nothing on screen
   - App permissions: opened another app or Android's own screen
 - `089.png` small-phone: Settings › Make it yours
   - Make it yours: opened Make it yours
