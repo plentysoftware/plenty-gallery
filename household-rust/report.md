@@ -10,7 +10,8 @@ The app's language: en-AU.
 
 - `001.png` normal: joining
 - `002.png` normal: first open 1
-- `003.png` normal: main screen
+- `003.png` normal: first open 2
+- `004.png` normal: main screen
 
 ## Server log
 ```
