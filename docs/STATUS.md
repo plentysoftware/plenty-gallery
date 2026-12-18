@@ -1,6 +1,35 @@
 # Plenty Gallery: status
 
-## Alignment round (18 Dec, on `rust`, goes out with 0.22.0)
+## Alignment round (18 Dec): 0.22.0 ready on `rust` (not released)
+
+**0.22.0 ready:** on Plenty Core 0.32.0 (Core `main` 43bf3ad), `VERSION_CODE` 11, release note `.github/release-note.md`. Runs on `rust`: Build 50252385873 green at 3512610 (`android/gradle.properties` gives Gradle 4 GB). **Paused (18 Dec, the laptop's drive at 58°C).** Household 50252385772 failed: "no Settings button on the main screen" after joining (the pictures are black: Household doesn't allow screenshots first); still to find, with the Screens run's pictures. Screens queued; it needs Core v0.32.0 with the screens check's dialog fix (Plenty Clock's STATUS)..
+
+- **Transfer between devices:** Share opened no share sheet: Gallery's copy went to a file picker as Save did (`take_copy` ignored which button). It opens Android's share sheet now (`share_bytes`). Send to a device nearby, From a file and Scan another device's code did nothing; `crates/app/src/transfer.rs` answers them (Gallery's file offered once over the Wi-Fi with a code; one brought in from a file or another device; a locked copy asks for its password first).
+- **Permissions:** a row that's already allowed (Where photos were taken, Camera, Photos and videos with all allowed) opens Android's page for the app (it asked again, and Android did nothing; Standard §8.9, alignment 3). With some photos only, Photos and videos still asks, so Android offers more.
+- **Core 0.32.0 (from 0.22.0):** What's stored and the rest through `Tapped::Move`; Help, Plenty Software and the privacy policy through `Tapped::Open`; `export` says Gallery's file has no Plenty Connect details; licence `GPL-3.0-only`; Slint from `plenty-core/tools/slint.sh`; Screens with 180 minutes a screen. With the move come Plenty Core's fixes for every app: About shows the Core version and Privacy is last; wrapped rows no longer drawn over the next; scrolling shared pages keep clear of the gesture bar; tap to type (a swipe over a text box no longer opens the keyboard); first open's buttons scroll with the words at large text; bottom-bar labels keep their room; the screens walk reaches Settings' end and reports one that stops early.
+
+### Feature parity (0.22.0)
+
+Against 0.20.4 (Fossify Gallery) and everything agreed since (part A's passes below, part B on the Pixel).
+
+- [x] Photos, Albums, Favourites, an album; picking; the viewer with pinch zoom; Photos across by pinching; the slideshow with 0.20.4's choices
+- [x] The photo editor (Crop with shapes and Straighten, Adjust, Filters, Draw; Undo, Redo, compare) and the video editor (Trim, Turn, Sound, Save this frame)
+- [x] Turn, Resize, Print, Make a shortcut; Turn, Move and Delete on files other apps made (with All files)
+- [x] Hidden and left-out folders with their own locks; the recycle bin with Undo
+- [x] Share (sealed parcels, QR phone to phone, another app, the location taken out), Waiting for you, Shared with me, Receive photos, the older family share
+- [x] Doors for other apps: Pick and Get content, Edit, Crop, Set as wallpaper
+- [x] The folder widget under 0.20.4's names, Widget style; old pinned shortcuts; the boot job
+- [x] Plenty Connect, Sync with another device and through a folder; Your data; App lock
+- Held (suggestions built, waiting for part B or Declan): FFmpeg's fallback decoders; HEIC and AVIF on Android 8 to 10; Text on photos and videos; Turning the screen (hidden); a live photo's clip playing as it opens.
+
+### Left, and why
+
+- Held items above.
+- The first screen after Start fresh is Android's photo permission (finding 2) and "Allow limited access" isn't offered first (finding 5): Android's own question; the app's no-access page says why. For the phone round.
+- The Kotlin `app/` stays while `tour.yml` opens 0.20.4's viewer and editors by activity (alignment 4): rewriting the tour for the Rust app comes first.
+- Join with the camera denied (finding 1): Core 0.33.0's flow.
+
+## Alignment round, first pass (18 Dec)
 
 - The viewer's Turning the screen is hidden (⋮, Buttons under a photo, and the bar under a photo) until the shell can hold the turn; it said "That comes in the next part of the rewrite." A stored choice of it is kept, just not shown.
 - The reply fallback says "Photos can't be handed back to that app from here." instead of words about the rewrite.
