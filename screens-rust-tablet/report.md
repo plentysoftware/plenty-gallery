@@ -114,7 +114,7 @@ The app's language: en-AU.
 - `050.png` tablet: Settings › Viewing photos › Zoom photos (switched)
   - Zoom photos: switched on, then back
 - `051.png` tablet: Settings › Viewing photos › Sharpest when zoomed in (switched)
-  - Sharpest when zoomed in: switched (no change shown), then back
+  - Sharpest when zoomed in: switched on, then back
 - `052.png` tablet: Settings › Viewing photos › Zoom in all the way (switched)
   - Zoom in all the way: switched on, then back
 - `053.png` tablet: Settings › Viewing photos › Turn photos with two fingers (switched)

@@ -1,9 +1,9 @@
 # screens-rust-tablet: success
 
-- commit: a49e0217e602463fca71b7e442cc0749ae4a54d3
+- commit: d374c0aaab1e42f55c60962f2fb0514cea9411ec
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/50382830519
-- time: 2026-12-18T21:57:42Z
+- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/50402621677
+- time: 2026-12-18T23:52:41Z
 
 ## Errors
 ```
