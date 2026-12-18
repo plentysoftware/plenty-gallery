@@ -1,15 +1,17 @@
-# screens-rust-dark: failure
+# screens-rust-dark: success
 
-- commit: a49e0217e602463fca71b7e442cc0749ae4a54d3
+- commit: d374c0aaab1e42f55c60962f2fb0514cea9411ec
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/50382830519
-- time: 2026-12-18T21:35:50Z
+- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/50402621677
+- time: 2026-12-18T23:57:40Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+walk: dark: Settings › Videos and live photos › Tapping a video, Shows the buttons
+walk: dark: Settings › Videos and live photos › Play them when they open
 walk: dark: Settings › Videos and live photos › Keep iPhone live videos with their photo
 walk: dark: Settings › Editing
 walk: dark: Settings › Editing › When you save an edit, Save a copy
@@ -127,7 +129,5 @@ walk: dark: Settings › About › What's new
 walk: dark: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: dark: Settings › About › Privacy
 walk: dark: Settings › Plenty Software
-131 screenshots, 1 problems: out/report.md
-Every problem found (1, each printed as PROBLEM when found):
-  1. dark: Join Plenty Connect hasn't Scan the QR code, Paste, Join (Scan and Paste go together) (picture 002.png)
+131 screenshots, 0 problems: out/report.md
 ```

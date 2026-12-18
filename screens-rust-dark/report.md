@@ -2,27 +2,27 @@
 
 ## Problems
 
-- dark: Join Plenty Connect hasn't Scan the QR code, Paste, Join (Scan and Paste go together) (picture 002.png)
+None.
 
 The app's language: en-AU.
 
 ## dark
 
 - `001.png` dark: Join Plenty Connect
-  - PROBLEM: dark: Join Plenty Connect hasn't Scan the QR code, Paste, Join (Scan and Paste go together) (picture 002.png)
-  - Join Plenty Connect: Scan and Paste together; backed out to Settings
-- `003.png` dark: main screen
-- `004.png` dark: the Albums tab
+- `002.png` dark: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `003.png` dark: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `004.png` dark: main screen
+- `005.png` dark: the Albums tab
   - Albums tab: pictured
-- `005.png` dark: the Favourites tab
+- `006.png` dark: the Favourites tab
   - Favourites tab: pictured
-- `006.png` dark: Settings
-- `007.png` dark: Settings › Plenty Connect
+- `007.png` dark: Settings
+- `008.png` dark: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-- `008.png` dark: Settings › Plenty Connect › Join Plenty Connect
+- `009.png` dark: Settings › Plenty Connect › Join Plenty Connect
   - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
-- `009.png` dark: Settings › Plenty Connect › Plenty Connect (over the page)
-  - Plenty Connect: changed the page
 - `010.png` dark: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
 - `011.png` dark: Settings › Other ways to sync › Sync with another device, Off
@@ -82,7 +82,7 @@ The app's language: en-AU.
 - `034.png` dark: Settings › Viewing photos › Turning the screen, Like the rest of the phone (over the page)
   - Turning the screen, Like the rest of the phone: opened a dialog
 - `035.png` dark: Settings › Viewing photos › Zoom photos (switched)
-  - Zoom photos: switched (no change shown), then back
+  - Zoom photos: switched on, then back
 - `036.png` dark: Settings › Viewing photos › Sharpest when zoomed in (switched)
   - Sharpest when zoomed in: switched on, then back
 - `037.png` dark: Settings › Viewing photos › Zoom in all the way (switched)
@@ -90,7 +90,7 @@ The app's language: en-AU.
 - `038.png` dark: Settings › Viewing photos › Turn photos with two fingers (switched)
   - Turn photos with two fingers: switched on, then back
 - `039.png` dark: Settings › Viewing photos › Slide for brightness on photos (switched)
-  - Slide for brightness on photos: switched (no change shown), then back
+  - Slide for brightness on photos: switched on, then back
 - `040.png` dark: Settings › Viewing photos › Swipe down to close (switched)
   - Swipe down to close: switched on, then back
 - `041.png` dark: Settings › Videos and live photos
@@ -216,7 +216,7 @@ The app's language: en-AU.
   - Where photos were taken, Allowed. To show where a photo was taken in its details, and to take the place out when you share it. Plenty Gallery never sends it anywhere by itself.: opened another app or Android's own screen
   - Change photos without asking, Not allowed. Lets Plenty Gallery move photos to the recycle bin, put them back and save edits without Android asking you each time.: opened another app or Android's own screen
   - Camera, Not allowed. Only for scanning a code (Receive photos, joining Plenty Connect).: opened another app or Android's own screen
-  - App permissions: opened another app or Android's own screen
+  - App permissions: did nothing on screen
 - `089.png` dark: Settings › Make it yours
   - Make it yours: opened Make it yours
 - `090.png` dark: Settings › Make it yours › Add a folder widget (over the page)
@@ -230,7 +230,7 @@ The app's language: en-AU.
 - `094.png` dark: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
 - `095.png` dark: Settings › Make it yours › Same colours in every Plenty app (switched)
-  - Same colours in every Plenty app: switched (no change shown), then back
+  - Same colours in every Plenty app: switched on, then back
 - `096.png` dark: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
 - `097.png` dark: Settings › Make it yours › Corners, Round (over the page)
