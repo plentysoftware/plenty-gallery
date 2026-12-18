@@ -238,6 +238,13 @@ fn read_picked(p: &ShellPhone, address: &str) -> Option<Picked> {
 }
 
 impl crate::AppPhone for Android<'static> {
+    fn genuine(&self) -> Option<bool> {
+        match plenty_privacy::genuine::verdict(&plenty_shell::signer::digests(self.0)) {
+            plenty_privacy::genuine::Genuine::Yes => Some(true),
+            plenty_privacy::genuine::Genuine::NotOurs => Some(false),
+            plenty_privacy::genuine::Genuine::Unknown => None,
+        }
+    }
     fn open_link(&self, url: &str) {
         let _ = plenty_shell::files::open_link(self.0, url);
     }
@@ -287,7 +294,7 @@ impl crate::AppPhone for Android<'static> {
                 )
             })
             .collect();
-        plenty_shell::files::share_files(self.0, &files, "Plenty Gallery")
+        plenty_shell::files::share_files(self.0, &private_copies(self.0, files), "Plenty Gallery")
     }
     fn save_file(
         &self,
@@ -600,6 +607,9 @@ impl crate::AppPhone for Android<'static> {
 
 /// Gallery's background jobs: the parcels round (Shared with me), and looking again for new photos.
 fn background_hook(job: &str, p: &ShellPhone) -> bool {
+    // offline mode, the proxy and What this app sent hold for a job run without the app open too
+    crate::sent_dir(p.files());
+    let _ = crate::apply_outside(&kept::lock(&kept::kept(&Android(p))).state.shared);
     let phone = Android(p);
     if job.starts_with(jobs::SYNC) {
         kept::round(&phone);
@@ -898,6 +908,7 @@ fn android_main(app: slint::android::AndroidApp) {
     let Ok(phone) = ShellPhone::kept(&app2) else {
         return;
     };
+    crate::sent_dir(phone.files());
     make_channels(phone);
     let opened = opened_place(phone);
     if let Ok(w) = GalleryWindow::new() {
@@ -915,4 +926,49 @@ plenty_shell::app_hooks! {
     notification: notification_hook,
     widget: widget_hook,
     alarm: alarm_hook,
+}
+
+/// Share privately and plain file names (Privacy and security, both on to start): each file goes out as a copy with
+/// the location and hidden details taken out, named plainly ("photo-1.jpg"). A file that can't be cleaned goes as it
+/// is. With both off, the files go as they are.
+fn private_copies(
+    p: &ShellPhone,
+    files: Vec<(std::path::PathBuf, String)>,
+) -> Vec<(std::path::PathBuf, String)> {
+    let (strip, plain) = crate::share_switches();
+    if !strip && !plain {
+        return files;
+    }
+    files
+        .into_iter()
+        .enumerate()
+        .map(|(i, (path, mime))| {
+            let original = path
+                .file_name()
+                .map(|n| n.to_string_lossy().to_string())
+                .unwrap_or_default();
+            let n = u32::try_from(i + 1).unwrap_or(1);
+            let name = plenty_privacy::names::shared_name(plain, &original, n);
+            let Some(to) = plenty_shell::files::shared_file(p, &name) else {
+                return (path, mime);
+            };
+            let done = if to == path {
+                // already the shared copy: cleaned where it is
+                !strip
+                    || std::fs::read(&path)
+                        .ok()
+                        .and_then(|b| plenty_privacy::strip::strip_bytes(&b, &original).ok())
+                        .is_some_and(|(clean, _)| std::fs::write(&path, clean).is_ok())
+            } else if strip {
+                plenty_privacy::strip::strip_file(&path, &to, &original).is_ok()
+            } else {
+                std::fs::copy(&path, &to).is_ok()
+            };
+            if done {
+                (to, mime)
+            } else {
+                (path, mime)
+            }
+        })
+        .collect()
 }
