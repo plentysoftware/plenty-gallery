@@ -4,41 +4,42 @@
 
 None.
 
+The app's language: en-AU.
+
+(sideways: Android didn't turn the screen; it's made 2400 × 1080 instead)
+
 ## sideways
 
-- `001.png` sideways: main screen
-- `002.png` sideways: Settings
-- `003.png` sideways: Settings › Plenty Connect
+- `001.png` sideways: Join Plenty Connect
+- `002.png` sideways: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `003.png` sideways: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `004.png` sideways: main screen
+- `005.png` sideways: the Albums tab
+  - Albums tab: pictured
+- `006.png` sideways: the Favourites tab
+  - Favourites tab: pictured
+- `007.png` sideways: Settings
+- `008.png` sideways: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-  - Scan the QR code: opened another app or Android's own screen
-- `004.png` sideways: Settings › Plenty Connect › OK (over the page)
-  - OK: changed the page
-- `005.png` sideways: Settings › Plenty Connect › Paste a join link (over the page)
-  - Paste a join link: opened a dialog
-- `006.png` sideways: Settings › Other ways to sync
+- `009.png` sideways: Settings › Plenty Connect › Join Plenty Connect
+  - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
+- `010.png` sideways: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-- `007.png` sideways: Settings › Other ways to sync › Sync with another device, Off
+- `011.png` sideways: Settings › Other ways to sync › Sync with another device, Off
   - Sync with another device, Off: opened Sync with another device
-- `008.png` sideways: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+- `012.png` sideways: Settings › Other ways to sync › Sync with another device, Off › Pair a device
   - Pair a device: opened Pair a device
-- `009.png` sideways: Settings › Other ways to sync › Sync through a folder, Off
+- `013.png` sideways: Settings › Other ways to sync › Sync through a folder, Off
   - Sync through a folder, Off: opened Sync through a folder
   - Choose folder, None: opened another app or Android's own screen
-- `010.png` sideways: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
-  - Lock the sync files, With the backup password: opened a dialog
-- `011.png` sideways: Settings › Your data
+  - Lock the sync files, With the backup password: did nothing on screen
+- `014.png` sideways: Settings › Your data
   - Your data: opened Your data
   - Choose what to export: did nothing on screen
   - Choose what to import: did nothing on screen
-- `012.png` sideways: Settings › Your data › Transfer between devices
-  - Transfer between devices: opened Move your data
-- `013.png` sideways: Settings › Your data › Transfer between devices › Save to a folder (over the page)
-  - Save to a folder: opened a dialog
-- `014.png` sideways: Settings › Your data › Transfer between devices › Share (over the page)
-  - Share: opened a dialog
-  - Send to a device nearby: did nothing on screen
-  - From a file: did nothing on screen
-  - Scan another device's code: did nothing on screen
+  - Transfer between devices: did nothing on screen
   - Favourites, folders and settings. A .json file Plenty Gallery (and 0.20.4) can bring back in: opened another app or Android's own screen
   - Bring in a file. Gallery's own .json, or a .zip of photos from another phone: opened another app or Android's own screen
 - `015.png` sideways: Settings › Your data › What's stored (over the page)
@@ -47,136 +48,199 @@ None.
   - Recycle bin: opened Recycle bin
 - `017.png` sideways: Settings › Recycle bin › Use the recycle bin (switched)
   - Use the recycle bin: switched on, then back
-- `018.png` sideways: Settings › Recycle bin › Cancel (over the page)
-  - Cancel: changed the page
-- `019.png` sideways: Settings › Viewing photos
+- `018.png` sideways: Settings › Viewing photos
   - Viewing photos: opened Viewing photos
-- `020.png` sideways: Settings › Viewing photos › Photos across, 4 across (over the page)
+- `019.png` sideways: Settings › Viewing photos › Photos across, 4 across (over the page)
   - Photos across, 4 across: opened a dialog
-- `021.png` sideways: Settings › Viewing photos › Memories. Photos from this day in earlier years (switched)
-  - Memories. Photos from this day in earlier years: switched on, then back
-- `022.png` sideways: Settings › Viewing photos › Memories (switched)
-  - Memories: switched on, then back
-- `023.png` sideways: Settings › Viewing photos › Fill the squares (switched)
+- `020.png` sideways: Settings › Viewing photos › Memories. Photos from this day in earlier years (switched)
+  - Memories. Photos from this day in earlier years: switched (no change shown), then back
+- `021.png` sideways: Settings › Viewing photos › Memories (switched)
+  - Memories: switched (no change shown), then back
+- `022.png` sideways: Settings › Viewing photos › Fill the squares (switched)
   - Fill the squares: switched on, then back
-- `024.png` sideways: Settings › Viewing photos › Show file names (switched)
+- `023.png` sideways: Settings › Viewing photos › Show file names (switched)
   - Show file names: switched on, then back
-- `025.png` sideways: Settings › Viewing photos › Black behind photos (switched)
+- `024.png` sideways: Settings › Viewing photos › Black behind photos (switched)
   - Black behind photos: switched on, then back
-- `026.png` sideways: Settings › Viewing photos › Full brightness for photos (switched)
+- `025.png` sideways: Settings › Viewing photos › Full brightness for photos (switched)
   - Full brightness for photos: switched on, then back
-- `027.png` sideways: Settings › Viewing photos › Hide the buttons when a photo opens (switched)
+- `026.png` sideways: Settings › Viewing photos › Hide the buttons when a photo opens (switched)
   - Hide the buttons when a photo opens: switched on, then back
-- `028.png` sideways: Settings › Viewing photos › Show details on photos (switched)
+- `027.png` sideways: Settings › Viewing photos › Show details on photos (switched)
   - Show details on photos: switched on, then back
-- `029.png` sideways: Settings › Viewing photos › Keep the screen on (switched)
+- `028.png` sideways: Settings › Viewing photos › Keep the screen on (switched)
   - Keep the screen on: switched on, then back
-- `030.png` sideways: Settings › Viewing photos › Turning the screen, Like the rest of the phone (over the page)
+- `029.png` sideways: Settings › Viewing photos › Turning the screen, Like the rest of the phone (over the page)
   - Turning the screen, Like the rest of the phone: opened a dialog
-- `031.png` sideways: Settings › Viewing photos › Zoom photos (switched)
+- `030.png` sideways: Settings › Viewing photos › Zoom photos (switched)
   - Zoom photos: switched on, then back
-- `032.png` sideways: Settings › Viewing photos › Sharpest when zoomed in (switched)
+- `031.png` sideways: Settings › Viewing photos › Sharpest when zoomed in (switched)
   - Sharpest when zoomed in: switched on, then back
-- `033.png` sideways: Settings › Viewing photos › Zoom in all the way (switched)
+- `032.png` sideways: Settings › Viewing photos › Zoom in all the way (switched)
   - Zoom in all the way: switched on, then back
-- `034.png` sideways: Settings › Viewing photos › Turn photos with two fingers (switched)
+- `033.png` sideways: Settings › Viewing photos › Turn photos with two fingers (switched)
   - Turn photos with two fingers: switched on, then back
-- `035.png` sideways: Settings › Viewing photos › Slide for brightness on photos (switched)
+- `034.png` sideways: Settings › Viewing photos › Slide for brightness on photos (switched)
   - Slide for brightness on photos: switched on, then back
-- `036.png` sideways: Settings › Viewing photos › Swipe down to close (switched)
+- `035.png` sideways: Settings › Viewing photos › Swipe down to close (switched)
   - Swipe down to close: switched on, then back
-- `037.png` sideways: Settings › Videos and live photos
+- `036.png` sideways: Settings › Videos and live photos
   - Videos and live photos: opened Videos and live photos
-- `038.png` sideways: Settings › Videos and live photos › Play videos when they open (switched)
+- `037.png` sideways: Settings › Videos and live photos › Play videos when they open (switched)
   - Play videos when they open: switched on, then back
-- `039.png` sideways: Settings › Videos and live photos › Play videos again when they end (switched)
-  - Play videos again when they end: switched on, then back
-- `040.png` sideways: Settings › Videos and live photos › Pick up where you left off (switched)
+- `038.png` sideways: Settings › Videos and live photos › Play videos again when they end (switched)
+  - Play videos again when they end: switched (no change shown), then back
+- `039.png` sideways: Settings › Videos and live photos › Pick up where you left off (switched)
   - Pick up where you left off: switched on, then back
-- `041.png` sideways: Settings › Videos and live photos › Slide for brightness and volume (switched)
+- `040.png` sideways: Settings › Videos and live photos › Slide for brightness and volume (switched)
   - Slide for brightness and volume: switched on, then back
-- `042.png` sideways: Settings › Videos and live photos › Tapping a video, Shows the buttons (over the page)
+- `041.png` sideways: Settings › Videos and live photos › Tapping a video, Shows the buttons (over the page)
   - Tapping a video, Shows the buttons: opened a dialog
-- `043.png` sideways: Settings › Videos and live photos › Play them when they open (switched)
+- `042.png` sideways: Settings › Videos and live photos › Play them when they open (switched)
   - Play them when they open: switched on, then back
-- `044.png` sideways: Settings › Videos and live photos › Keep iPhone live videos with their photo (switched)
+- `043.png` sideways: Settings › Videos and live photos › Keep iPhone live videos with their photo (switched)
   - Keep iPhone live videos with their photo: switched on, then back
-- `045.png` sideways: Settings › Editing
-  - Editing: opened Editing
-- `046.png` sideways: Settings › Editing › When you save an edit, Save a copy (over the page)
-  - When you save an edit, Save a copy: opened a dialog
-- `047.png` sideways: Settings › Sharing
+  - Editing: did nothing on screen
+- `044.png` sideways: Settings › Sharing
   - Sharing: opened Sharing
-- `048.png` sideways: Settings › Sharing › Save them straight away. Into Pictures › Shared with me, with no tap (switched)
+- `045.png` sideways: Settings › Sharing › Save them straight away. Into Pictures › Shared with me, with no tap (switched)
   - Save them straight away. Into Pictures › Shared with me, with no tap: switched on, then back
-- `049.png` sideways: Settings › Sharing › Save them straight away (switched)
+- `046.png` sideways: Settings › Sharing › Save them straight away (switched)
   - Save them straight away: switched on, then back
-- `050.png` sideways: Settings › Sharing › On mobile data too. Off: they wait for Wi-Fi (switched)
-  - On mobile data too. Off: they wait for Wi-Fi: switched on, then back
-- `051.png` sideways: Settings › Sharing › On mobile data too (switched)
-  - On mobile data too: switched on, then back
-- `052.png` sideways: Settings › Sharing › Where they go, Pictures › Shared with me (over the page)
+- `047.png` sideways: Settings › Sharing › On mobile data too. Off: they wait for Wi-Fi (switched)
+  - On mobile data too. Off: they wait for Wi-Fi: switched (no change shown), then back
+- `048.png` sideways: Settings › Sharing › On mobile data too (switched)
+  - On mobile data too: switched (no change shown), then back
+- `049.png` sideways: Settings › Sharing › Where they go, Pictures › Shared with me (over the page)
   - Where they go, Pictures › Shared with me: changed the page
-- `053.png` sideways: Settings › Sharing › Take out where they were taken (switched)
+- `050.png` sideways: Settings › Sharing › Take out where they were taken (switched)
   - Take out where they were taken: switched on, then back
-- `054.png` sideways: Settings › Folders and albums
+- `051.png` sideways: Settings › Folders and albums
   - Folders and albums: opened Folders and albums
-- `055.png` sideways: Settings › Folders and albums › Left out folders. 0
+- `052.png` sideways: Settings › Folders and albums › Left out folders. 0
   - Left out folders. 0: opened Left out folders
-- `056.png` sideways: Settings › Folders and albums › Left out folders. 0 › Add a folder (over the page)
+- `053.png` sideways: Settings › Folders and albums › Left out folders. 0 › Add a folder (over the page)
   - Add a folder: opened a dialog
-- `057.png` sideways: Settings › Folders and albums › Lock left out folders (switched)
-  - Lock left out folders: switched on, then back
-- `058.png` sideways: Settings › Folders and albums › Pattern (switched)
-  - Pattern: switched on, then back
-- `059.png` sideways: Settings › Folders and albums › PIN (switched)
-  - PIN: switched on, then back
-- `060.png` sideways: Settings › Folders and albums › Fingerprint (switched)
-  - Fingerprint: switched on, then back
-  - Extra folders. 0: did nothing on screen
-- `061.png` sideways: Settings › Folders and albums › Show hidden folders (switched)
-  - Show hidden folders: switched (no change shown), then back
-- `062.png` sideways: Settings › Folders and albums › Cancel (over the page)
-  - Cancel: changed the page
-- `063.png` sideways: Settings › Folders and albums › Keep the date when moving (switched)
-  - Keep the date when moving: switched on, then back
-- `064.png` sideways: Settings › Folders and albums › Use the recycle bin (switched)
+- `054.png` sideways: Settings › Folders and albums › Lock left out folders (switched)
+  - Lock left out folders: switched (no change shown), then back
+- `055.png` sideways: Settings › Folders and albums › Extra folders. 0
+  - Extra folders. 0: opened Extra folders
+- `056.png` sideways: Settings › Folders and albums › Extra folders. 0 › Add a folder (over the page)
+  - Add a folder: opened a dialog
+- `057.png` sideways: Settings › Folders and albums › Show hidden folders (switched)
+  - Show hidden folders: switched on, then back
+- `058.png` sideways: Settings › Folders and albums › Keep the date when moving (switched)
+  - Keep the date when moving: switched (no change shown), then back
+- `059.png` sideways: Settings › Folders and albums › Use the recycle bin (switched)
   - Use the recycle bin: switched on, then back
-- `065.png` sideways: Settings › Folders and albums › Turn off the bin (over the page)
-  - Turn off the bin: changed the page
-- `066.png` sideways: Settings › Hidden folders
-  - Hidden folders: opened Hidden folders
-- `067.png` sideways: Settings › Hidden folders › Hide a folder (over the page)
-  - Hide a folder: opened a dialog
-- `068.png` sideways: Settings › Hidden folders › Lock hidden folders. Ask for a PIN, pattern or fingerprint before they show (switched)
-  - Lock hidden folders. Ask for a PIN, pattern or fingerprint before they show: switched on, then back
-- `069.png` sideways: Settings › Hidden folders › Pattern (switched)
-  - Pattern: switched on, then back
-- `070.png` sideways: Settings › Hidden folders › PIN (switched)
-  - PIN: switched on, then back
-- `071.png` sideways: Settings › Hidden folders › Fingerprint (switched)
-  - Fingerprint: switched on, then back
-- `072.png` sideways: Settings › Hidden folders › Lock hidden folders (switched)
-  - Lock hidden folders: switched (no change shown), then back
-- `073.png` sideways: Settings › Hidden folders › Cancel (over the page)
+- `060.png` sideways: Settings › Folders and albums › Cancel (over the page)
   - Cancel: changed the page
-- `074.png` sideways: Settings › Notifications
+- `061.png` sideways: Settings › Hidden folders
+  - Hidden folders: opened Hidden folders
+- `062.png` sideways: Settings › Hidden folders › Hide a folder (over the page)
+  - Hide a folder: opened a dialog
+- `063.png` sideways: Settings › Hidden folders › Lock hidden folders. Ask for a PIN, pattern or fingerprint before they show (switched)
+  - Lock hidden folders. Ask for a PIN, pattern or fingerprint before they show: switched on, then back
+- `064.png` sideways: Settings › Hidden folders › Pattern (switched)
+  - Pattern: switched on, then back
+- `065.png` sideways: Settings › Hidden folders › PIN (switched)
+  - PIN: switched (no change shown), then back
+- `066.png` sideways: Settings › Hidden folders › Fingerprint (switched)
+  - Fingerprint: switched on, then back
+  - 1: did nothing on screen
+  - 2: did nothing on screen
+  - 3: did nothing on screen
+  - 4: did nothing on screen
+  - 5: did nothing on screen
+  - 6: did nothing on screen
+- `067.png` sideways: Settings › Hidden folders › Lock hidden folders (switched)
+  - Lock hidden folders: switched (no change shown), then back
+  - 7: did nothing on screen
+  - 8: did nothing on screen
+  - 9: did nothing on screen
+  - (came back to Hidden folders, not Settings)
+  - (Back brought the walk to Settings again: carrying on)
+- `068.png` sideways: Settings › Notifications
   - Notifications: opened Notifications
-- `075.png` sideways: Settings › Notifications › Photos waiting for you. When someone in your family sends you photos or videos (switched)
+- `069.png` sideways: Settings › Notifications › Photos waiting for you. When someone in your family sends you photos or videos (switched)
   - Photos waiting for you. When someone in your family sends you photos or videos: switched on, then back
-- `076.png` sideways: Settings › Notifications › Photos waiting for you (switched)
+- `070.png` sideways: Settings › Notifications › Photos waiting for you (switched)
   - Photos waiting for you: switched on, then back
-- `077.png` sideways: Settings › Notifications › Photos from your family. Sent the older way, from a phone without the newest Plenty Gallery (switched)
-  - Photos from your family. Sent the older way, from a phone without the newest Plenty Gallery: switched on, then back
-- `078.png` sideways: Settings › Notifications › Photos from your family (switched)
-  - Photos from your family: switched on, then back
+- `071.png` sideways: Settings › Notifications › Photos from your family. Sent the older way, from a phone without the newest Plenty Gallery (switched)
+  - Photos from your family. Sent the older way, from a phone without the newest Plenty Gallery: switched (no change shown), then back
+- `072.png` sideways: Settings › Notifications › Photos from your family (switched)
+  - Photos from your family: switched (no change shown), then back
   - Notification settings: opened another app or Android's own screen
-- `079.png` sideways: Settings › Permissions
-  - Permissions: opened Permissions
-  - Notifications, Allowed. To tell you when someone in your family sends you photos.: opened another app or Android's own screen
-- `080.png` sideways: Settings › Permissions › Where photos were taken, Not allowed. To show where a photo was taken in its details, and to take the place out when you share it. Plenty Gallery never sends it anywhere by itself. (over the page)
-  - Where photos were taken, Not allowed. To show where a photo was taken in its details, and to take the place out when you share it. Plenty Gallery never sends it anywhere by itself.: changed the page
-  - Where photos were taken, Allowed. To show where a photo was taken in its details, and to take the place out when you share it. Plenty Gallery never sends it anywhere by itself.: did nothing on screen
-  - Change photos without asking, Not allowed. Lets Plenty Gallery move photos to the recycle bin, put them back and save edits without Android asking you each time.: opened another app or Android's own screen
-  - Camera, Not allowed. Only for scanning a code (Receive photos, joining Plenty Connect).: opened another app or Android's own screen
-  - App permissions: opened another app or Android's own screen
+  - Permissions: did nothing on screen
+- `073.png` sideways: Settings › Make it yours
+  - Make it yours: opened Make it yours
+- `074.png` sideways: Settings › Make it yours › Add a folder widget (over the page)
+  - Add a folder widget: changed the page
+  - Widget style, Match the app: did nothing on screen
+- `075.png` sideways: Settings › Make it yours › Theme, Follow phone (over the page)
+  - Theme, Follow phone: opened a dialog
+- `076.png` sideways: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+- `077.png` sideways: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `078.png` sideways: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `079.png` sideways: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+- `080.png` sideways: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+  - Spacing, Normal: did nothing on screen
+- `081.png` sideways: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog
+  - Accessibility: did nothing on screen
+- `082.png` sideways: Settings › Language and region
+  - Language and region: opened Language and region
+- `083.png` sideways: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `084.png` sideways: Settings › Language and region › Region, As the phone: Australia (over the page)
+  - Region, As the phone: Australia: opened a dialog
+- `085.png` sideways: Settings › Language and region › Format
+  - Format: opened Format
+- `086.png` sideways: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+  - Temperature, Region default: Celsius (°C): did nothing on screen
+- `087.png` sideways: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+  - Currency, Region default: AUD: opened a dialog
+- `088.png` sideways: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+  - Energy, Region default: Kilojoules (kJ): did nothing on screen
+- `089.png` sideways: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (over the page)
+  - Date format, Region default: 18/12/2026: opened a dialog
+  - Time format, Region default: 12-hour: did nothing on screen
+- `090.png` sideways: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+  - Format: did nothing on screen
+- `091.png` sideways: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `092.png` sideways: Settings › Privacy and security › App lock, Off (a list of 12)
+  - App lock, Off: opened a list of 12 choices
+- `093.png` sideways: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+- `094.png` sideways: Settings › Privacy and security › Offline mode (switched)
+  - Offline mode: switched on, then back
+- `095.png` sideways: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+  - Use a proxy or Tor, Off: opened a dialog
+- `096.png` sideways: Settings › Privacy and security › What this app sent. Nothing this month
+  - What this app sent. Nothing this month: opened What this app sent
+- `097.png` sideways: Settings › Privacy and security › Share privately (switched)
+  - Share privately: switched on, then back
+- `098.png` sideways: Settings › Privacy and security › Plain file names (switched)
+  - Plain file names: switched on, then back
+- `099.png` sideways: Settings › Help (over the page)
+  - Help: opened a dialog
+- `100.png` sideways: Settings › About
+  - About: opened About
+- `101.png` sideways: Settings › About › App version, 0.22.0 (over the page)
+  - App version, 0.22.0: changed the page
+- `102.png` sideways: Settings › About › Core version, 0.33.0 (over the page)
+  - Core version, 0.33.0: changed the page
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - What's new: opened another app or Android's own screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
+  - Privacy: opened another app or Android's own screen
+  - Plenty Software: opened another app or Android's own screen
