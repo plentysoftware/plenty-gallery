@@ -75,7 +75,7 @@ The app's language: en-AU.
 - `030.png` sideways: Settings › Viewing photos › Zoom photos (switched)
   - Zoom photos: switched on, then back
 - `031.png` sideways: Settings › Viewing photos › Sharpest when zoomed in (switched)
-  - Sharpest when zoomed in: switched on, then back
+  - Sharpest when zoomed in: switched (no change shown), then back
 - `032.png` sideways: Settings › Viewing photos › Zoom in all the way (switched)
   - Zoom in all the way: switched on, then back
 - `033.png` sideways: Settings › Viewing photos › Turn photos with two fingers (switched)
@@ -130,7 +130,7 @@ The app's language: en-AU.
 - `057.png` sideways: Settings › Folders and albums › Show hidden folders (switched)
   - Show hidden folders: switched on, then back
 - `058.png` sideways: Settings › Folders and albums › Keep the date when moving (switched)
-  - Keep the date when moving: switched (no change shown), then back
+  - Keep the date when moving: switched on, then back
 - `059.png` sideways: Settings › Folders and albums › Use the recycle bin (switched)
   - Use the recycle bin: switched on, then back
 - `060.png` sideways: Settings › Folders and albums › Cancel (over the page)
@@ -171,73 +171,82 @@ The app's language: en-AU.
 - `072.png` sideways: Settings › Notifications › Photos from your family (switched)
   - Photos from your family: switched (no change shown), then back
   - Notification settings: opened another app or Android's own screen
-  - Permissions: did nothing on screen
-- `073.png` sideways: Settings › Make it yours
+- `073.png` sideways: Settings › Permissions
+  - Permissions: opened Permissions
+  - Notifications, Allowed. To tell you when someone in your family sends you photos.: opened another app or Android's own screen
+- `074.png` sideways: Settings › Permissions › Where photos were taken, Not allowed. To show where a photo was taken in its details, and to take the place out when you share it. Plenty Gallery never sends it anywhere by itself. (over the page)
+  - Where photos were taken, Not allowed. To show where a photo was taken in its details, and to take the place out when you share it. Plenty Gallery never sends it anywhere by itself.: changed the page
+  - Where photos were taken, Allowed. To show where a photo was taken in its details, and to take the place out when you share it. Plenty Gallery never sends it anywhere by itself.: opened another app or Android's own screen
+  - Change photos without asking, Not allowed. Lets Plenty Gallery move photos to the recycle bin, put them back and save edits without Android asking you each time.: opened another app or Android's own screen
+  - Camera, Not allowed. Only for scanning a code (Receive photos, joining Plenty Connect).: opened another app or Android's own screen
+  - App permissions: opened another app or Android's own screen
+- `075.png` sideways: Settings › Make it yours
   - Make it yours: opened Make it yours
-- `074.png` sideways: Settings › Make it yours › Add a folder widget (over the page)
+- `076.png` sideways: Settings › Make it yours › Add a folder widget (over the page)
   - Add a folder widget: changed the page
   - Widget style, Match the app: did nothing on screen
-- `075.png` sideways: Settings › Make it yours › Theme, Follow phone (over the page)
+- `077.png` sideways: Settings › Make it yours › Theme, Follow phone (over the page)
   - Theme, Follow phone: opened a dialog
-- `076.png` sideways: Settings › Make it yours › App colour (a list of 10)
+- `078.png` sideways: Settings › Make it yours › App colour (a list of 10)
   - App colour: opened a list of 10 choices
-- `077.png` sideways: Settings › Make it yours › Accent (a list of 10)
+- `079.png` sideways: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
-- `078.png` sideways: Settings › Make it yours › Same colours in every Plenty app (switched)
+- `080.png` sideways: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
-- `079.png` sideways: Settings › Make it yours › Style, Plenty (over the page)
+- `081.png` sideways: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-- `080.png` sideways: Settings › Make it yours › Corners, Round (over the page)
+- `082.png` sideways: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-  - Spacing, Normal: did nothing on screen
-- `081.png` sideways: Settings › Make it yours › Names under the tabs, Always (over the page)
+- `083.png` sideways: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+- `084.png` sideways: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
   - Accessibility: did nothing on screen
-- `082.png` sideways: Settings › Language and region
+- `085.png` sideways: Settings › Language and region
   - Language and region: opened Language and region
-- `083.png` sideways: Settings › Language and region › Language, English (over the page)
+- `086.png` sideways: Settings › Language and region › Language, English (over the page)
   - Language, English: opened a dialog
-- `084.png` sideways: Settings › Language and region › Region, As the phone: Australia (over the page)
+- `087.png` sideways: Settings › Language and region › Region, As the phone: Australia (over the page)
   - Region, As the phone: Australia: opened a dialog
-- `085.png` sideways: Settings › Language and region › Format
+- `088.png` sideways: Settings › Language and region › Format
   - Format: opened Format
-- `086.png` sideways: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+- `089.png` sideways: Settings › Language and region › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
   - Temperature, Region default: Celsius (°C): did nothing on screen
-- `087.png` sideways: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+- `090.png` sideways: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
   - Currency, Region default: AUD: opened a dialog
-- `088.png` sideways: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+- `091.png` sideways: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
   - Energy, Region default: Kilojoules (kJ): did nothing on screen
-- `089.png` sideways: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (over the page)
+- `092.png` sideways: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (over the page)
   - Date format, Region default: 18/12/2026: opened a dialog
   - Time format, Region default: 12-hour: did nothing on screen
-- `090.png` sideways: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+- `093.png` sideways: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
   - Format: did nothing on screen
-- `091.png` sideways: Settings › Privacy and security
+- `094.png` sideways: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `092.png` sideways: Settings › Privacy and security › App lock, Off (a list of 12)
+- `095.png` sideways: Settings › Privacy and security › App lock, Off (a list of 12)
   - App lock, Off: opened a list of 12 choices
-- `093.png` sideways: Settings › Privacy and security › Hide from screenshots (switched)
+- `096.png` sideways: Settings › Privacy and security › Hide from screenshots (switched)
   - Hide from screenshots: switched on, then back
-- `094.png` sideways: Settings › Privacy and security › Offline mode (switched)
+- `097.png` sideways: Settings › Privacy and security › Offline mode (switched)
   - Offline mode: switched on, then back
-- `095.png` sideways: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+- `098.png` sideways: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
   - Use a proxy or Tor, Off: opened a dialog
-- `096.png` sideways: Settings › Privacy and security › What this app sent. Nothing this month
+- `099.png` sideways: Settings › Privacy and security › What this app sent. Nothing this month
   - What this app sent. Nothing this month: opened What this app sent
-- `097.png` sideways: Settings › Privacy and security › Share privately (switched)
-  - Share privately: switched on, then back
-- `098.png` sideways: Settings › Privacy and security › Plain file names (switched)
+- `100.png` sideways: Settings › Privacy and security › Share privately (switched)
+  - Share privately: switched (no change shown), then back
+- `101.png` sideways: Settings › Privacy and security › Plain file names (switched)
   - Plain file names: switched on, then back
-- `099.png` sideways: Settings › Help (over the page)
+- `102.png` sideways: Settings › Help (over the page)
   - Help: opened a dialog
-- `100.png` sideways: Settings › About
+- `103.png` sideways: Settings › About
   - About: opened About
-- `101.png` sideways: Settings › About › App version, 0.22.0 (over the page)
+- `104.png` sideways: Settings › About › App version, 0.22.0 (over the page)
   - App version, 0.22.0: changed the page
-- `102.png` sideways: Settings › About › Core version, 0.33.0 (over the page)
+- `105.png` sideways: Settings › About › Core version, 0.33.0 (over the page)
   - Core version, 0.33.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
   - What's new: opened another app or Android's own screen

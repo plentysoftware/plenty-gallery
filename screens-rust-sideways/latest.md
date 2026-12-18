@@ -1,21 +1,15 @@
 # screens-rust-sideways: success
 
-- commit: a49e0217e602463fca71b7e442cc0749ae4a54d3
+- commit: d374c0aaab1e42f55c60962f2fb0514cea9411ec
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/50382830519
-- time: 2026-12-18T21:44:15Z
+- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/50402621677
+- time: 2026-12-18T23:49:36Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: sideways: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password
-walk: sideways: Settings › Your data
-walk: sideways: Settings › Your data › Choose what to export
-walk: sideways: Settings › Your data › Choose what to import
-walk: sideways: Settings › Your data › Transfer between devices
-walk: sideways: Settings › Your data › Favourites, folders and settings. A .json file Plenty Gallery (and 0.20.4) can bring back in
 walk: sideways: Settings › Your data › Bring in a file. Gallery's own .json, or a .zip of photos from another phone
 walk: sideways: Settings › Your data › What's stored
 walk: sideways: Settings › Recycle bin
@@ -87,6 +81,12 @@ walk: sideways: Settings › Notifications › Photos from your family. Sent the
 walk: sideways: Settings › Notifications › Photos from your family
 walk: sideways: Settings › Notifications › Notification settings
 walk: sideways: Settings › Permissions
+walk: sideways: Settings › Permissions › Notifications, Allowed. To tell you when someone in your family sends you photos.
+walk: sideways: Settings › Permissions › Where photos were taken, Not allowed. To show where a photo was taken in its details, and to take the place out when you share it. Plenty Gallery never sends it anywhere by itself.
+walk: sideways: Settings › Permissions › Where photos were taken, Allowed. To show where a photo was taken in its details, and to take the place out when you share it. Plenty Gallery never sends it anywhere by itself.
+walk: sideways: Settings › Permissions › Change photos without asking, Not allowed. Lets Plenty Gallery move photos to the recycle bin, put them back and save edits without Android asking you each time.
+walk: sideways: Settings › Permissions › Camera, Not allowed. Only for scanning a code (Receive photos, joining Plenty Connect).
+walk: sideways: Settings › Permissions › App permissions
 walk: sideways: Settings › Make it yours
 walk: sideways: Settings › Make it yours › Add a folder widget
 walk: sideways: Settings › Make it yours › Widget style, Match the app
@@ -129,5 +129,5 @@ walk: sideways: Settings › About › What's new
 walk: sideways: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: sideways: Settings › About › Privacy
 walk: sideways: Settings › Plenty Software
-102 screenshots, 0 problems: out/report.md
+105 screenshots, 0 problems: out/report.md
 ```
