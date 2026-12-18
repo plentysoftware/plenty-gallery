@@ -2,7 +2,7 @@
 
 ## Problems
 
-- normal: no Settings button on the main screen
+- normal: no Settings button on the main screen (picture 005.png)
 
 The app's language: en-AU.
 
@@ -12,6 +12,7 @@ The app's language: en-AU.
 - `002.png` normal: first open 1
 - `003.png` normal: first open 2
 - `004.png` normal: main screen
+  - PROBLEM: normal: no Settings button on the main screen (picture 005.png)
 
 ## Server log
 ```
