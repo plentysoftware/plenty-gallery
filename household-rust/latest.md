@@ -1,133 +1,133 @@
-# household-rust: cancelled
+# household-rust: failure
 
-- commit: b776e55c4da678cebaca48896d1e6a10fa7aeac5
+- commit: a49e0217e602463fca71b7e442cc0749ae4a54d3
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/50378190477
-- time: 2026-12-18T20:33:58Z
+- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/50382830673
+- time: 2026-12-18T22:26:29Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-> Task :app:compileDebugJavaWithJavac
-> Task :app:compressDebugJavaRes NO-SOURCE
-> Task :shell:compressDebugJavaRes NO-SOURCE
-> Task :app:mergeDebugJavaResource
-> Task :app:desugarDebugFileDependencies
-> Task :app:checkDebugDuplicateClasses
-> Task :shell:bundleLibRuntimeToDirDebug
-> Task :shell:writeDebugAarMetadata
-> Task :app:mapDebugSourceSetPaths
-> Task :app:checkDebugAarMetadata
-> Task :app:compileDebugNavigationResources
-> Task :app:createDebugCompatibleScreenManifests
-> Task :app:extractDeepLinksDebug
-> Task :shell:extractDeepLinksDebug
-> Task :app:mergeDebugResources
-
-> Task :shell:processDebugManifest
-/home/runner/work/plenty-gallery/plenty-gallery/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:108:9-109:96 Warning:
-	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:108 to replace other declarations but no other declaration present
-
-> Task :app:processDebugMainManifest
-/home/runner/work/plenty-gallery/plenty-gallery/android/app/src/main/AndroidManifest.xml:30:37-70 Warning:
-	android:extractNativeLibs should not be specified in this source AndroidManifest.xml file. See https://d.android.com/guide/topics/manifest/application-element#extractNativeLibs for more information.
-The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
-/home/runner/work/plenty-gallery/plenty-gallery/android/app/src/debug/AndroidManifest.xml Warning:
-	uses-permission#android.permission.USE_FINGERPRINT was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-/home/runner/work/plenty-gallery/plenty-gallery/android/app/src/debug/AndroidManifest.xml Warning:
-	uses-permission#android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-
-> Task :app:processDebugManifest
-> Task :shell:mapDebugSourceSetPaths
-> Task :app:processDebugManifestForPackage
-> Task :shell:compileDebugLibraryResources
-> Task :app:mergeDebugJniLibFolders
-> Task :shell:mergeDebugJniLibFolders
-> Task :shell:mergeDebugNativeLibs NO-SOURCE
-> Task :shell:copyDebugJniLibsProjectOnly
-> Task :app:mergeLibDexDebug
-> Task :app:validateSigningDebug
-> Task :app:writeDebugAppMetadata
-> Task :app:writeDebugSigningConfigVersions
-> Task :app:mergeDebugNativeLibs
-> Task :shell:checkDebugAarMetadata
-> Task :shell:stripDebugDebugSymbols NO-SOURCE
-> Task :shell:copyDebugJniLibsProjectAndLocalJars
-
-> Task :app:stripDebugDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libplenty_gallery.so. Run with --info option to learn more.
-
-> Task :app:processDebugResources
-> Task :shell:extractDebugAnnotations
-> Task :app:dexBuilderDebug
-> Task :shell:extractDeepLinksForAarDebug
-> Task :shell:mergeDebugGeneratedProguardFiles
-> Task :app:mergeProjectDexDebug
-> Task :shell:mergeDebugConsumerProguardFiles
-> Task :shell:prepareDebugArtProfile
-> Task :shell:prepareLintJarForPublish
-> Task :shell:mergeDebugJavaResource
-> Task :shell:syncDebugLibJars
-> Task :shell:bundleDebugAar
-> Task :shell:assembleDebug
-> Task :app:mergeExtDexDebug
-
-> Task :app:packageDebug
-There are no .so files available to package in the APK for arm64-v8a.
-There are no .so files available to package in the APK for armeabi-v7a.
-
-> Task :app:createDebugApkListingFileRedirect
-> Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797625063983.json
-
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-gallery/plenty-gallery/android/build/reports/problems/problems-report.html
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD SUCCESSFUL in 39s
-63 actionable tasks: 63 executed
-Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-PROBLEM: normal: no Settings button on the main screen (picture 005.png)
-walk: normal: Settings › Plenty Connect
-walk: normal: Settings › Plenty Connect › Sync now
-walk: normal: Settings › Plenty Connect › Sync now, Synced
-walk: normal: Settings › Plenty Connect › Sync in the background, Every 15 minutes
-walk: normal: Settings › Plenty Connect › Encrypted link, On
-walk: normal: Settings › Plenty Connect › Photos you send to your family (nothing is backed up)
-walk: normal: Settings › Other ways to sync
-walk: normal: Settings › Other ways to sync › Sync with another device, Off
-walk: normal: Settings › Other ways to sync › Sync with another device, Off › Pair a device
-walk: normal: Settings › Other ways to sync › Sync through a folder, Off
-walk: normal: Settings › Other ways to sync › Sync through a folder, Off › Choose folder, None
-walk: normal: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password
-walk: normal: Settings › Your data
-walk: normal: Settings › Your data › Choose what to export
-walk: normal: Settings › Your data › Choose what to import
-walk: normal: Settings › Your data › Transfer between devices
-walk: normal: Settings › Your data › Transfer between devices › Save to a folder
-walk: normal: Settings › Your data › Transfer between devices › Share
-walk: normal: Settings › Your data › Transfer between devices › Send to a device nearby
-walk: normal: Settings › Your data › Transfer between devices › From a file
-walk: normal: Settings › Your data › Favourites, folders and settings. A .json file Plenty Gallery (and 0.20.4) can bring back in
-walk: normal: Settings › Your data › Bring in a file. Gallery's own .json, or a .zip of photos from another phone
-walk: normal: Settings › Your data › What's stored
-walk: normal: Settings › Recycle bin
-walk: normal: Settings › Recycle bin › Use the recycle bin
-walk: normal: Settings › Recycle bin › Cancel
-walk: normal: Settings › Viewing photos
-walk: normal: Settings › Viewing photos › Photos across, 4 across
-walk: normal: Settings › Viewing photos › Memories. Photos from this day in earlier years
-walk: normal: Settings › Viewing photos › Memories
-walk: normal: Settings › Viewing photos › Fill the squares
-walk: normal: Settings › Viewing photos › Show file names
-walk: normal: Settings › Viewing photos › Black behind photos
-walk: normal: Settings › Viewing photos › Full brightness for photos
-walk: normal: Settings › Viewing photos › Hide the buttons when a photo opens
-walk: normal: Settings › Viewing photos › Show details on photos
+walk: normal: Settings › Videos and live photos › Keep iPhone live videos with their photo
+walk: normal: Settings › Editing
+walk: normal: Settings › Editing › When you save an edit, Save a copy
+walk: normal: Settings › Sharing
+walk: normal: Settings › Sharing › Save them straight away. Into Pictures › Shared with me, with no tap
+walk: normal: Settings › Sharing › Save them straight away
+walk: normal: Settings › Sharing › On mobile data too. Off: they wait for Wi-Fi
+walk: normal: Settings › Sharing › On mobile data too
+walk: normal: Settings › Sharing › Where they go, Pictures › Shared with me
+walk: normal: Settings › Sharing › Take out where they were taken
+walk: normal: Settings › Folders and albums
+walk: normal: Settings › Folders and albums › Left out folders. 0
+walk: normal: Settings › Folders and albums › Left out folders. 0 › Add a folder
+walk: normal: Settings › Folders and albums › Lock left out folders
+walk: normal: Settings › Folders and albums › Pattern
+walk: normal: Settings › Folders and albums › PIN
+walk: normal: Settings › Folders and albums › Fingerprint
+walk: normal: Settings › Folders and albums › 1
+walk: normal: Settings › Folders and albums › 2
+walk: normal: Settings › Folders and albums › 3
+walk: normal: Settings › Folders and albums › 4
+walk: normal: Settings › Folders and albums › 5
+walk: normal: Settings › Folders and albums › 6
+walk: normal: Settings › Folders and albums › 7
+walk: normal: Settings › Folders and albums › 8
+walk: normal: Settings › Folders and albums › 9
+walk: normal: Settings › Folders and albums › 0
+walk: normal: Settings › Folders and albums › OK
+walk: normal: Settings › Folders and albums › Cancel
+walk: normal: Settings › Folders and albums › Extra folders. 0
+walk: normal: Settings › Folders and albums › Extra folders. 0 › Add a folder
+walk: normal: Settings › Folders and albums › Show hidden folders
+walk: normal: Settings › Folders and albums › Keep the date when moving
+walk: normal: Settings › Folders and albums › Use the recycle bin
+walk: normal: Settings › Folders and albums › Turn off the bin
+walk: normal: Settings › Hidden folders
+walk: normal: Settings › Hidden folders › Hide a folder
+walk: normal: Settings › Hidden folders › Lock hidden folders. Ask for a PIN, pattern or fingerprint before they show
+walk: normal: Settings › Hidden folders › Pattern
+walk: normal: Settings › Hidden folders › PIN
+walk: normal: Settings › Hidden folders › Fingerprint
+walk: normal: Settings › Hidden folders › 1
+walk: normal: Settings › Hidden folders › 2
+walk: normal: Settings › Hidden folders › 3
+walk: normal: Settings › Hidden folders › 4
+walk: normal: Settings › Hidden folders › 5
+walk: normal: Settings › Hidden folders › 6
+walk: normal: Settings › Hidden folders › 7
+walk: normal: Settings › Hidden folders › 8
+walk: normal: Settings › Hidden folders › 9
+walk: normal: Settings › Hidden folders › 0
+walk: normal: Settings › Hidden folders › OK
+walk: normal: Settings › Hidden folders › Cancel
+walk: normal: Settings › Hidden folders › Lock hidden folders
+walk: normal: Settings › Notifications
+walk: normal: Settings › Notifications › Photos waiting for you. When someone in your family sends you photos or videos
+walk: normal: Settings › Notifications › Photos waiting for you
+walk: normal: Settings › Notifications › Photos from your family. Sent the older way, from a phone without the newest Plenty Gallery
+walk: normal: Settings › Notifications › Photos from your family
+walk: normal: Settings › Notifications › Notification settings
+walk: normal: Settings › Permissions
+walk: normal: Settings › Permissions › Notifications, Allowed. To tell you when someone in your family sends you photos.
+walk: normal: Settings › Permissions › Where photos were taken, Not allowed. To show where a photo was taken in its details, and to take the place out when you share it. Plenty Gallery never sends it anywhere by itself.
+walk: normal: Settings › Permissions › Where photos were taken, Allowed. To show where a photo was taken in its details, and to take the place out when you share it. Plenty Gallery never sends it anywhere by itself.
+walk: normal: Settings › Permissions › Change photos without asking, Not allowed. Lets Plenty Gallery move photos to the recycle bin, put them back and save edits without Android asking you each time.
+walk: normal: Settings › Permissions › Camera, Not allowed. Only for scanning a code (Receive photos, joining Plenty Connect).
+walk: normal: Settings › Permissions › App permissions
+walk: normal: Settings › Make it yours
+walk: normal: Settings › Make it yours › Add a folder widget
+walk: normal: Settings › Make it yours › Widget style, Match the app
+walk: normal: Settings › Make it yours › Theme, Follow phone
+walk: normal: Settings › Make it yours › App colour
+walk: normal: Settings › Make it yours › Accent
+walk: normal: Settings › Make it yours › Same colours in every Plenty app
+walk: normal: Settings › Make it yours › Style, Plenty
+walk: normal: Settings › Make it yours › Corners, Round
+walk: normal: Settings › Make it yours › Spacing, Normal
+walk: normal: Settings › Make it yours › Names under the tabs, Always
+walk: normal: Settings › Accessibility
+walk: normal: Settings › Accessibility › Text size, Normal
+walk: normal: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
+walk: normal: Settings › Accessibility › Bold text
+walk: normal: Settings › Accessibility › High contrast
+walk: normal: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia.
+walk: normal: Settings › Accessibility › Easier reading spacing
+walk: normal: Settings › Accessibility › Show ticks on switches
+walk: normal: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized.
+walk: normal: Settings › Accessibility › Bigger buttons
+walk: normal: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead.
+walk: normal: Settings › Accessibility › No swiping
+walk: normal: Settings › Accessibility › Less motion
+walk: normal: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer.
+walk: normal: Settings › Accessibility › Messages stay longer
+walk: normal: Settings › Accessibility › Phone's accessibility settings
+walk: normal: Settings › Language and region
+walk: normal: Settings › Language and region › Language, English
+walk: normal: Settings › Language and region › Region, As the phone: Australia
+walk: normal: Settings › Language and region › Format
+walk: normal: Settings › Language and region › Format › Units, Region default: Metric
+walk: normal: Settings › Language and region › Format › Temperature, Region default: Celsius (°C)
+walk: normal: Settings › Language and region › Format › Currency, Region default: AUD
+walk: normal: Settings › Language and region › Format › Thousands marks, $1,234.00
+walk: normal: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
+walk: normal: Settings › Language and region › Format › Date format, Region default: 18/12/2026
+walk: normal: Settings › Language and region › Format › Time format, Region default: 12-hour
+walk: normal: Settings › Language and region › Format › First day of the week, Region default: Monday
+walk: normal: Settings › Format
+walk: normal: Settings › Privacy and security
+walk: normal: Settings › Help
+walk: normal: Settings › About
+walk: normal: Settings › About › App version, 0.22.0
+walk: normal: Settings › About › Core version, 0.33.0
+walk: normal: Settings › About › Made by, Plenty Software
+walk: normal: Settings › About › What's new
+walk: normal: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: normal: Settings › About › Privacy
+walk: normal: Settings › Plenty Software
+130 screenshots, 1 problems: out-reinstall/report.md
+Every problem found (1, each printed as PROBLEM when found):
+  1. normal: no Settings button on the main screen (picture 004.png)
 ```
