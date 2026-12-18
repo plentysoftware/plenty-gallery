@@ -1,133 +1,133 @@
-# screens-rust-dark: cancelled
+# screens-rust-dark: failure
 
-- commit: 3512610d6aca3db14513ca23736ede8a67bce9ab
+- commit: a49e0217e602463fca71b7e442cc0749ae4a54d3
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/50252385800
-- time: 2026-12-18T09:02:33Z
+- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/50382830519
+- time: 2026-12-18T21:35:50Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-warning: plenty-gallery@0.22.0:      |             ^^^^^^^^^^^^^^^
-    Finished `release` profile [optimized] target(s) in 2m 10s
-     Copying libraries to /home/runner/work/plenty-gallery/plenty-gallery/crates/app/jniLibs
-To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
-Daemon will be stopped at the end of the build 
-> Task :app:preBuild UP-TO-DATE
-> Task :app:preDebugBuild UP-TO-DATE
-> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
-> Task :app:generateDebugResources
-> Task :app:packageDebugResources
-> Task :shell:preBuild UP-TO-DATE
-> Task :shell:preDebugBuild UP-TO-DATE
-> Task :shell:processDebugNavigationResources
-> Task :app:processDebugNavigationResources
-> Task :shell:generateDebugResources
-> Task :shell:packageDebugResources
-> Task :app:javaPreCompileDebug
-> Task :app:generateDebugAssets UP-TO-DATE
-> Task :shell:generateDebugAssets UP-TO-DATE
-> Task :shell:javaPreCompileDebug
-> Task :shell:parseDebugLocalResources
-> Task :app:parseDebugLocalResources
-> Task :shell:mergeDebugAssets
-> Task :shell:generateDebugRFile
-> Task :app:generateDebugRFile
-> Task :app:mergeDebugAssets
-> Task :shell:compileDebugKotlin NO-SOURCE
-
-> Task :shell:compileDebugJavaWithJavac
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-
-> Task :app:compressDebugAssets
-> Task :shell:bundleLibCompileToJarDebug
-> Task :app:generateDebugGlobalSynthetics
-> Task :app:compileDebugKotlin NO-SOURCE
-> Task :app:compileDebugJavaWithJavac
-> Task :app:compressDebugJavaRes NO-SOURCE
-> Task :shell:compressDebugJavaRes NO-SOURCE
-> Task :app:mergeDebugJavaResource
-> Task :app:desugarDebugFileDependencies
-> Task :app:checkDebugDuplicateClasses
-> Task :shell:bundleLibRuntimeToDirDebug
-> Task :app:mapDebugSourceSetPaths
-> Task :shell:writeDebugAarMetadata
-> Task :app:compileDebugNavigationResources
-> Task :app:checkDebugAarMetadata
-> Task :app:createDebugCompatibleScreenManifests
-> Task :app:extractDeepLinksDebug
-> Task :shell:extractDeepLinksDebug
-> Task :app:mergeDebugResources
-> Task :shell:mapDebugSourceSetPaths
-> Task :shell:compileDebugLibraryResources
-> Task :app:mergeDebugJniLibFolders
-> Task :shell:mergeDebugJniLibFolders
-> Task :shell:mergeDebugNativeLibs NO-SOURCE
-> Task :shell:copyDebugJniLibsProjectOnly
-
-> Task :shell:processDebugManifest
-/home/runner/work/plenty-gallery/plenty-gallery/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:95:9-96:96 Warning:
-	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:95 to replace other declarations but no other declaration present
-
-> Task :app:mergeDebugNativeLibs
-
-> Task :app:processDebugMainManifest
-/home/runner/work/plenty-gallery/plenty-gallery/android/app/src/main/AndroidManifest.xml:30:37-70 Warning:
-	android:extractNativeLibs should not be specified in this source AndroidManifest.xml file. See https://d.android.com/guide/topics/manifest/application-element#extractNativeLibs for more information.
-The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
-/home/runner/work/plenty-gallery/plenty-gallery/android/app/src/debug/AndroidManifest.xml Warning:
-	uses-permission#android.permission.USE_FINGERPRINT was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-/home/runner/work/plenty-gallery/plenty-gallery/android/app/src/debug/AndroidManifest.xml Warning:
-	uses-permission#android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-
-> Task :app:mergeLibDexDebug
-> Task :app:processDebugManifest
-
-> Task :app:stripDebugDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libplenty_gallery.so. Run with --info option to learn more.
-
-> Task :app:validateSigningDebug
-> Task :app:writeDebugAppMetadata
-> Task :app:writeDebugSigningConfigVersions
-> Task :app:mergeExtDexDebug
-> Task :shell:stripDebugDebugSymbols NO-SOURCE
-> Task :app:processDebugManifestForPackage
-> Task :shell:checkDebugAarMetadata
-> Task :shell:copyDebugJniLibsProjectAndLocalJars
-> Task :shell:extractDebugAnnotations
-> Task :shell:extractDeepLinksForAarDebug
-> Task :shell:mergeDebugGeneratedProguardFiles
-> Task :shell:mergeDebugConsumerProguardFiles
-> Task :shell:prepareDebugArtProfile
-> Task :shell:prepareLintJarForPublish
-> Task :shell:mergeDebugJavaResource
-> Task :shell:syncDebugLibJars
-> Task :shell:bundleDebugAar
-> Task :shell:assembleDebug
-> Task :app:processDebugResources
-> Task :app:dexBuilderDebug
-> Task :app:mergeProjectDexDebug
-
-> Task :app:packageDebug
-There are no .so files available to package in the APK for arm64-v8a.
-There are no .so files available to package in the APK for armeabi-v7a.
-
-> Task :app:createDebugApkListingFileRedirect
-> Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797581103642.json
-
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-gallery/plenty-gallery/android/build/reports/problems/problems-report.html
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD SUCCESSFUL in 38s
-63 actionable tasks: 63 executed
-Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
+walk: dark: Settings › Videos and live photos › Keep iPhone live videos with their photo
+walk: dark: Settings › Editing
+walk: dark: Settings › Editing › When you save an edit, Save a copy
+walk: dark: Settings › Sharing
+walk: dark: Settings › Sharing › Save them straight away. Into Pictures › Shared with me, with no tap
+walk: dark: Settings › Sharing › Save them straight away
+walk: dark: Settings › Sharing › On mobile data too. Off: they wait for Wi-Fi
+walk: dark: Settings › Sharing › On mobile data too
+walk: dark: Settings › Sharing › Where they go, Pictures › Shared with me
+walk: dark: Settings › Sharing › Take out where they were taken
+walk: dark: Settings › Folders and albums
+walk: dark: Settings › Folders and albums › Left out folders. 0
+walk: dark: Settings › Folders and albums › Left out folders. 0 › Add a folder
+walk: dark: Settings › Folders and albums › Lock left out folders
+walk: dark: Settings › Folders and albums › Pattern
+walk: dark: Settings › Folders and albums › PIN
+walk: dark: Settings › Folders and albums › Fingerprint
+walk: dark: Settings › Folders and albums › 1
+walk: dark: Settings › Folders and albums › 2
+walk: dark: Settings › Folders and albums › 3
+walk: dark: Settings › Folders and albums › 4
+walk: dark: Settings › Folders and albums › 5
+walk: dark: Settings › Folders and albums › 6
+walk: dark: Settings › Folders and albums › 7
+walk: dark: Settings › Folders and albums › 8
+walk: dark: Settings › Folders and albums › 9
+walk: dark: Settings › Folders and albums › 0
+walk: dark: Settings › Folders and albums › OK
+walk: dark: Settings › Folders and albums › Cancel
+walk: dark: Settings › Folders and albums › Extra folders. 0
+walk: dark: Settings › Folders and albums › Extra folders. 0 › Add a folder
+walk: dark: Settings › Folders and albums › Show hidden folders
+walk: dark: Settings › Folders and albums › Keep the date when moving
+walk: dark: Settings › Folders and albums › Use the recycle bin
+walk: dark: Settings › Folders and albums › Turn off the bin
+walk: dark: Settings › Hidden folders
+walk: dark: Settings › Hidden folders › Hide a folder
+walk: dark: Settings › Hidden folders › Lock hidden folders. Ask for a PIN, pattern or fingerprint before they show
+walk: dark: Settings › Hidden folders › Pattern
+walk: dark: Settings › Hidden folders › PIN
+walk: dark: Settings › Hidden folders › Fingerprint
+walk: dark: Settings › Hidden folders › 1
+walk: dark: Settings › Hidden folders › 2
+walk: dark: Settings › Hidden folders › 3
+walk: dark: Settings › Hidden folders › 4
+walk: dark: Settings › Hidden folders › 5
+walk: dark: Settings › Hidden folders › 6
+walk: dark: Settings › Hidden folders › 7
+walk: dark: Settings › Hidden folders › 8
+walk: dark: Settings › Hidden folders › 9
+walk: dark: Settings › Hidden folders › 0
+walk: dark: Settings › Hidden folders › OK
+walk: dark: Settings › Hidden folders › Cancel
+walk: dark: Settings › Hidden folders › Lock hidden folders
+walk: dark: Settings › Notifications
+walk: dark: Settings › Notifications › Photos waiting for you. When someone in your family sends you photos or videos
+walk: dark: Settings › Notifications › Photos waiting for you
+walk: dark: Settings › Notifications › Photos from your family. Sent the older way, from a phone without the newest Plenty Gallery
+walk: dark: Settings › Notifications › Photos from your family
+walk: dark: Settings › Notifications › Notification settings
+walk: dark: Settings › Permissions
+walk: dark: Settings › Permissions › Notifications, Allowed. To tell you when someone in your family sends you photos.
+walk: dark: Settings › Permissions › Where photos were taken, Not allowed. To show where a photo was taken in its details, and to take the place out when you share it. Plenty Gallery never sends it anywhere by itself.
+walk: dark: Settings › Permissions › Where photos were taken, Allowed. To show where a photo was taken in its details, and to take the place out when you share it. Plenty Gallery never sends it anywhere by itself.
+walk: dark: Settings › Permissions › Change photos without asking, Not allowed. Lets Plenty Gallery move photos to the recycle bin, put them back and save edits without Android asking you each time.
+walk: dark: Settings › Permissions › Camera, Not allowed. Only for scanning a code (Receive photos, joining Plenty Connect).
+walk: dark: Settings › Permissions › App permissions
+walk: dark: Settings › Make it yours
+walk: dark: Settings › Make it yours › Add a folder widget
+walk: dark: Settings › Make it yours › Widget style, Match the app
+walk: dark: Settings › Make it yours › Theme, Follow phone
+walk: dark: Settings › Make it yours › App colour
+walk: dark: Settings › Make it yours › Accent
+walk: dark: Settings › Make it yours › Same colours in every Plenty app
+walk: dark: Settings › Make it yours › Style, Plenty
+walk: dark: Settings › Make it yours › Corners, Round
+walk: dark: Settings › Make it yours › Spacing, Normal
+walk: dark: Settings › Make it yours › Names under the tabs, Always
+walk: dark: Settings › Accessibility
+walk: dark: Settings › Accessibility › Text size, Normal
+walk: dark: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
+walk: dark: Settings › Accessibility › Bold text
+walk: dark: Settings › Accessibility › High contrast
+walk: dark: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia.
+walk: dark: Settings › Accessibility › Easier reading spacing
+walk: dark: Settings › Accessibility › Show ticks on switches
+walk: dark: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized.
+walk: dark: Settings › Accessibility › Bigger buttons
+walk: dark: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead.
+walk: dark: Settings › Accessibility › No swiping
+walk: dark: Settings › Accessibility › Less motion
+walk: dark: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer.
+walk: dark: Settings › Accessibility › Messages stay longer
+walk: dark: Settings › Accessibility › Phone's accessibility settings
+walk: dark: Settings › Language and region
+walk: dark: Settings › Language and region › Language, English
+walk: dark: Settings › Language and region › Region, As the phone: Australia
+walk: dark: Settings › Language and region › Format
+walk: dark: Settings › Language and region › Format › Units, Region default: Metric
+walk: dark: Settings › Language and region › Format › Temperature, Region default: Celsius (°C)
+walk: dark: Settings › Language and region › Format › Currency, Region default: AUD
+walk: dark: Settings › Language and region › Format › Thousands marks, $1,234.00
+walk: dark: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
+walk: dark: Settings › Language and region › Format › Date format, Region default: 18/12/2026
+walk: dark: Settings › Language and region › Format › Time format, Region default: 12-hour
+walk: dark: Settings › Language and region › Format › First day of the week, Region default: Monday
+walk: dark: Settings › Format
+walk: dark: Settings › Privacy and security
+walk: dark: Settings › Help
+walk: dark: Settings › About
+walk: dark: Settings › About › App version, 0.22.0
+walk: dark: Settings › About › Core version, 0.33.0
+walk: dark: Settings › About › Made by, Plenty Software
+walk: dark: Settings › About › What's new
+walk: dark: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: dark: Settings › About › Privacy
+walk: dark: Settings › Plenty Software
+131 screenshots, 1 problems: out/report.md
+Every problem found (1, each printed as PROBLEM when found):
+  1. dark: Join Plenty Connect hasn't Scan the QR code, Paste, Join (Scan and Paste go together) (picture 002.png)
 ```
