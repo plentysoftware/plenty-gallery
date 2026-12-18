@@ -3,9 +3,11 @@
 // sub-screen; the viewer with app-colour bars (a tap hides both) and its buttons; Share and Waiting for you as their
 // own screens; first open; Settings, the recycle bin and the dialogs. Everything is made from plenty-ui pieces in
 // PlentyTheme's sizes and colours; icons are Plenty Core's or Gallery's own drawings (Designs/Icons).
+import { PlentyJoin, JoinStart, HelpScreen, HelpItem, FeedbackScreen } from "@plenty/plenty.slint";
 import { PlentyTheme, PlentyWindow, ColourPicker, LockScreen, FirstOpen, TextBox, SettingsList, SettingsSectionData, SettingsRowData, TopBar, BottomBar, Tab, Card, Dialog, Choice, Message, SettingsPage, IconButton, PlentyMenu, MenuItem, RecycleBin, BinItem, ScreenshotBlocked, Row, Button, SectionTitle, TimePicker, DatePicker, EmptyScreen, SendOnceDialog, JoinScreen, QrCode, SelectBar, BarAction, Switch, Chip, PlentySlider, SwitchRow, Stepper } from "@plenty/plenty.slint";
 import { ScrollView, ListView } from "std-widgets.slint";
 export { PlentyTheme, SettingsSectionData, SettingsRowData, BinItem, MenuItem, Tab }
+export { PlentyJoin, HelpItem }
 
 // A photo or video in the grid: its thumbnail, a badge ("0:14", "GIF", "Live"), a small heart on favourites, picked.
 export struct GCell { thumb: image, has-thumb: bool, badge: string, fav: bool, picked: bool, name: string, spoken: string }
@@ -223,16 +225,30 @@ component Avatar inherits Rectangle {
     TouchArea { clicked => { root.tapped(); } }
 }
 
+// Help and Send feedback (Plenty Core 0.33.0): the app's own Help page and the feedback form, over everything, filled
+// by crate::help (Help opened the GitHub README in another app before)
+export global HelpG {
+    in-out property <bool> help;
+    in-out property <bool> feedback;
+    in property <[HelpItem]> items;
+    in property <string> details;
+    callback web();
+    callback send(bool, string, bool);
+}
+
 export component GalleryWindow inherits PlentyWindow {
     title: "Plenty Gallery";
     // Back: the lock, the menu, a dialog, picking, the search, then the screen; on the tabs, back to Photos first
-    depth: root.lock-shown ? (root.lock-can-cancel ? 1 : 0)
+    depth: (PlentyJoin.open ? 1 : 0) + (HelpG.help || HelpG.feedback ? 1 : 0) + (root.lock-shown ? (root.lock-can-cancel ? 1 : 0)
         : (root.menu != 0 ? 1 : 0) + (root.dialog != 0 ? 1 : 0) + (root.picking ? 1 : 0)
         + (root.screen == 0 && root.main-search != "" ? 1 : 0)
         + (root.screen == 0 && root.tab != 0 ? 1 : 0)
-        + (root.screen != 0 && root.screen != 2 && root.screen != 9 ? 1 : 0);
+        + (root.screen != 0 && root.screen != 2 && root.screen != 9 ? 1 : 0));
     go-back => {
-        if (root.lock-shown) { root.lock-cancel(); }
+        if (PlentyJoin.open) { PlentyJoin.tapped("back"); }
+        else if (HelpG.feedback) { HelpG.feedback = false; HelpG.help = true; }
+        else if (HelpG.help) { HelpG.help = false; }
+        else if (root.lock-shown) { root.lock-cancel(); }
         else if (root.menu != 0) { root.menu = 0; }
         else if (root.dialog != 0) { root.dialog-back(); }
         else if (root.picking) { root.pick-ended(); }
@@ -1873,4 +1889,22 @@ export component GalleryWindow inherits PlentyWindow {
         fingerprint => { root.lock-fingerprint(); }
         cancel => { root.lock-cancel(); }
     }
+    // Help and Send feedback, then Join Plenty Connect (Plenty Core 0.33.0's one join flow), over everything
+    if HelpG.help: HelpScreen {
+        width: parent.width;
+        height: parent.height;
+        items: HelpG.items;
+        go-back => { HelpG.help = false; }
+        web => { HelpG.web(); }
+        feedback => { HelpG.help = false; HelpG.feedback = true; }
+    }
+    if HelpG.feedback: FeedbackScreen {
+        width: parent.width;
+        height: parent.height;
+        details: HelpG.details;
+        go-back => { HelpG.feedback = false; }
+        email(m, d) => { HelpG.send(true, m, d); }
+        github(m, d) => { HelpG.send(false, m, d); }
+    }
+    if PlentyJoin.open: JoinStart { }
 }
