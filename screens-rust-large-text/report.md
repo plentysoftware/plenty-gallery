@@ -4,107 +4,109 @@
 
 None.
 
+The app's language: en-AU.
+
 ## large-text
 
-- `001.png` large-text: main screen
-- `002.png` large-text: Settings
-- `003.png` large-text: Settings › Plenty Connect
+- `001.png` large-text: Join Plenty Connect
+- `002.png` large-text: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `003.png` large-text: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `004.png` large-text: main screen
+- `005.png` large-text: the Albums tab
+  - Albums tab: pictured
+- `006.png` large-text: the Favourites tab
+  - Favourites tab: pictured
+- `007.png` large-text: Settings
+- `008.png` large-text: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-  - Scan the QR code: opened another app or Android's own screen
-- `004.png` large-text: Settings › Plenty Connect › OK (over the page)
-  - OK: changed the page
-- `005.png` large-text: Settings › Plenty Connect › Paste a join link (over the page)
-  - Paste a join link: opened a dialog
-- `006.png` large-text: Settings › Other ways to sync
+- `009.png` large-text: Settings › Plenty Connect › Join Plenty Connect
+  - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
+- `010.png` large-text: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-- `007.png` large-text: Settings › Other ways to sync › Sync with another device, Off
+- `011.png` large-text: Settings › Other ways to sync › Sync with another device, Off
   - Sync with another device, Off: opened Sync with another device
-- `008.png` large-text: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+- `012.png` large-text: Settings › Other ways to sync › Sync with another device, Off › Pair a device
   - Pair a device: opened Pair a device
-- `009.png` large-text: Settings › Other ways to sync › Sync through a folder, Off
+- `013.png` large-text: Settings › Other ways to sync › Sync through a folder, Off
   - Sync through a folder, Off: opened Sync through a folder
   - Choose folder, None: opened another app or Android's own screen
-- `010.png` large-text: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
+- `014.png` large-text: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
   - Lock the sync files, With the backup password: opened a dialog
-- `011.png` large-text: Settings › Your data
+- `015.png` large-text: Settings › Your data
   - Your data: opened Your data
   - Choose what to export: did nothing on screen
   - Choose what to import: did nothing on screen
-- `012.png` large-text: Settings › Your data › Transfer between devices
+- `016.png` large-text: Settings › Your data › Transfer between devices
   - Transfer between devices: opened Move your data
-- `013.png` large-text: Settings › Your data › Transfer between devices › Save to a folder (over the page)
-  - Save to a folder: opened a dialog
-- `014.png` large-text: Settings › Your data › Transfer between devices › Share (over the page)
-  - Share: opened a dialog
-  - Send to a device nearby: did nothing on screen
-  - From a file: did nothing on screen
-  - Scan another device's code: did nothing on screen
+- `017.png` large-text: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+  - Save to a folder: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
+- `018.png` large-text: Settings › Your data › Transfer between devices › Share (over the page)
+  - Share: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
+- `019.png` large-text: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+  - Send to a device nearby: opened a dialog
+  - From a file: opened another app or Android's own screen
   - Favourites, folders and settings. A .json file Plenty Gallery (and 0.20.4) can bring back in: opened another app or Android's own screen
   - Bring in a file. Gallery's own .json, or a .zip of photos from another phone: opened another app or Android's own screen
-- `015.png` large-text: Settings › Your data › What's stored (over the page)
+- `020.png` large-text: Settings › Your data › What's stored (over the page)
   - What's stored: opened a dialog
-- `016.png` large-text: Settings › Recycle bin
-  - Recycle bin: opened Recycle bin
-- `017.png` large-text: Settings › Recycle bin › Use the recycle bin (switched)
-  - Use the recycle bin: switched on, then back
-- `018.png` large-text: Settings › Recycle bin › Cancel (over the page)
-  - Cancel: changed the page
-- `019.png` large-text: Settings › Viewing photos
+  - Recycle bin: did nothing on screen
+- `021.png` large-text: Settings › Viewing photos
   - Viewing photos: opened Viewing photos
-- `020.png` large-text: Settings › Viewing photos › Photos across, 4 across (over the page)
+- `022.png` large-text: Settings › Viewing photos › Photos across, 4 across (over the page)
   - Photos across, 4 across: opened a dialog
-- `021.png` large-text: Settings › Viewing photos › Memories. Photos from this day in earlier years (switched)
+- `023.png` large-text: Settings › Viewing photos › Memories. Photos from this day in earlier years (switched)
   - Memories. Photos from this day in earlier years: switched on, then back
-- `022.png` large-text: Settings › Viewing photos › Memories (switched)
+- `024.png` large-text: Settings › Viewing photos › Memories (switched)
   - Memories: switched on, then back
-- `023.png` large-text: Settings › Viewing photos › Fill the squares (switched)
+- `025.png` large-text: Settings › Viewing photos › Fill the squares (switched)
   - Fill the squares: switched on, then back
-- `024.png` large-text: Settings › Viewing photos › Show file names (switched)
+- `026.png` large-text: Settings › Viewing photos › Show file names (switched)
   - Show file names: switched on, then back
-- `025.png` large-text: Settings › Viewing photos › Black behind photos (switched)
+- `027.png` large-text: Settings › Viewing photos › Black behind photos (switched)
   - Black behind photos: switched on, then back
-- `026.png` large-text: Settings › Viewing photos › Full brightness for photos (switched)
+- `028.png` large-text: Settings › Viewing photos › Full brightness for photos (switched)
   - Full brightness for photos: switched on, then back
-- `027.png` large-text: Settings › Viewing photos › Hide the buttons when a photo opens (switched)
+- `029.png` large-text: Settings › Viewing photos › Hide the buttons when a photo opens (switched)
   - Hide the buttons when a photo opens: switched on, then back
-- `028.png` large-text: Settings › Viewing photos › Show details on photos (switched)
+- `030.png` large-text: Settings › Viewing photos › Show details on photos (switched)
   - Show details on photos: switched on, then back
-- `029.png` large-text: Settings › Viewing photos › Keep the screen on (switched)
+- `031.png` large-text: Settings › Viewing photos › Keep the screen on (switched)
   - Keep the screen on: switched on, then back
-- `030.png` large-text: Settings › Viewing photos › Turning the screen, Like the rest of the phone (over the page)
+- `032.png` large-text: Settings › Viewing photos › Turning the screen, Like the rest of the phone (over the page)
   - Turning the screen, Like the rest of the phone: opened a dialog
-- `031.png` large-text: Settings › Viewing photos › Zoom photos (switched)
+- `033.png` large-text: Settings › Viewing photos › Zoom photos (switched)
   - Zoom photos: switched on, then back
-- `032.png` large-text: Settings › Viewing photos › Sharpest when zoomed in (switched)
+- `034.png` large-text: Settings › Viewing photos › Sharpest when zoomed in (switched)
   - Sharpest when zoomed in: switched on, then back
-- `033.png` large-text: Settings › Viewing photos › Zoom in all the way (switched)
+- `035.png` large-text: Settings › Viewing photos › Zoom in all the way (switched)
   - Zoom in all the way: switched on, then back
-- `034.png` large-text: Settings › Viewing photos › Turn photos with two fingers (switched)
+- `036.png` large-text: Settings › Viewing photos › Turn photos with two fingers (switched)
   - Turn photos with two fingers: switched on, then back
-- `035.png` large-text: Settings › Viewing photos › Slide for brightness on photos (switched)
+- `037.png` large-text: Settings › Viewing photos › Slide for brightness on photos (switched)
   - Slide for brightness on photos: switched on, then back
-- `036.png` large-text: Settings › Viewing photos › Swipe down to close (switched)
+- `038.png` large-text: Settings › Viewing photos › Swipe down to close (switched)
   - Swipe down to close: switched on, then back
-- `037.png` large-text: Settings › Videos and live photos
+- `039.png` large-text: Settings › Videos and live photos
   - Videos and live photos: opened Videos and live photos
-- `038.png` large-text: Settings › Videos and live photos › Play videos when they open (switched)
+- `040.png` large-text: Settings › Videos and live photos › Play videos when they open (switched)
   - Play videos when they open: switched on, then back
-- `039.png` large-text: Settings › Videos and live photos › Play videos again when they end (switched)
+- `041.png` large-text: Settings › Videos and live photos › Play videos again when they end (switched)
   - Play videos again when they end: switched on, then back
-- `040.png` large-text: Settings › Videos and live photos › Pick up where you left off (switched)
+- `042.png` large-text: Settings › Videos and live photos › Pick up where you left off (switched)
   - Pick up where you left off: switched on, then back
-- `041.png` large-text: Settings › Videos and live photos › Slide for brightness and volume (switched)
+- `043.png` large-text: Settings › Videos and live photos › Slide for brightness and volume (switched)
   - Slide for brightness and volume: switched on, then back
-- `042.png` large-text: Settings › Videos and live photos › Tapping a video, Shows the buttons (over the page)
+- `044.png` large-text: Settings › Videos and live photos › Tapping a video, Shows the buttons (over the page)
   - Tapping a video, Shows the buttons: opened a dialog
-- `043.png` large-text: Settings › Videos and live photos › Play them when they open (switched)
+- `045.png` large-text: Settings › Videos and live photos › Play them when they open (switched)
   - Play them when they open: switched on, then back
-- `044.png` large-text: Settings › Videos and live photos › Keep iPhone live videos with their photo (switched)
+- `046.png` large-text: Settings › Videos and live photos › Keep iPhone live videos with their photo (switched)
   - Keep iPhone live videos with their photo: switched on, then back
-- `045.png` large-text: Settings › Editing
-  - Editing: opened Editing
-- `046.png` large-text: Settings › Editing › When you save an edit, Save a copy (over the page)
-  - When you save an edit, Save a copy: opened a dialog
+  - Editing: did nothing on screen
 - `047.png` large-text: Settings › Sharing
   - Sharing: opened Sharing
 - `048.png` large-text: Settings › Sharing › Save them straight away. Into Pictures › Shared with me, with no tap (switched)
@@ -130,39 +132,9 @@ None.
 - `058.png` large-text: Settings › Folders and albums › Pattern (switched)
   - Pattern: switched on, then back
 - `059.png` large-text: Settings › Folders and albums › PIN (switched)
-  - PIN: switched on, then back
+  - PIN: switched (no change shown), then back
 - `060.png` large-text: Settings › Folders and albums › Fingerprint (switched)
   - Fingerprint: switched on, then back
-- `061.png` large-text: Settings › Folders and albums › Cancel (over the page)
-  - Cancel: changed the page
-- `062.png` large-text: Settings › Folders and albums › Extra folders. 0
-  - Extra folders. 0: opened Extra folders
-- `063.png` large-text: Settings › Folders and albums › Extra folders. 0 › Add a folder (over the page)
-  - Add a folder: opened a dialog
-- `064.png` large-text: Settings › Folders and albums › Show hidden folders (switched)
-  - Show hidden folders: switched on, then back
-- `065.png` large-text: Settings › Folders and albums › Keep the date when moving (switched)
-  - Keep the date when moving: switched on, then back
-- `066.png` large-text: Settings › Folders and albums › Use the recycle bin (switched)
-  - Use the recycle bin: switched on, then back
-- `067.png` large-text: Settings › Folders and albums › Turn off the bin (over the page)
-  - Turn off the bin: changed the page
-- `068.png` large-text: Settings › Hidden folders
-  - Hidden folders: opened Hidden folders
-- `069.png` large-text: Settings › Hidden folders › Hide a folder (over the page)
-  - Hide a folder: opened a dialog
-- `070.png` large-text: Settings › Hidden folders › Lock hidden folders. Ask for a PIN, pattern or fingerprint before they show (switched)
-  - Lock hidden folders. Ask for a PIN, pattern or fingerprint before they show: switched on, then back
-- `071.png` large-text: Settings › Hidden folders › Pattern (switched)
-  - Pattern: switched on, then back
-- `072.png` large-text: Settings › Hidden folders › PIN (switched)
-  - PIN: switched on, then back
-- `073.png` large-text: Settings › Hidden folders › Fingerprint (switched)
-  - Fingerprint: switched on, then back
-- `074.png` large-text: Settings › Hidden folders › Cancel (over the page)
-  - Cancel: changed the page
-- `075.png` large-text: Settings › Hidden folders › Lock hidden folders (switched)
-  - Lock hidden folders: switched on, then back
   - 1: did nothing on screen
   - 2: did nothing on screen
   - 3: did nothing on screen
@@ -173,5 +145,132 @@ None.
   - 8: did nothing on screen
   - 9: did nothing on screen
   - 0: did nothing on screen
-- `076.png` large-text: Settings › Hidden folders › OK (over the page)
-  - OK: opened a dialog
+- `061.png` large-text: Settings › Folders and albums › OK (over the page)
+  - OK: changed the page
+- `062.png` large-text: Settings › Folders and albums › Cancel (over the page)
+  - Cancel: changed the page
+  - Extra folders. 0: did nothing on screen
+- `063.png` large-text: Settings › Folders and albums › Show hidden folders (switched)
+  - Show hidden folders: switched on, then back
+- `064.png` large-text: Settings › Folders and albums › Keep the date when moving (switched)
+  - Keep the date when moving: switched on, then back
+- `065.png` large-text: Settings › Folders and albums › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `066.png` large-text: Settings › Folders and albums › Turn off the bin (over the page)
+  - Turn off the bin: changed the page
+- `067.png` large-text: Settings › Hidden folders
+  - Hidden folders: opened Hidden folders
+- `068.png` large-text: Settings › Hidden folders › Hide a folder (over the page)
+  - Hide a folder: opened a dialog
+- `069.png` large-text: Settings › Hidden folders › Lock hidden folders. Ask for a PIN, pattern or fingerprint before they show (switched)
+  - Lock hidden folders. Ask for a PIN, pattern or fingerprint before they show: switched on, then back
+- `070.png` large-text: Settings › Hidden folders › Lock hidden folders (switched)
+  - Lock hidden folders: switched on, then back
+- `071.png` large-text: Settings › Hidden folders › Pattern (switched)
+  - Pattern: switched on, then back
+- `072.png` large-text: Settings › Hidden folders › PIN (switched)
+  - PIN: switched (no change shown), then back
+- `073.png` large-text: Settings › Hidden folders › Fingerprint (switched)
+  - Fingerprint: switched on, then back
+  - 1: did nothing on screen
+  - 2: did nothing on screen
+  - 3: did nothing on screen
+  - 4: did nothing on screen
+  - 5: did nothing on screen
+  - 6: did nothing on screen
+  - 7: did nothing on screen
+  - 8: did nothing on screen
+  - 9: did nothing on screen
+  - 0: did nothing on screen
+- `074.png` large-text: Settings › Hidden folders › OK (over the page)
+  - OK: changed the page
+- `075.png` large-text: Settings › Hidden folders › Cancel (over the page)
+  - Cancel: changed the page
+- `076.png` large-text: Settings › Notifications
+  - Notifications: opened Notifications
+- `077.png` large-text: Settings › Notifications › Photos waiting for you. When someone in your family sends you photos or videos (switched)
+  - Photos waiting for you. When someone in your family sends you photos or videos: switched on, then back
+- `078.png` large-text: Settings › Notifications › Photos waiting for you (switched)
+  - Photos waiting for you: switched on, then back
+- `079.png` large-text: Settings › Notifications › Photos from your family. Sent the older way, from a phone without the newest Plenty Gallery (switched)
+  - Photos from your family. Sent the older way, from a phone without the newest Plenty Gallery: switched on, then back
+- `080.png` large-text: Settings › Notifications › Photos from your family (switched)
+  - Photos from your family: switched on, then back
+  - Notification settings: opened another app or Android's own screen
+- `081.png` large-text: Settings › Permissions
+  - Permissions: opened Permissions
+  - Notifications, Allowed. To tell you when someone in your family sends you photos.: opened another app or Android's own screen
+- `082.png` large-text: Settings › Permissions › Where photos were taken, Not allowed. To show where a photo was taken in its details, and to take the place out when you share it. Plenty Gallery never sends it anywhere by itself. (over the page)
+  - Where photos were taken, Not allowed. To show where a photo was taken in its details, and to take the place out when you share it. Plenty Gallery never sends it anywhere by itself.: changed the page
+  - Where photos were taken, Allowed. To show where a photo was taken in its details, and to take the place out when you share it. Plenty Gallery never sends it anywhere by itself.: opened another app or Android's own screen
+  - Change photos without asking, Not allowed. Lets Plenty Gallery move photos to the recycle bin, put them back and save edits without Android asking you each time.: opened another app or Android's own screen
+  - Camera, Not allowed. Only for scanning a code (Receive photos, joining Plenty Connect).: opened another app or Android's own screen
+  - App permissions: did nothing on screen
+- `083.png` large-text: Settings › Make it yours
+  - Make it yours: opened Make it yours
+- `084.png` large-text: Settings › Make it yours › Add a folder widget (over the page)
+  - Add a folder widget: changed the page
+- `085.png` large-text: Settings › Make it yours › Widget style, Match the app (over the page)
+  - Widget style, Match the app: opened a dialog
+  - Theme, Follow phone: did nothing on screen
+- `086.png` large-text: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+- `087.png` large-text: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `088.png` large-text: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `089.png` large-text: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+- `090.png` large-text: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+- `091.png` large-text: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+- `092.png` large-text: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog
+  - Accessibility: did nothing on screen
+- `093.png` large-text: Settings › Language and region
+  - Language and region: opened Language and region
+- `094.png` large-text: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `095.png` large-text: Settings › Language and region › Region, As the phone: Australia (a list of 9)
+  - Region, As the phone: Australia: opened a list of 9 choices
+- `096.png` large-text: Settings › Language and region › Format
+  - Format: opened Format
+- `097.png` large-text: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+- `098.png` large-text: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+  - Temperature, Region default: Celsius (°C): opened a dialog
+- `099.png` large-text: Settings › Language and region › Format › Currency, Region default: AUD (a list of 9)
+  - Currency, Region default: AUD: opened a list of 9 choices
+- `100.png` large-text: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `101.png` large-text: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `102.png` large-text: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (a list of 9)
+  - Date format, Region default: 18/12/2026: opened a list of 9 choices
+- `103.png` large-text: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `104.png` large-text: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+- `105.png` large-text: Settings › Format
+  - Format: opened Format
+- `106.png` large-text: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `107.png` large-text: Settings › Privacy and security › App lock, Off (a list of 16)
+  - App lock, Off: opened a list of 16 choices
+- `108.png` large-text: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+- `109.png` large-text: Settings › Privacy and security › Offline mode (switched)
+  - Offline mode: switched on, then back
+- `110.png` large-text: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+  - Use a proxy or Tor, Off: opened a dialog
+- `111.png` large-text: Settings › Privacy and security › What this app sent. Nothing this month
+  - What this app sent. Nothing this month: opened What this app sent
+- `112.png` large-text: Settings › Privacy and security › Share privately (switched)
+  - Share privately: switched on, then back
+- `113.png` large-text: Settings › Privacy and security › Plain file names (switched)
+  - Plain file names: switched on, then back
+- `114.png` large-text: Settings › Help (over the page)
+  - Help: opened a dialog
+  - About: did nothing on screen
+  - Plenty Software: opened another app or Android's own screen

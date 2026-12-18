@@ -1,133 +1,133 @@
-# screens-rust-large-text: cancelled
+# screens-rust-large-text: success
 
-- commit: 7a49d4be498e807cfeb6eada8a70cac296177875
+- commit: a49e0217e602463fca71b7e442cc0749ae4a54d3
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/50262325700
-- time: 2026-12-18T09:22:02Z
+- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/50382830519
+- time: 2026-12-18T22:04:15Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-   Compiling plenty-backup v0.31.2 (/home/runner/work/plenty-gallery/plenty-gallery/plenty-core/crates/plenty-backup)
-    Finished `release` profile [optimized] target(s) in 3m 19s
-     Copying libraries to /home/runner/work/plenty-gallery/plenty-gallery/crates/app/jniLibs
-To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
-Daemon will be stopped at the end of the build 
-> Task :app:preBuild UP-TO-DATE
-> Task :app:preDebugBuild UP-TO-DATE
-> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
-> Task :app:generateDebugResources
-> Task :app:packageDebugResources
-> Task :shell:preBuild UP-TO-DATE
-> Task :shell:preDebugBuild UP-TO-DATE
-> Task :shell:processDebugNavigationResources
-> Task :app:processDebugNavigationResources
-> Task :shell:generateDebugResources
-> Task :shell:packageDebugResources
-> Task :shell:javaPreCompileDebug
-> Task :app:generateDebugAssets UP-TO-DATE
-> Task :shell:generateDebugAssets UP-TO-DATE
-> Task :app:javaPreCompileDebug
-> Task :shell:mergeDebugAssets
-> Task :shell:parseDebugLocalResources
-> Task :app:parseDebugLocalResources
-> Task :app:mergeDebugAssets
-> Task :app:compressDebugAssets
-> Task :shell:generateDebugRFile
-> Task :app:generateDebugRFile
-> Task :app:generateDebugGlobalSynthetics
-> Task :shell:compileDebugKotlin NO-SOURCE
-
-> Task :shell:compileDebugJavaWithJavac
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-
-> Task :shell:compressDebugJavaRes NO-SOURCE
-> Task :shell:bundleLibCompileToJarDebug
-> Task :app:compileDebugKotlin NO-SOURCE
-> Task :app:checkDebugDuplicateClasses
-> Task :app:compileDebugJavaWithJavac
-> Task :app:compressDebugJavaRes NO-SOURCE
-> Task :app:desugarDebugFileDependencies
-> Task :app:mergeDebugJavaResource
-> Task :app:mapDebugSourceSetPaths
-> Task :shell:writeDebugAarMetadata
-> Task :app:compileDebugNavigationResources
-> Task :shell:bundleLibRuntimeToDirDebug
-> Task :app:checkDebugAarMetadata
-> Task :app:createDebugCompatibleScreenManifests
-> Task :app:extractDeepLinksDebug
-> Task :shell:extractDeepLinksDebug
-
-> Task :shell:processDebugManifest
-/home/runner/work/plenty-gallery/plenty-gallery/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:95:9-96:96 Warning:
-	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:95 to replace other declarations but no other declaration present
-
-> Task :app:mergeDebugResources
-
-> Task :app:processDebugMainManifest
-/home/runner/work/plenty-gallery/plenty-gallery/android/app/src/main/AndroidManifest.xml:30:37-70 Warning:
-	android:extractNativeLibs should not be specified in this source AndroidManifest.xml file. See https://d.android.com/guide/topics/manifest/application-element#extractNativeLibs for more information.
-The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
-/home/runner/work/plenty-gallery/plenty-gallery/android/app/src/debug/AndroidManifest.xml Warning:
-	uses-permission#android.permission.USE_FINGERPRINT was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-/home/runner/work/plenty-gallery/plenty-gallery/android/app/src/debug/AndroidManifest.xml Warning:
-	uses-permission#android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-
-> Task :app:processDebugManifest
-> Task :shell:mapDebugSourceSetPaths
-> Task :app:processDebugManifestForPackage
-> Task :shell:compileDebugLibraryResources
-> Task :app:mergeLibDexDebug
-> Task :app:mergeDebugJniLibFolders
-> Task :shell:mergeDebugJniLibFolders
-> Task :shell:mergeDebugNativeLibs NO-SOURCE
-> Task :shell:copyDebugJniLibsProjectOnly
-> Task :app:processDebugResources
-> Task :app:mergeExtDexDebug
-> Task :app:validateSigningDebug
-> Task :app:dexBuilderDebug
-> Task :app:mergeProjectDexDebug
-> Task :app:writeDebugAppMetadata
-> Task :app:writeDebugSigningConfigVersions
-> Task :shell:stripDebugDebugSymbols NO-SOURCE
-> Task :shell:checkDebugAarMetadata
-> Task :shell:copyDebugJniLibsProjectAndLocalJars
-> Task :app:mergeDebugNativeLibs
-> Task :shell:extractDebugAnnotations
-> Task :shell:extractDeepLinksForAarDebug
-> Task :shell:mergeDebugGeneratedProguardFiles
-> Task :shell:mergeDebugConsumerProguardFiles
-> Task :shell:prepareDebugArtProfile
-> Task :shell:prepareLintJarForPublish
-
-> Task :app:stripDebugDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libplenty_gallery.so. Run with --info option to learn more.
-
-> Task :shell:mergeDebugJavaResource
-> Task :shell:syncDebugLibJars
-> Task :shell:bundleDebugAar
-> Task :shell:assembleDebug
-
-> Task :app:packageDebug
-There are no .so files available to package in the APK for armeabi-v7a.
-There are no .so files available to package in the APK for arm64-v8a.
-
-> Task :app:createDebugApkListingFileRedirect
-> Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797585042610.json
-
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-gallery/plenty-gallery/android/build/reports/problems/problems-report.html
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD SUCCESSFUL in 48s
-63 actionable tasks: 63 executed
-Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
+walk: large-text: Settings › Viewing photos › Full brightness for photos
+walk: large-text: Settings › Viewing photos › Hide the buttons when a photo opens
+walk: large-text: Settings › Viewing photos › Show details on photos
+walk: large-text: Settings › Viewing photos › Keep the screen on
+walk: large-text: Settings › Viewing photos › Turning the screen, Like the rest of the phone
+walk: large-text: Settings › Viewing photos › Zoom photos
+walk: large-text: Settings › Viewing photos › Sharpest when zoomed in
+walk: large-text: Settings › Viewing photos › Zoom in all the way
+walk: large-text: Settings › Viewing photos › Turn photos with two fingers
+walk: large-text: Settings › Viewing photos › Slide for brightness on photos
+walk: large-text: Settings › Viewing photos › Swipe down to close
+walk: large-text: Settings › Videos and live photos
+walk: large-text: Settings › Videos and live photos › Play videos when they open
+walk: large-text: Settings › Videos and live photos › Play videos again when they end
+walk: large-text: Settings › Videos and live photos › Pick up where you left off
+walk: large-text: Settings › Videos and live photos › Slide for brightness and volume
+walk: large-text: Settings › Videos and live photos › Tapping a video, Shows the buttons
+walk: large-text: Settings › Videos and live photos › Play them when they open
+walk: large-text: Settings › Videos and live photos › Keep iPhone live videos with their photo
+walk: large-text: Settings › Editing
+walk: large-text: Settings › Sharing
+walk: large-text: Settings › Sharing › Save them straight away. Into Pictures › Shared with me, with no tap
+walk: large-text: Settings › Sharing › Save them straight away
+walk: large-text: Settings › Sharing › On mobile data too. Off: they wait for Wi-Fi
+walk: large-text: Settings › Sharing › On mobile data too
+walk: large-text: Settings › Sharing › Where they go, Pictures › Shared with me
+walk: large-text: Settings › Sharing › Take out where they were taken
+walk: large-text: Settings › Folders and albums
+walk: large-text: Settings › Folders and albums › Left out folders. 0
+walk: large-text: Settings › Folders and albums › Left out folders. 0 › Add a folder
+walk: large-text: Settings › Folders and albums › Lock left out folders
+walk: large-text: Settings › Folders and albums › Pattern
+walk: large-text: Settings › Folders and albums › PIN
+walk: large-text: Settings › Folders and albums › Fingerprint
+walk: large-text: Settings › Folders and albums › 1
+walk: large-text: Settings › Folders and albums › 2
+walk: large-text: Settings › Folders and albums › 3
+walk: large-text: Settings › Folders and albums › 4
+walk: large-text: Settings › Folders and albums › 5
+walk: large-text: Settings › Folders and albums › 6
+walk: large-text: Settings › Folders and albums › 7
+walk: large-text: Settings › Folders and albums › 8
+walk: large-text: Settings › Folders and albums › 9
+walk: large-text: Settings › Folders and albums › 0
+walk: large-text: Settings › Folders and albums › OK
+walk: large-text: Settings › Folders and albums › Cancel
+walk: large-text: Settings › Folders and albums › Extra folders. 0
+walk: large-text: Settings › Folders and albums › Show hidden folders
+walk: large-text: Settings › Folders and albums › Keep the date when moving
+walk: large-text: Settings › Folders and albums › Use the recycle bin
+walk: large-text: Settings › Folders and albums › Turn off the bin
+walk: large-text: Settings › Hidden folders
+walk: large-text: Settings › Hidden folders › Hide a folder
+walk: large-text: Settings › Hidden folders › Lock hidden folders. Ask for a PIN, pattern or fingerprint before they show
+walk: large-text: Settings › Hidden folders › Lock hidden folders
+walk: large-text: Settings › Hidden folders › Pattern
+walk: large-text: Settings › Hidden folders › PIN
+walk: large-text: Settings › Hidden folders › Fingerprint
+walk: large-text: Settings › Hidden folders › 1
+walk: large-text: Settings › Hidden folders › 2
+walk: large-text: Settings › Hidden folders › 3
+walk: large-text: Settings › Hidden folders › 4
+walk: large-text: Settings › Hidden folders › 5
+walk: large-text: Settings › Hidden folders › 6
+walk: large-text: Settings › Hidden folders › 7
+walk: large-text: Settings › Hidden folders › 8
+walk: large-text: Settings › Hidden folders › 9
+walk: large-text: Settings › Hidden folders › 0
+walk: large-text: Settings › Hidden folders › OK
+walk: large-text: Settings › Hidden folders › Cancel
+walk: large-text: Settings › Notifications
+walk: large-text: Settings › Notifications › Photos waiting for you. When someone in your family sends you photos or videos
+walk: large-text: Settings › Notifications › Photos waiting for you
+walk: large-text: Settings › Notifications › Photos from your family. Sent the older way, from a phone without the newest Plenty Gallery
+walk: large-text: Settings › Notifications › Photos from your family
+walk: large-text: Settings › Notifications › Notification settings
+walk: large-text: Settings › Permissions
+walk: large-text: Settings › Permissions › Notifications, Allowed. To tell you when someone in your family sends you photos.
+walk: large-text: Settings › Permissions › Where photos were taken, Not allowed. To show where a photo was taken in its details, and to take the place out when you share it. Plenty Gallery never sends it anywhere by itself.
+walk: large-text: Settings › Permissions › Where photos were taken, Allowed. To show where a photo was taken in its details, and to take the place out when you share it. Plenty Gallery never sends it anywhere by itself.
+walk: large-text: Settings › Permissions › Change photos without asking, Not allowed. Lets Plenty Gallery move photos to the recycle bin, put them back and save edits without Android asking you each time.
+walk: large-text: Settings › Permissions › Camera, Not allowed. Only for scanning a code (Receive photos, joining Plenty Connect).
+walk: large-text: Settings › Permissions › App permissions
+walk: large-text: Settings › Make it yours
+walk: large-text: Settings › Make it yours › Add a folder widget
+walk: large-text: Settings › Make it yours › Widget style, Match the app
+walk: large-text: Settings › Make it yours › Theme, Follow phone
+walk: large-text: Settings › Make it yours › App colour
+walk: large-text: Settings › Make it yours › Accent
+walk: large-text: Settings › Make it yours › Same colours in every Plenty app
+walk: large-text: Settings › Make it yours › Style, Plenty
+walk: large-text: Settings › Make it yours › Corners, Round
+walk: large-text: Settings › Make it yours › Spacing, Normal
+walk: large-text: Settings › Make it yours › Names under the tabs, Always
+walk: large-text: Settings › Accessibility
+walk: large-text: Settings › Language and region
+walk: large-text: Settings › Language and region › Language, English
+walk: large-text: Settings › Language and region › Region, As the phone: Australia
+walk: large-text: Settings › Language and region › Format
+walk: large-text: Settings › Language and region › Format › Units, Region default: Metric
+walk: large-text: Settings › Language and region › Format › Temperature, Region default: Celsius (°C)
+walk: large-text: Settings › Language and region › Format › Currency, Region default: AUD
+walk: large-text: Settings › Language and region › Format › Thousands marks, $1,234.00
+walk: large-text: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
+walk: large-text: Settings › Language and region › Format › Date format, Region default: 18/12/2026
+walk: large-text: Settings › Language and region › Format › Time format, Region default: 12-hour
+walk: large-text: Settings › Language and region › Format › First day of the week, Region default: Monday
+walk: large-text: Settings › Format
+walk: large-text: Settings › Privacy and security
+walk: large-text: Settings › Privacy and security › App lock, Off
+walk: large-text: Settings › Privacy and security › Hide from screenshots
+walk: large-text: Settings › Privacy and security › Offline mode
+walk: large-text: Settings › Privacy and security › Use a proxy or Tor, Off
+walk: large-text: Settings › Privacy and security › What this app sent. Nothing this month
+walk: large-text: Settings › Privacy and security › Share privately
+walk: large-text: Settings › Privacy and security › Plain file names
+walk: large-text: Settings › Help
+walk: large-text: Settings › About
+walk: large-text: Settings › Plenty Software
+114 screenshots, 0 problems: out/report.md
 ```
