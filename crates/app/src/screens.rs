@@ -2026,6 +2026,13 @@ pub(crate) fn settings_action(
 
 /// A file or code handed back.
 pub(crate) fn file_in(win: &GalleryWindow, st: &mut Ui, phone: &dyn AppPhone, tag: &str) {
+    // Transfer between devices' From a file and Scan another device's code
+    if tag == "move:" {
+        if let Some(f) = crate::taken_in().into_iter().next() {
+            crate::transfer::taken(win, st, phone, f.bytes);
+        }
+        return;
+    }
     if tag == "import:" || tag == "first:" {
         let got = crate::taken_in();
         let Some(f) = got.into_iter().next() else {

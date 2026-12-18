@@ -44,6 +44,7 @@ mod extras;
 pub mod kept;
 mod othersync;
 mod screens;
+mod transfer;
 
 pub(crate) use othersync::later;
 
@@ -140,6 +141,10 @@ pub trait AppPhone: Phone {
     fn copy(&self, _text: &str) {}
     /// Android's share sheet with photos already on the phone.
     fn share_paths(&self, _paths: &[String]) -> Result<(), String> {
+        Err(w("plenty_move_failed"))
+    }
+    /// Android's share sheet with a file made here (Transfer between devices' Share).
+    fn share_bytes(&self, _name: &str, _mime: &str, _bytes: &[u8]) -> Result<(), String> {
         Err(w("plenty_move_failed"))
     }
     /// Saves a file where the person picks; `then` hears whether it was written.
@@ -436,13 +441,14 @@ impl Ui {
             accent: ACCENT,
             phone_country: self.country.clone(),
             today: today(phone),
-            licence: "GPL-3.0".into(),
+            licence: "GPL-3.0-only".into(),
             credits: gallery_logic::pages::credits(),
             internet: true,
             your_data: gallery_logic::pages::your_data(),
             lock: (t.state.lock.on, t.state.lock.after_ms),
             online: Vec::new(),
             phone_first_day: self.first_day.get(),
+            privacy: Default::default(),
         }
     }
 }
@@ -1412,6 +1418,10 @@ fn wire_dialogs(win: &GalleryWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPho
     on!(win, st, phone, on_pw_done, |text| {
         let mut s = take!(st);
         let what = s.pass_for.clone();
+        if what == transfer::UNLOCK {
+            transfer::unlock(&win, &mut s, phone.as_ref(), &text);
+            return;
+        }
         if what == "folder_pw" {
             win.set_dialog(0);
             s.pass_for.clear();
@@ -1433,6 +1443,11 @@ fn wire_dialogs(win: &GalleryWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPho
     });
     on!(win, st, phone, on_pw_cancelled, || {
         let mut s = take!(st);
+        if s.pass_for == transfer::UNLOCK {
+            transfer::forget();
+            s.pass_for.clear();
+            return;
+        }
         if let Some(kind) = s.pass_for.strip_prefix("copy:").map(str::to_string) {
             take_copy(&win, &mut s, phone.as_ref(), &kind, None);
         }
@@ -1477,7 +1492,13 @@ fn take_copy(
         },
         None => plain,
     };
-    let _ = kind;
+    // Share: Android's share sheet (it saved a file before, like Save to a folder)
+    if kind == "move_share" {
+        if let Err(e) = phone.share_bytes(&name, "application/json", &bytes) {
+            say(win, Some(e));
+        }
+        return;
+    }
     save_then_say(
         win,
         phone,
@@ -1620,7 +1641,10 @@ fn do_action(win: &GalleryWindow, st: &mut Ui, phone: &dyn AppPhone, d: plenty_u
 }
 
 fn settings_action(win: &GalleryWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str) {
-    if othersync::action(win, st, phone, id) || screens::settings_action(win, st, phone, id) {
+    if othersync::action(win, st, phone, id)
+        || transfer::action(win, st, phone, id)
+        || screens::settings_action(win, st, phone, id)
+    {
         return;
     }
     match id {
@@ -1718,8 +1742,20 @@ fn settings_action(win: &GalleryWindow, st: &mut Ui, phone: &dyn AppPhone, id: &
                 phone.ask("notifications");
             }
         }
+        // Permissions' rows (Standard 8.9): one not allowed yet asks; one already allowed opens Android's page for
+        // the app, where it can be changed (a tap on "Where photos were taken, Allowed" did nothing)
         "media" | "location" | "camera" => {
-            phone.ask(id);
+            let a = phone.allowed();
+            let allowed = match id {
+                "media" => a.media && !a.media_some,
+                "location" => a.location,
+                _ => a.camera,
+            };
+            if allowed {
+                phone.open_system("app");
+            } else {
+                phone.ask(id);
+            }
         }
         "all_files" | "manage_media" => phone.open_system(id),
         "android_permissions" => phone.open_system("app"),
@@ -1856,6 +1892,10 @@ fn wire_settings(win: &GalleryWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPh
                     open_colour(&win, &title, key, &palette, chosen);
                 }
             }
+            // Transfer between devices' buttons and What's stored (Plenty Core 0.32.0): Gallery's answers
+            Tapped::Move(m) => settings_action(&win, &mut s, phone.as_ref(), m.id()),
+            // Help and About's links (Plenty Software, Help, the privacy policy)
+            Tapped::Open(url) => phone.open_link(&url),
             Tapped::Nothing => {}
         }
         if win.get_screen() == 1 {

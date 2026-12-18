@@ -271,6 +271,12 @@ impl crate::AppPhone for Android<'static> {
     fn copy(&self, text: &str) {
         let _ = plenty_shell::files::copy_text(self.0, "Plenty Gallery", text);
     }
+    fn share_bytes(&self, name: &str, mime: &str, bytes: &[u8]) -> Result<(), String> {
+        let path = plenty_shell::files::shared_file(self.0, name)
+            .ok_or_else(|| gallery_logic::w("plenty_move_failed"))?;
+        std::fs::write(&path, bytes).map_err(|_| gallery_logic::w("plenty_move_failed"))?;
+        plenty_shell::files::share_files(self.0, &[(path, mime.to_string())], "Plenty Gallery")
+    }
     fn share_paths(&self, paths: &[String]) -> Result<(), String> {
         let files: Vec<(PathBuf, String)> = paths
             .iter()

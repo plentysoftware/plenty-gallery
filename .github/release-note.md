@@ -1,10 +1,17 @@
-**Plenty Gallery 0.21.0 (beta)**
+**Plenty Gallery 0.22.0 (beta)**
 
-- Gallery is rebuilt from the ground up, faster and lighter, and it still opens your photos, favourites, left-out folders, settings and recycle bin from 0.20.4 with nothing to set up again.
-- A new photo editor: Crop and straighten, Adjust light and colour, Filters and Draw (pen, marker, arrows, shapes and blur). Saving makes a copy and keeps the photo's date and details.
-- A new video editor: trim, turn, take the sound out, or save one moment as a photo. The video is saved as a new one beside the original.
-- Slideshow, Turn, Resize, Print and shortcuts are all here, and you can pinch to change how many photos fit across.
-- Deleting goes straight to the recycle bin with Undo.
-- If your phone won't let Gallery change a photo another app made, it now says how to allow that instead of failing quietly.
-- When another app asks you to choose photos, the bar shows only how many you've chosen and Use these.
-- If you let Gallery see only some of your photos, Settings › Permissions now says so, and a tap lets you choose more or allow them all.
+A fix-up release, on the same shared code as every other Plenty app. Your photos, albums, favourites and settings stay as they are when you update.
+
+Fixed:
+
+- **Transfer between devices**: Share now opens Android's share sheet (it saved a file instead), and Send to a device nearby, From a file and Scan another device's code work (they did nothing). A copy you protected with a password asks for it when you bring it in.
+- **Settings › Permissions**: tapping something already allowed, like Where photos were taken, opens Android's page for Gallery so you can change it.
+- **Help, Plenty Software and the privacy policy** in Settings open their pages.
+- **Photos before access is allowed** shows no search or filters over an empty screen.
+- **Turning the screen** is hidden until it works, and Gallery no longer talks about "the next part of the rewrite".
+- Long rows no longer overlap the next one, pages no longer run under the gesture bar on small phones, and swiping over a text box no longer brings up the keyboard.
+
+New:
+
+- **About** shows the version of the shared Plenty code, and Privacy is the last row.
+- **Backups** keep the recycle bin.
