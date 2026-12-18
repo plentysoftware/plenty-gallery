@@ -49,7 +49,7 @@ pub const APP: &str = "gallery";
 /// The app's ID.
 pub const APP_ID: &str = "org.plentysoftware.gallery";
 /// The version.
-pub const VERSION: &str = "0.21.0";
+pub const VERSION: &str = "0.22.0";
 /// Where 0.20.4 sealed the inbox key's private half: (preferences file, Keystore alias, entry). The shell's `Sealed`
 /// opens the same format in place, so parcels already sealed to this phone still open.
 pub const INBOX_KEY: (&str, &str, &str) = (

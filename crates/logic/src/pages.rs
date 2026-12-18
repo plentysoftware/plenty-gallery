@@ -90,6 +90,11 @@ pub fn app() -> App {
             false,
         )],
         bottom_bar: true,
+        // Gallery's file can be locked with a password, and holds no Plenty Connect details
+        export: plenty_ui::settings::Export {
+            password: true,
+            connect: false,
+        },
     }
 }
 
