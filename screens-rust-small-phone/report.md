@@ -90,7 +90,7 @@ The app's language: en-AU.
 - `038.png` small-phone: Settings › Viewing photos › Turn photos with two fingers (switched)
   - Turn photos with two fingers: switched on, then back
 - `039.png` small-phone: Settings › Viewing photos › Slide for brightness on photos (switched)
-  - Slide for brightness on photos: switched (no change shown), then back
+  - Slide for brightness on photos: switched on, then back
 - `040.png` small-phone: Settings › Viewing photos › Swipe down to close (switched)
   - Swipe down to close: switched on, then back
 - `041.png` small-phone: Settings › Videos and live photos
@@ -287,8 +287,8 @@ The app's language: en-AU.
   - Thousands marks, $1,234.00: opened a dialog
 - `122.png` small-phone: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `123.png` small-phone: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (a list of 9)
-  - Date format, Region default: 18/12/2026: opened a list of 9 choices
+- `123.png` small-phone: Settings › Language and region › Format › Date format, Region default: 19/12/2026 (a list of 9)
+  - Date format, Region default: 19/12/2026: opened a list of 9 choices
 - `124.png` small-phone: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
 - `125.png` small-phone: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
@@ -307,5 +307,5 @@ The app's language: en-AU.
   - Made by, Plenty Software: opened another app or Android's own screen
   - What's new: opened another app or Android's own screen
   - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
-  - Privacy: opened another app or Android's own screen
+  - Privacy: did nothing on screen
   - Plenty Software: opened another app or Android's own screen
