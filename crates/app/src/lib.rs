@@ -419,6 +419,9 @@ pub(crate) struct Ui {
     pub(crate) pdate: plenty_ui::pick::Date,
     pub(crate) date_for: String,
     pub(crate) join_link: Option<plenty_sync::link::JoinLink>,
+    /// The join came from a `plentyconnect://join` link opened from outside the app: Got it (and Back) go to the
+    /// photos, not Settings › Plenty Connect, which the person never opened.
+    pub(crate) join_outside: bool,
     pub(crate) pass_for: String,
     pub(crate) sync_now: SyncNow,
     pub(crate) welcome: Option<(String, plenty_sync::family::Status)>,
@@ -1007,6 +1010,7 @@ pub(crate) fn open_join(win: &GalleryWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dy
             let Ok(mut s) = st2.try_borrow_mut() else {
                 return Err(String::new());
             };
+            s.join_outside = false;
             if now {
                 // "Yes, use Plenty Connect": joined straight away as the same person
                 s.join_link = Some(link.clone());
@@ -1196,6 +1200,7 @@ pub fn run(win: &GalleryWindow, phone: Rc<dyn AppPhone>, opened_at: Option<Strin
         pdate: plenty_ui::pick::Date::new(2026, 12, 16),
         date_for: String::new(),
         join_link: None,
+        join_outside: false,
         pass_for: String::new(),
         sync_now: SyncNow::Idle,
         welcome: None,
@@ -1288,6 +1293,7 @@ fn handle_opened(
     first: bool,
 ) {
     if let Some(link) = opened_at.and_then(|p| p.strip_prefix(JOIN_PLACE)) {
+        st.join_outside = true;
         start_join(win, st, phone, link);
     } else if let Some(place) = opened_at {
         // a photo another app hands in opens even before first open
@@ -2088,7 +2094,10 @@ fn wire_start(win: &GalleryWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone
     on!(win, st, phone, on_join_back, || {
         let mut s = take!(st);
         let welcomed = s.t().state.welcomed;
-        if welcomed {
+        if welcomed && s.join_outside {
+            s.join_outside = false;
+            to_tabs(&win, &mut s, phone.as_ref(), 0);
+        } else if welcomed {
             s.nav = Nav::default();
             s.nav.open(ids::CONNECT);
             show_settings(&win, &s, phone.as_ref());
@@ -2104,12 +2113,13 @@ fn wire_start(win: &GalleryWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone
         };
         if win.get_j_button() == plenty_ui::words::word("plenty_got_it") {
             let welcomed = s.t().state.welcomed;
-            if welcomed {
+            if welcomed && !s.join_outside {
                 s.nav = Nav::default();
                 s.nav.open(ids::CONNECT);
                 show_settings(&win, &s, phone.as_ref());
                 win.set_screen(1);
             } else {
+                s.join_outside = false;
                 {
                     let mut t = s.t();
                     t.state.welcomed = true;
