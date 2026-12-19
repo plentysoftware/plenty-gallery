@@ -1,15 +1,25 @@
 # household-rust: failure
 
-- commit: a49e0217e602463fca71b7e442cc0749ae4a54d3
+- commit: d374c0aaab1e42f55c60962f2fb0514cea9411ec
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/50382830673
-- time: 2026-12-18T22:26:29Z
+- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/50402621609
+- time: 2026-12-19T00:25:57Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+walk: normal: Settings › Viewing photos › Turn photos with two fingers
+walk: normal: Settings › Viewing photos › Slide for brightness on photos
+walk: normal: Settings › Viewing photos › Swipe down to close
+walk: normal: Settings › Videos and live photos
+walk: normal: Settings › Videos and live photos › Play videos when they open
+walk: normal: Settings › Videos and live photos › Play videos again when they end
+walk: normal: Settings › Videos and live photos › Pick up where you left off
+walk: normal: Settings › Videos and live photos › Slide for brightness and volume
+walk: normal: Settings › Videos and live photos › Tapping a video, Shows the buttons
+walk: normal: Settings › Videos and live photos › Play them when they open
 walk: normal: Settings › Videos and live photos › Keep iPhone live videos with their photo
 walk: normal: Settings › Editing
 walk: normal: Settings › Editing › When you save an edit, Save a copy
@@ -78,16 +88,6 @@ walk: normal: Settings › Permissions › Change photos without asking, Not all
 walk: normal: Settings › Permissions › Camera, Not allowed. Only for scanning a code (Receive photos, joining Plenty Connect).
 walk: normal: Settings › Permissions › App permissions
 walk: normal: Settings › Make it yours
-walk: normal: Settings › Make it yours › Add a folder widget
-walk: normal: Settings › Make it yours › Widget style, Match the app
-walk: normal: Settings › Make it yours › Theme, Follow phone
-walk: normal: Settings › Make it yours › App colour
-walk: normal: Settings › Make it yours › Accent
-walk: normal: Settings › Make it yours › Same colours in every Plenty app
-walk: normal: Settings › Make it yours › Style, Plenty
-walk: normal: Settings › Make it yours › Corners, Round
-walk: normal: Settings › Make it yours › Spacing, Normal
-walk: normal: Settings › Make it yours › Names under the tabs, Always
 walk: normal: Settings › Accessibility
 walk: normal: Settings › Accessibility › Text size, Normal
 walk: normal: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
@@ -113,7 +113,7 @@ walk: normal: Settings › Language and region › Format › Temperature, Regio
 walk: normal: Settings › Language and region › Format › Currency, Region default: AUD
 walk: normal: Settings › Language and region › Format › Thousands marks, $1,234.00
 walk: normal: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
-walk: normal: Settings › Language and region › Format › Date format, Region default: 18/12/2026
+walk: normal: Settings › Language and region › Format › Date format, Region default: 19/12/2026
 walk: normal: Settings › Language and region › Format › Time format, Region default: 12-hour
 walk: normal: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: normal: Settings › Format
@@ -127,7 +127,7 @@ walk: normal: Settings › About › What's new
 walk: normal: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: normal: Settings › About › Privacy
 walk: normal: Settings › Plenty Software
-130 screenshots, 1 problems: out-reinstall/report.md
+120 screenshots, 1 problems: out-reinstall/report.md
 Every problem found (1, each printed as PROBLEM when found):
-  1. normal: no Settings button on the main screen (picture 004.png)
+  1. normal: no Settings button on the main screen (picture 005.png)
 ```
