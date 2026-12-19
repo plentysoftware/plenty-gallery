@@ -82,7 +82,7 @@ The app's language: en-AU.
 - `034.png` normal: Settings › Viewing photos › Turning the screen, Like the rest of the phone (over the page)
   - Turning the screen, Like the rest of the phone: opened a dialog
 - `035.png` normal: Settings › Viewing photos › Zoom photos (switched)
-  - Zoom photos: switched (no change shown), then back
+  - Zoom photos: switched on, then back
 - `036.png` normal: Settings › Viewing photos › Sharpest when zoomed in (switched)
   - Sharpest when zoomed in: switched on, then back
 - `037.png` normal: Settings › Viewing photos › Zoom in all the way (switched)
@@ -216,7 +216,7 @@ The app's language: en-AU.
   - Where photos were taken, Allowed. To show where a photo was taken in its details, and to take the place out when you share it. Plenty Gallery never sends it anywhere by itself.: opened another app or Android's own screen
   - Change photos without asking, Not allowed. Lets Plenty Gallery move photos to the recycle bin, put them back and save edits without Android asking you each time.: opened another app or Android's own screen
   - Camera, Not allowed. Only for scanning a code (Receive photos, joining Plenty Connect).: opened another app or Android's own screen
-  - App permissions: did nothing on screen
+  - App permissions: opened another app or Android's own screen
 - `089.png` normal: Settings › Make it yours
   - Make it yours: opened Make it yours
 - `090.png` normal: Settings › Make it yours › Add a folder widget (over the page)
@@ -230,7 +230,7 @@ The app's language: en-AU.
 - `094.png` normal: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
 - `095.png` normal: Settings › Make it yours › Same colours in every Plenty app (switched)
-  - Same colours in every Plenty app: switched on, then back
+  - Same colours in every Plenty app: switched (no change shown), then back
 - `096.png` normal: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
 - `097.png` normal: Settings › Make it yours › Corners, Round (over the page)
@@ -296,32 +296,17 @@ The app's language: en-AU.
   - First day of the week, Region default: Monday: opened a dialog
 - `127.png` normal: Settings › Format
   - Format: opened Format
-- `128.png` normal: Settings › Privacy and security
-  - Privacy and security: opened Privacy and security
-- `129.png` normal: Settings › Privacy and security › App lock, Off (a list of 16)
-  - App lock, Off: opened a list of 16 choices
-- `130.png` normal: Settings › Privacy and security › Hide from screenshots (switched)
-  - Hide from screenshots: switched on, then back
-- `131.png` normal: Settings › Privacy and security › Offline mode (switched)
-  - Offline mode: switched on, then back
-- `132.png` normal: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
-  - Use a proxy or Tor, Off: opened a dialog
-- `133.png` normal: Settings › Privacy and security › What this app sent. Nothing this month
-  - What this app sent. Nothing this month: opened What this app sent
-- `134.png` normal: Settings › Privacy and security › Share privately (switched)
-  - Share privately: switched on, then back
-- `135.png` normal: Settings › Privacy and security › Plain file names (switched)
-  - Plain file names: switched on, then back
-- `136.png` normal: Settings › Help (over the page)
+  - Privacy and security: did nothing on screen
+- `128.png` normal: Settings › Help (over the page)
   - Help: opened a dialog
-- `137.png` normal: Settings › About
+- `129.png` normal: Settings › About
   - About: opened About
-- `138.png` normal: Settings › About › App version, 0.22.0 (over the page)
+- `130.png` normal: Settings › About › App version, 0.22.0 (over the page)
   - App version, 0.22.0: changed the page
-- `139.png` normal: Settings › About › Core version, 0.33.0 (over the page)
+- `131.png` normal: Settings › About › Core version, 0.33.0 (over the page)
   - Core version, 0.33.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
-  - What's new: opened another app or Android's own screen
+  - What's new: did nothing on screen
   - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
   - Privacy: opened another app or Android's own screen
   - Plenty Software: opened another app or Android's own screen

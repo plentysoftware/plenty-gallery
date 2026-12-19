@@ -1,141 +1,133 @@
-# screens-rust: failure
+# screens-rust: success
 
 - commit: 9c5dcfd8aa30a56b7c1c857a768353d1b446e597
 - ref: rust
 - run: https://github.com/plentysoftware/plenty-gallery/actions/runs/50418399309
-- time: 2026-12-19T00:41:04Z
+- time: 2026-12-19T01:41:46Z
 
 ## Errors
 ```
-FAILURE: Build failed with an exception.
-
-* What went wrong:
-Execution failed for task ':app:processDebugNavigationResources' (registered by plugin 'com.android.internal.application').
-> Could not resolve all files for configuration ':app:debugRuntimeClasspath'.
-   > Could not resolve com.google.guava:guava:31.1-android.
-     Required by:
-         project ':app' > project ':shell' > androidx.health.connect:connect-client:1.1.0
 ```
 ## End of the log
 ```
-   Compiling p256 v0.14.0
-   Compiling turboshake v0.7.1
-   Compiling i-slint-renderer-skia v1.20.0 (/home/runner/work/plenty-gallery/slint/internal/renderers/skia)
-   Compiling i-slint-core-macros v1.20.0 (/home/runner/work/plenty-gallery/slint/internal/core-macros)
-   Compiling arc-swap v1.9.5
-   Compiling encoding_rs v0.8.44
-   Compiling nom v8.0.0
-   Compiling proc-macro-error-attr3 v3.1.1
-   Compiling alloc-no-stdlib v2.0.4
-   Compiling i-slint-core v1.20.0 (/home/runner/work/plenty-gallery/slint/internal/core)
-   Compiling i-slint-backend-android-activity v1.20.0 (/home/runner/work/plenty-gallery/slint/internal/backends/android-activity)
-   Compiling alloc-stdlib v0.2.4
-   Compiling zip v9.10.0
-   Compiling proc-macro-error3 v3.1.1
-   Compiling i18n-embed v0.16.0
-   Compiling hpke v0.15.3
-   Compiling skia-safe v0.157.0
-   Compiling cookie-factory v0.3.3
-   Compiling rand v0.10.5
-   Compiling pbkdf2 v0.13.0
-   Compiling unicode-normalization v0.1.26
-   Compiling salsa20 v0.11.0
-   Compiling secrecy v0.10.3
-   Compiling io_tee v0.1.1
-   Compiling bech32 v0.12.0
-   Compiling strsim v0.11.1
-   Compiling multiversion_no_op v1.0.0
-   Compiling unicode-properties v0.1.5
-   Compiling plenty-photo v0.33.0 (/home/runner/work/plenty-gallery/plenty-gallery/plenty-core/crates/plenty-photo)
-   Compiling core_detect v1.0.0
-   Compiling ureq v3.6.0
-   Compiling stringprep v0.1.5
-   Compiling i18n-embed-fl v0.10.1
-   Compiling rusqlite v0.37.0
-   Compiling age-core v0.13.0
-   Compiling scrypt v0.12.0
-   Compiling accesskit_android v0.9.1 (/home/runner/work/plenty-gallery/plenty-gallery/plenty-core/vendor/accesskit_android-0.9.1)
-   Compiling plenty-pdf v0.33.0 (/home/runner/work/plenty-gallery/plenty-gallery/plenty-core/crates/plenty-pdf)
-   Compiling brotli-decompressor v5.0.3
-   Compiling i-slint-backend-selector v1.20.0 (/home/runner/work/plenty-gallery/slint/internal/backends/selector)
-   Compiling plenty-protocol v0.33.0 (/home/runner/work/plenty-gallery/plenty-gallery/plenty-core/crates/plenty-protocol)
-   Compiling aes v0.9.4
-   Compiling ecb v0.2.1
-   Compiling cbc v0.2.1
-   Compiling md-5 v0.11.0
-   Compiling weezl v0.2.1
-   Compiling rangemap v1.9.0
-   Compiling plenty-ui v0.33.0 (/home/runner/work/plenty-gallery/plenty-gallery/plenty-core/crates/plenty-ui)
-   Compiling lopdf v0.48.0
-   Compiling plenty-sync v0.33.0 (/home/runner/work/plenty-gallery/plenty-gallery/plenty-core/crates/plenty-sync)
-warning: i-slint-backend-android-activity@1.20.0: ANDROID_BUILD_TOOLS_VERSION environment variable is not set, using '37.0.0'.
-   Compiling age v0.13.0
-   Compiling plenty-store v0.33.0 (/home/runner/work/plenty-gallery/plenty-gallery/plenty-core/crates/plenty-store)
-   Compiling slint-build v1.20.0 (/home/runner/work/plenty-gallery/slint/api/rs/build)
-   Compiling md-5 v0.10.6
-   Compiling plenty-audio v0.33.0 (/home/runner/work/plenty-gallery/plenty-gallery/plenty-core/crates/plenty-audio)
-   Compiling plenty-gallery v0.22.0 (/home/runner/work/plenty-gallery/plenty-gallery/crates/app)
-   Compiling plenty-privacy v0.33.0 (/home/runner/work/plenty-gallery/plenty-gallery/plenty-core/crates/plenty-privacy)
-   Compiling gallery v0.22.0 (/home/runner/work/plenty-gallery/plenty-gallery/crates/gallery)
-   Compiling slint-macros v1.20.0 (/home/runner/work/plenty-gallery/slint/api/rs/macros)
-   Compiling plenty-backup v0.33.0 (/home/runner/work/plenty-gallery/plenty-gallery/plenty-core/crates/plenty-backup)
-   Compiling plenty-shell v0.33.0 (/home/runner/work/plenty-gallery/plenty-gallery/plenty-core/crates/plenty-shell)
-   Compiling slint v1.20.0 (/home/runner/work/plenty-gallery/slint/api/rs/slint)
-   Compiling gallery-logic v0.22.0 (/home/runner/work/plenty-gallery/plenty-gallery/crates/logic)
-warning: plenty-gallery@0.22.0: The property 'rotation-angle' has been deprecated: Please use 'transform-rotation' instead
-warning: plenty-gallery@0.22.0:     --> /home/runner/work/plenty-gallery/plenty-gallery/plenty-core/crates/plenty-ui/ui/plenty.slint:6304:175
-warning: plenty-gallery@0.22.0:      |
-warning: plenty-gallery@0.22.0: 6304 | ...px; height: 16px; y: (parent.height - self.height) / 2; rotation-angle: 90deg; accessible-role: none; }
-warning: plenty-gallery@0.22.0:      |                                                            ^^^^^^^^^^^^^^
-warning: plenty-gallery@0.22.0:      |
-warning: plenty-gallery@0.22.0: The property 'viewport-height' has been deprecated: Please use 'content-height' instead
-warning: plenty-gallery@0.22.0:     --> /home/runner/work/plenty-gallery/plenty-gallery/plenty-core/crates/plenty-ui/ui/plenty.slint:6377:13
-warning: plenty-gallery@0.22.0:      |
-warning: plenty-gallery@0.22.0: 6377 |             viewport-height: rows.preferred-height;
-warning: plenty-gallery@0.22.0:      |             ^^^^^^^^^^^^^^^
-    Finished `release` profile [optimized] target(s) in 2m 37s
-     Copying libraries to /home/runner/work/plenty-gallery/plenty-gallery/crates/app/jniLibs
-To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
-Daemon will be stopped at the end of the build 
-> Task :app:preBuild UP-TO-DATE
-> Task :app:preDebugBuild UP-TO-DATE
-> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
-> Task :app:generateDebugResources
-> Task :app:packageDebugResources
-> Task :shell:preBuild UP-TO-DATE
-> Task :shell:preDebugBuild UP-TO-DATE
-> Task :shell:processDebugNavigationResources
-> Task :app:processDebugNavigationResources FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797640831281.json
-
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-gallery/plenty-gallery/android/build/reports/problems/problems-report.html
-
-FAILURE: Build failed with an exception.
-
-* What went wrong:
-Execution failed for task ':app:processDebugNavigationResources' (registered by plugin 'com.android.internal.application').
-> Could not resolve all files for configuration ':app:debugRuntimeClasspath'.
-   > Could not resolve com.google.guava:guava:31.1-android.
-     Required by:
-         project ':app' > project ':shell' > androidx.health.connect:connect-client:1.1.0
-      > Could not resolve com.google.guava:guava:31.1-android.
-         > Could not get resource 'https://repo.maven.apache.org/maven2/com/google/guava/guava/31.1-android/guava-31.1-android.pom'.
-            > Could not GET 'https://repo.maven.apache.org/maven2/com/google/guava/guava/31.1-android/guava-31.1-android.pom'.
-               > Received status code 429 from server: Too Many Requests
-> There is 1 more failure with an identical cause.
-
-* Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights from a Build Scan (powered by Develocity).
-> Get more help at https://help.gradle.org.
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD FAILED in 18s
-4 actionable tasks: 4 executed
+walk: normal: Settings › Videos and live photos › Tapping a video, Shows the buttons
+walk: normal: Settings › Videos and live photos › Play them when they open
+walk: normal: Settings › Videos and live photos › Keep iPhone live videos with their photo
+walk: normal: Settings › Editing
+walk: normal: Settings › Editing › When you save an edit, Save a copy
+walk: normal: Settings › Sharing
+walk: normal: Settings › Sharing › Save them straight away. Into Pictures › Shared with me, with no tap
+walk: normal: Settings › Sharing › Save them straight away
+walk: normal: Settings › Sharing › On mobile data too. Off: they wait for Wi-Fi
+walk: normal: Settings › Sharing › On mobile data too
+walk: normal: Settings › Sharing › Where they go, Pictures › Shared with me
+walk: normal: Settings › Sharing › Take out where they were taken
+walk: normal: Settings › Folders and albums
+walk: normal: Settings › Folders and albums › Left out folders. 0
+walk: normal: Settings › Folders and albums › Left out folders. 0 › Add a folder
+walk: normal: Settings › Folders and albums › Lock left out folders
+walk: normal: Settings › Folders and albums › Pattern
+walk: normal: Settings › Folders and albums › PIN
+walk: normal: Settings › Folders and albums › Fingerprint
+walk: normal: Settings › Folders and albums › 1
+walk: normal: Settings › Folders and albums › 2
+walk: normal: Settings › Folders and albums › 3
+walk: normal: Settings › Folders and albums › 4
+walk: normal: Settings › Folders and albums › 5
+walk: normal: Settings › Folders and albums › 6
+walk: normal: Settings › Folders and albums › 7
+walk: normal: Settings › Folders and albums › 8
+walk: normal: Settings › Folders and albums › 9
+walk: normal: Settings › Folders and albums › 0
+walk: normal: Settings › Folders and albums › OK
+walk: normal: Settings › Folders and albums › Cancel
+walk: normal: Settings › Folders and albums › Extra folders. 0
+walk: normal: Settings › Folders and albums › Extra folders. 0 › Add a folder
+walk: normal: Settings › Folders and albums › Show hidden folders
+walk: normal: Settings › Folders and albums › Keep the date when moving
+walk: normal: Settings › Folders and albums › Use the recycle bin
+walk: normal: Settings › Folders and albums › Turn off the bin
+walk: normal: Settings › Hidden folders
+walk: normal: Settings › Hidden folders › Hide a folder
+walk: normal: Settings › Hidden folders › Lock hidden folders. Ask for a PIN, pattern or fingerprint before they show
+walk: normal: Settings › Hidden folders › Pattern
+walk: normal: Settings › Hidden folders › PIN
+walk: normal: Settings › Hidden folders › Fingerprint
+walk: normal: Settings › Hidden folders › 1
+walk: normal: Settings › Hidden folders › 2
+walk: normal: Settings › Hidden folders › 3
+walk: normal: Settings › Hidden folders › 4
+walk: normal: Settings › Hidden folders › 5
+walk: normal: Settings › Hidden folders › 6
+walk: normal: Settings › Hidden folders › 7
+walk: normal: Settings › Hidden folders › 8
+walk: normal: Settings › Hidden folders › 9
+walk: normal: Settings › Hidden folders › 0
+walk: normal: Settings › Hidden folders › OK
+walk: normal: Settings › Hidden folders › Cancel
+walk: normal: Settings › Hidden folders › Lock hidden folders
+walk: normal: Settings › Notifications
+walk: normal: Settings › Notifications › Photos waiting for you. When someone in your family sends you photos or videos
+walk: normal: Settings › Notifications › Photos waiting for you
+walk: normal: Settings › Notifications › Photos from your family. Sent the older way, from a phone without the newest Plenty Gallery
+walk: normal: Settings › Notifications › Photos from your family
+walk: normal: Settings › Notifications › Notification settings
+walk: normal: Settings › Permissions
+walk: normal: Settings › Permissions › Notifications, Allowed. To tell you when someone in your family sends you photos.
+walk: normal: Settings › Permissions › Where photos were taken, Not allowed. To show where a photo was taken in its details, and to take the place out when you share it. Plenty Gallery never sends it anywhere by itself.
+walk: normal: Settings › Permissions › Where photos were taken, Allowed. To show where a photo was taken in its details, and to take the place out when you share it. Plenty Gallery never sends it anywhere by itself.
+walk: normal: Settings › Permissions › Change photos without asking, Not allowed. Lets Plenty Gallery move photos to the recycle bin, put them back and save edits without Android asking you each time.
+walk: normal: Settings › Permissions › Camera, Not allowed. Only for scanning a code (Receive photos, joining Plenty Connect).
+walk: normal: Settings › Permissions › App permissions
+walk: normal: Settings › Make it yours
+walk: normal: Settings › Make it yours › Add a folder widget
+walk: normal: Settings › Make it yours › Widget style, Match the app
+walk: normal: Settings › Make it yours › Theme, Follow phone
+walk: normal: Settings › Make it yours › App colour
+walk: normal: Settings › Make it yours › Accent
+walk: normal: Settings › Make it yours › Same colours in every Plenty app
+walk: normal: Settings › Make it yours › Style, Plenty
+walk: normal: Settings › Make it yours › Corners, Round
+walk: normal: Settings › Make it yours › Spacing, Normal
+walk: normal: Settings › Make it yours › Names under the tabs, Always
+walk: normal: Settings › Accessibility
+walk: normal: Settings › Accessibility › Text size, Normal
+walk: normal: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
+walk: normal: Settings › Accessibility › Bold text
+walk: normal: Settings › Accessibility › High contrast
+walk: normal: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia.
+walk: normal: Settings › Accessibility › Easier reading spacing
+walk: normal: Settings › Accessibility › Show ticks on switches
+walk: normal: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized.
+walk: normal: Settings › Accessibility › Bigger buttons
+walk: normal: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead.
+walk: normal: Settings › Accessibility › No swiping
+walk: normal: Settings › Accessibility › Less motion
+walk: normal: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer.
+walk: normal: Settings › Accessibility › Messages stay longer
+walk: normal: Settings › Accessibility › Phone's accessibility settings
+walk: normal: Settings › Language and region
+walk: normal: Settings › Language and region › Language, English
+walk: normal: Settings › Language and region › Region, As the phone: Australia
+walk: normal: Settings › Language and region › Format
+walk: normal: Settings › Language and region › Format › Units, Region default: Metric
+walk: normal: Settings › Language and region › Format › Temperature, Region default: Celsius (°C)
+walk: normal: Settings › Language and region › Format › Currency, Region default: AUD
+walk: normal: Settings › Language and region › Format › Thousands marks, $1,234.00
+walk: normal: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
+walk: normal: Settings › Language and region › Format › Date format, Region default: 19/12/2026
+walk: normal: Settings › Language and region › Format › Time format, Region default: 12-hour
+walk: normal: Settings › Language and region › Format › First day of the week, Region default: Monday
+walk: normal: Settings › Format
+walk: normal: Settings › Privacy and security
+walk: normal: Settings › Help
+walk: normal: Settings › About
+walk: normal: Settings › About › App version, 0.22.0
+walk: normal: Settings › About › Core version, 0.33.0
+walk: normal: Settings › About › Made by, Plenty Software
+walk: normal: Settings › About › What's new
+walk: normal: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: normal: Settings › About › Privacy
+walk: normal: Settings › Plenty Software
+131 screenshots, 0 problems: out/report.md
 ```
