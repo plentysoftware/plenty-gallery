@@ -303,8 +303,8 @@ The app's language: en-AU.
   - Thousands marks, $1,234.00: opened a dialog
 - `131.png` tablet: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `132.png` tablet: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (a list of 10)
-  - Date format, Region default: 18/12/2026: opened a list of 10 choices
+- `132.png` tablet: Settings › Language and region › Format › Date format, Region default: 19/12/2026 (a list of 10)
+  - Date format, Region default: 19/12/2026: opened a list of 10 choices
 - `133.png` tablet: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
 - `134.png` tablet: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
@@ -338,5 +338,5 @@ The app's language: en-AU.
   - Made by, Plenty Software: opened another app or Android's own screen
   - What's new: opened another app or Android's own screen
   - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
-  - Privacy: opened another app or Android's own screen
+  - Privacy: did nothing on screen
   - Plenty Software: opened another app or Android's own screen
