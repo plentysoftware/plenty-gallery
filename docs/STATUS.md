@@ -1,5 +1,13 @@
 # Plenty Gallery: status
 
+## 0.22.0 released (19 Dec 2026)
+
+- **Released:** https://github.com/plentysoftware/plenty-gallery/releases/tag/v0.22.0 (pre-release, beta), from `main` 63b4fa1, Release run 50441641955.
+- **Signing:** all three APKs (arm64, armv7, x86_64) checked with `apksigner verify --print-certs`: SHA-256 `1a5e1a45d5a311f2806e65d273ced968aea737f7d70c9c5c8eb4bfe62a45d83b`, the family key.
+- **F-Droid:** plenty-fdroid repo.yml 50443733373 green; https://apps.plentysoftware.org/repo/index-v1.json lists 0.22.0.
+- **Website:** plentysoftware.org deploy.yml 50446206769 green; plentysoftware.org/apps/gallery/ shows 0.22.0.
+- **Old releases:** 0.20.4 deleted; 0.21.0 kept as the fallback. Tags kept.
+
 ## Alignment round (18 Dec): 0.22.0 ready on `rust` (not released)
 
 **0.22.0 ready:** on Plenty Core v0.33.0 (the submodule at the tag, b75dbcd), `VERSION_CODE` 11, release note `.github/release-note.md`. **All green on `rust` 9c5dcfd (19 Dec):** Build 50418399304, Screens 50418399309 (all six screens; its build re-run once after Maven Central's 429), Household 50418399352. Fixed this round: (1) Settings › Plenty Connect's note is shorter (1e3a4be), so Join Plenty Connect shows on a small phone. It sat under Android's gesture bar, and Plenty Core's screens walker taps a row's clipped middle there, which does nothing (a Core walker fault: it should skip rows cut by the screen's edge). (2) Household's "no Settings button" after joining (9c5dcfd): joining from a link opened from outside the app, Got it went to Settings › Plenty Connect when the app was already welcomed (Household's `screens-before.sh` seeds `Prefs.xml`, which the 0.20.4 takeover counts as welcomed); now Got it and Back go to your photos. Run 50382830673's join failed only because the emulator had no network that run: `tools/household-reach.sh` (d374c0a) now prints whether the emulator reaches the test server before each walk. **No two columns on a tablet or sideways:** Gallery's albums and the viewer share one screen, and the viewer is full screen, so there is no list-and-detail pair to put side by side.
