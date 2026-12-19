@@ -1,21 +1,15 @@
 # screens-rust-large-text: success
 
-- commit: d374c0aaab1e42f55c60962f2fb0514cea9411ec
+- commit: 9c5dcfd8aa30a56b7c1c857a768353d1b446e597
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/50402621677
-- time: 2026-12-18T23:50:36Z
+- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/50418399309
+- time: 2026-12-19T01:46:18Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: large-text: Settings › Viewing photos › Black behind photos
-walk: large-text: Settings › Viewing photos › Full brightness for photos
-walk: large-text: Settings › Viewing photos › Hide the buttons when a photo opens
-walk: large-text: Settings › Viewing photos › Show details on photos
-walk: large-text: Settings › Viewing photos › Keep the screen on
-walk: large-text: Settings › Viewing photos › Turning the screen, Like the rest of the phone
 walk: large-text: Settings › Viewing photos › Zoom photos
 walk: large-text: Settings › Viewing photos › Sharpest when zoomed in
 walk: large-text: Settings › Viewing photos › Zoom in all the way
@@ -114,7 +108,7 @@ walk: large-text: Settings › Language and region › Format › Temperature, R
 walk: large-text: Settings › Language and region › Format › Currency, Region default: AUD
 walk: large-text: Settings › Language and region › Format › Thousands marks, $1,234.00
 walk: large-text: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
-walk: large-text: Settings › Language and region › Format › Date format, Region default: 18/12/2026
+walk: large-text: Settings › Language and region › Format › Date format, Region default: 19/12/2026
 walk: large-text: Settings › Language and region › Format › Time format, Region default: 12-hour
 walk: large-text: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: large-text: Settings › Format
@@ -128,6 +122,12 @@ walk: large-text: Settings › Privacy and security › Share privately
 walk: large-text: Settings › Privacy and security › Plain file names
 walk: large-text: Settings › Help
 walk: large-text: Settings › About
+walk: large-text: Settings › About › App version, 0.22.0
+walk: large-text: Settings › About › Core version, 0.33.0
+walk: large-text: Settings › About › Made by, Plenty Software
+walk: large-text: Settings › About › What's new
+walk: large-text: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: large-text: Settings › About › Privacy
 walk: large-text: Settings › Plenty Software
-110 screenshots, 0 problems: out/report.md
+115 screenshots, 0 problems: out/report.md
 ```
