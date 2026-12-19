@@ -1,15 +1,17 @@
-# household-rust: failure
+# household-rust: success
 
-- commit: d374c0aaab1e42f55c60962f2fb0514cea9411ec
+- commit: 9c5dcfd8aa30a56b7c1c857a768353d1b446e597
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/50402621609
-- time: 2026-12-19T00:25:57Z
+- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/50418399352
+- time: 2026-12-19T02:30:12Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+walk: normal: Settings › Viewing photos › Sharpest when zoomed in
+walk: normal: Settings › Viewing photos › Zoom in all the way
 walk: normal: Settings › Viewing photos › Turn photos with two fingers
 walk: normal: Settings › Viewing photos › Slide for brightness on photos
 walk: normal: Settings › Viewing photos › Swipe down to close
@@ -127,7 +129,5 @@ walk: normal: Settings › About › What's new
 walk: normal: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: normal: Settings › About › Privacy
 walk: normal: Settings › Plenty Software
-120 screenshots, 1 problems: out-reinstall/report.md
-Every problem found (1, each printed as PROBLEM when found):
-  1. normal: no Settings button on the main screen (picture 005.png)
+121 screenshots, 0 problems: out-reinstall/report.md
 ```
