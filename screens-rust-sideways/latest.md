@@ -1,27 +1,15 @@
 # screens-rust-sideways: success
 
-- commit: d374c0aaab1e42f55c60962f2fb0514cea9411ec
+- commit: 9c5dcfd8aa30a56b7c1c857a768353d1b446e597
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/50402621677
-- time: 2026-12-18T23:49:36Z
+- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/50418399309
+- time: 2026-12-19T01:34:32Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: sideways: Settings › Your data › Bring in a file. Gallery's own .json, or a .zip of photos from another phone
-walk: sideways: Settings › Your data › What's stored
-walk: sideways: Settings › Recycle bin
-walk: sideways: Settings › Recycle bin › Use the recycle bin
-walk: sideways: Settings › Viewing photos
-walk: sideways: Settings › Viewing photos › Photos across, 4 across
-walk: sideways: Settings › Viewing photos › Memories. Photos from this day in earlier years
-walk: sideways: Settings › Viewing photos › Memories
-walk: sideways: Settings › Viewing photos › Fill the squares
-walk: sideways: Settings › Viewing photos › Show file names
-walk: sideways: Settings › Viewing photos › Black behind photos
-walk: sideways: Settings › Viewing photos › Full brightness for photos
 walk: sideways: Settings › Viewing photos › Hide the buttons when a photo opens
 walk: sideways: Settings › Viewing photos › Show details on photos
 walk: sideways: Settings › Viewing photos › Keep the screen on
@@ -99,19 +87,31 @@ walk: sideways: Settings › Make it yours › Corners, Round
 walk: sideways: Settings › Make it yours › Spacing, Normal
 walk: sideways: Settings › Make it yours › Names under the tabs, Always
 walk: sideways: Settings › Accessibility
+walk: sideways: Settings › Accessibility › Text size, Normal
+walk: sideways: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
+walk: sideways: Settings › Accessibility › Bold text
+walk: sideways: Settings › Accessibility › High contrast
+walk: sideways: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia.
+walk: sideways: Settings › Accessibility › Easier reading spacing
+walk: sideways: Settings › Accessibility › Show ticks on switches
+walk: sideways: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized.
+walk: sideways: Settings › Accessibility › Bigger buttons
+walk: sideways: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead.
+walk: sideways: Settings › Accessibility › No swiping
+walk: sideways: Settings › Accessibility › Less motion
+walk: sideways: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer.
+walk: sideways: Settings › Accessibility › Messages stay longer
+walk: sideways: Settings › Accessibility › Phone's accessibility settings
 walk: sideways: Settings › Language and region
-walk: sideways: Settings › Language and region › Language, English
-walk: sideways: Settings › Language and region › Region, As the phone: Australia
-walk: sideways: Settings › Language and region › Format
-walk: sideways: Settings › Language and region › Format › Units, Region default: Metric
-walk: sideways: Settings › Language and region › Format › Temperature, Region default: Celsius (°C)
-walk: sideways: Settings › Language and region › Format › Currency, Region default: AUD
-walk: sideways: Settings › Language and region › Format › Thousands marks, $1,234.00
-walk: sideways: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
-walk: sideways: Settings › Language and region › Format › Date format, Region default: 18/12/2026
-walk: sideways: Settings › Language and region › Format › Time format, Region default: 12-hour
-walk: sideways: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: sideways: Settings › Format
+walk: sideways: Settings › Format › Units, Region default: Metric
+walk: sideways: Settings › Format › Temperature, Region default: Celsius (°C)
+walk: sideways: Settings › Format › Currency, Region default: AUD
+walk: sideways: Settings › Format › Thousands marks, $1,234.00
+walk: sideways: Settings › Format › Energy, Region default: Kilojoules (kJ)
+walk: sideways: Settings › Format › Date format, Region default: 19/12/2026
+walk: sideways: Settings › Format › Time format, Region default: 12-hour
+walk: sideways: Settings › Format › First day of the week, Region default: Monday
 walk: sideways: Settings › Privacy and security
 walk: sideways: Settings › Privacy and security › App lock, Off
 walk: sideways: Settings › Privacy and security › Hide from screenshots
@@ -129,5 +129,5 @@ walk: sideways: Settings › About › What's new
 walk: sideways: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: sideways: Settings › About › Privacy
 walk: sideways: Settings › Plenty Software
-105 screenshots, 0 problems: out/report.md
+118 screenshots, 0 problems: out/report.md
 ```

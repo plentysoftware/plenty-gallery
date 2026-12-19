@@ -75,7 +75,7 @@ The app's language: en-AU.
 - `030.png` sideways: Settings › Viewing photos › Zoom photos (switched)
   - Zoom photos: switched on, then back
 - `031.png` sideways: Settings › Viewing photos › Sharpest when zoomed in (switched)
-  - Sharpest when zoomed in: switched (no change shown), then back
+  - Sharpest when zoomed in: switched on, then back
 - `032.png` sideways: Settings › Viewing photos › Zoom in all the way (switched)
   - Zoom in all the way: switched on, then back
 - `033.png` sideways: Settings › Viewing photos › Turn photos with two fingers (switched)
@@ -130,7 +130,7 @@ The app's language: en-AU.
 - `057.png` sideways: Settings › Folders and albums › Show hidden folders (switched)
   - Show hidden folders: switched on, then back
 - `058.png` sideways: Settings › Folders and albums › Keep the date when moving (switched)
-  - Keep the date when moving: switched on, then back
+  - Keep the date when moving: switched (no change shown), then back
 - `059.png` sideways: Settings › Folders and albums › Use the recycle bin (switched)
   - Use the recycle bin: switched on, then back
 - `060.png` sideways: Settings › Folders and albums › Cancel (over the page)
@@ -201,52 +201,77 @@ The app's language: en-AU.
   - Spacing, Normal: opened a dialog
 - `084.png` sideways: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
-  - Accessibility: did nothing on screen
-- `085.png` sideways: Settings › Language and region
-  - Language and region: opened Language and region
-- `086.png` sideways: Settings › Language and region › Language, English (over the page)
-  - Language, English: opened a dialog
-- `087.png` sideways: Settings › Language and region › Region, As the phone: Australia (over the page)
-  - Region, As the phone: Australia: opened a dialog
-- `088.png` sideways: Settings › Language and region › Format
+- `085.png` sideways: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `086.png` sideways: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `087.png` sideways: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched (no change shown), then back
+- `088.png` sideways: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched (no change shown), then back
+- `089.png` sideways: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `090.png` sideways: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `091.png` sideways: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `092.png` sideways: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `093.png` sideways: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `094.png` sideways: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `095.png` sideways: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `096.png` sideways: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `097.png` sideways: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched (no change shown), then back
+- `098.png` sideways: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `099.png` sideways: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: opened another app or Android's own screen
+  - Language and region: did nothing on screen
+- `100.png` sideways: Settings › Format
   - Format: opened Format
-- `089.png` sideways: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+- `101.png` sideways: Settings › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
   - Temperature, Region default: Celsius (°C): did nothing on screen
-- `090.png` sideways: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+- `102.png` sideways: Settings › Format › Currency, Region default: AUD (over the page)
   - Currency, Region default: AUD: opened a dialog
-- `091.png` sideways: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+- `103.png` sideways: Settings › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-  - Energy, Region default: Kilojoules (kJ): did nothing on screen
-- `092.png` sideways: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (over the page)
-  - Date format, Region default: 18/12/2026: opened a dialog
+- `104.png` sideways: Settings › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `105.png` sideways: Settings › Format › Date format, Region default: 19/12/2026 (over the page)
+  - Date format, Region default: 19/12/2026: opened a dialog
   - Time format, Region default: 12-hour: did nothing on screen
-- `093.png` sideways: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+- `106.png` sideways: Settings › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-  - Format: did nothing on screen
-- `094.png` sideways: Settings › Privacy and security
+- `107.png` sideways: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `095.png` sideways: Settings › Privacy and security › App lock, Off (a list of 12)
+- `108.png` sideways: Settings › Privacy and security › App lock, Off (a list of 12)
   - App lock, Off: opened a list of 12 choices
-- `096.png` sideways: Settings › Privacy and security › Hide from screenshots (switched)
+- `109.png` sideways: Settings › Privacy and security › Hide from screenshots (switched)
   - Hide from screenshots: switched on, then back
-- `097.png` sideways: Settings › Privacy and security › Offline mode (switched)
-  - Offline mode: switched on, then back
-- `098.png` sideways: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+- `110.png` sideways: Settings › Privacy and security › Offline mode (switched)
+  - Offline mode: switched (no change shown), then back
+- `111.png` sideways: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
   - Use a proxy or Tor, Off: opened a dialog
-- `099.png` sideways: Settings › Privacy and security › What this app sent. Nothing this month
+- `112.png` sideways: Settings › Privacy and security › What this app sent. Nothing this month
   - What this app sent. Nothing this month: opened What this app sent
-- `100.png` sideways: Settings › Privacy and security › Share privately (switched)
-  - Share privately: switched (no change shown), then back
-- `101.png` sideways: Settings › Privacy and security › Plain file names (switched)
+- `113.png` sideways: Settings › Privacy and security › Share privately (switched)
+  - Share privately: switched on, then back
+- `114.png` sideways: Settings › Privacy and security › Plain file names (switched)
   - Plain file names: switched on, then back
-- `102.png` sideways: Settings › Help (over the page)
+- `115.png` sideways: Settings › Help (over the page)
   - Help: opened a dialog
-- `103.png` sideways: Settings › About
+- `116.png` sideways: Settings › About
   - About: opened About
-- `104.png` sideways: Settings › About › App version, 0.22.0 (over the page)
+- `117.png` sideways: Settings › About › App version, 0.22.0 (over the page)
   - App version, 0.22.0: changed the page
-- `105.png` sideways: Settings › About › Core version, 0.33.0 (over the page)
+- `118.png` sideways: Settings › About › Core version, 0.33.0 (over the page)
   - Core version, 0.33.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
   - What's new: opened another app or Android's own screen
