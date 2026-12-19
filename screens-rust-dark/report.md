@@ -288,8 +288,8 @@ The app's language: en-AU.
   - Thousands marks, $1,234.00: opened a dialog
 - `123.png` dark: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `124.png` dark: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (a list of 9)
-  - Date format, Region default: 18/12/2026: opened a list of 9 choices
+- `124.png` dark: Settings › Language and region › Format › Date format, Region default: 19/12/2026 (a list of 9)
+  - Date format, Region default: 19/12/2026: opened a list of 9 choices
 - `125.png` dark: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
 - `126.png` dark: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
