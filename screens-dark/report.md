@@ -217,96 +217,75 @@ The app's language: en-AU.
   - Change photos without asking, Not allowed. Lets Plenty Gallery move photos to the recycle bin, put them back and save edits without Android asking you each time.: opened another app or Android's own screen
   - Camera, Not allowed. Only for scanning a code (Receive photos, joining Plenty Connect).: opened another app or Android's own screen
   - App permissions: did nothing on screen
-- `089.png` dark: Settings › Make it yours
-  - Make it yours: opened Make it yours
-- `090.png` dark: Settings › Make it yours › Add a folder widget (over the page)
-  - Add a folder widget: changed the page
-- `091.png` dark: Settings › Make it yours › Widget style, Match the app (over the page)
-  - Widget style, Match the app: opened a dialog
-- `092.png` dark: Settings › Make it yours › Theme, Follow phone (over the page)
-  - Theme, Follow phone: opened a dialog
-- `093.png` dark: Settings › Make it yours › App colour (a list of 10)
-  - App colour: opened a list of 10 choices
-- `094.png` dark: Settings › Make it yours › Accent (a list of 10)
-  - Accent: opened a list of 10 choices
-- `095.png` dark: Settings › Make it yours › Same colours in every Plenty app (switched)
-  - Same colours in every Plenty app: switched on, then back
-- `096.png` dark: Settings › Make it yours › Style, Plenty (over the page)
-  - Style, Plenty: opened a dialog
-- `097.png` dark: Settings › Make it yours › Corners, Round (over the page)
-  - Corners, Round: opened a dialog
-- `098.png` dark: Settings › Make it yours › Spacing, Normal (over the page)
-  - Spacing, Normal: opened a dialog
-- `099.png` dark: Settings › Make it yours › Names under the tabs, Always (over the page)
-  - Names under the tabs, Always: opened a dialog
-- `100.png` dark: Settings › Accessibility
+  - Make it yours: did nothing on screen
+- `089.png` dark: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `101.png` dark: Settings › Accessibility › Text size, Normal (over the page)
+- `090.png` dark: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `102.png` dark: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `091.png` dark: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
-- `103.png` dark: Settings › Accessibility › Bold text (switched)
+- `092.png` dark: Settings › Accessibility › Bold text (switched)
   - Bold text: switched on, then back
-- `104.png` dark: Settings › Accessibility › High contrast (switched)
+- `093.png` dark: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `105.png` dark: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+- `094.png` dark: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
   - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `106.png` dark: Settings › Accessibility › Easier reading spacing (switched)
+- `095.png` dark: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `107.png` dark: Settings › Accessibility › Show ticks on switches (switched)
+- `096.png` dark: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `108.png` dark: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `097.png` dark: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `109.png` dark: Settings › Accessibility › Bigger buttons (switched)
+- `098.png` dark: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `110.png` dark: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `099.png` dark: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `111.png` dark: Settings › Accessibility › No swiping (switched)
+- `100.png` dark: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `112.png` dark: Settings › Accessibility › Less motion (switched)
+- `101.png` dark: Settings › Accessibility › Less motion (switched)
   - Less motion: switched on, then back
-- `113.png` dark: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `102.png` dark: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `114.png` dark: Settings › Accessibility › Messages stay longer (switched)
+- `103.png` dark: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: opened another app or Android's own screen
-- `115.png` dark: Settings › Language and region
+- `104.png` dark: Settings › Language and region
   - Language and region: opened Language and region
-- `116.png` dark: Settings › Language and region › Language, English (over the page)
+- `105.png` dark: Settings › Language and region › Language, English (over the page)
   - Language, English: opened a dialog
-- `117.png` dark: Settings › Language and region › Region, As the phone: Australia (a list of 9)
+- `106.png` dark: Settings › Language and region › Region, As the phone: Australia (a list of 9)
   - Region, As the phone: Australia: opened a list of 9 choices
-- `118.png` dark: Settings › Language and region › Format
+- `107.png` dark: Settings › Language and region › Format
   - Format: opened Format
-- `119.png` dark: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+- `108.png` dark: Settings › Language and region › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
-- `120.png` dark: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+- `109.png` dark: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
   - Temperature, Region default: Celsius (°C): opened a dialog
-- `121.png` dark: Settings › Language and region › Format › Currency, Region default: AUD (a list of 9)
+- `110.png` dark: Settings › Language and region › Format › Currency, Region default: AUD (a list of 9)
   - Currency, Region default: AUD: opened a list of 9 choices
-- `122.png` dark: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+- `111.png` dark: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `123.png` dark: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `112.png` dark: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `124.png` dark: Settings › Language and region › Format › Date format, Region default: 29/12/2026 (a list of 9)
+- `113.png` dark: Settings › Language and region › Format › Date format, Region default: 29/12/2026 (a list of 9)
   - Date format, Region default: 29/12/2026: opened a list of 9 choices
-- `125.png` dark: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+- `114.png` dark: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `126.png` dark: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+- `115.png` dark: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `127.png` dark: Settings › Format
+- `116.png` dark: Settings › Format
   - Format: opened Format
   - Privacy and security: did nothing on screen
-- `128.png` dark: Settings › Help (over the page)
+- `117.png` dark: Settings › Help (over the page)
   - Help: opened a dialog
-- `129.png` dark: Settings › About
+- `118.png` dark: Settings › About
   - About: opened About
-- `130.png` dark: Settings › About › App version, 0.22.0 (over the page)
+- `119.png` dark: Settings › About › App version, 0.22.0 (over the page)
   - App version, 0.22.0: changed the page
-- `131.png` dark: Settings › About › Core version, 0.33.0 (over the page)
+- `120.png` dark: Settings › About › Core version, 0.33.0 (over the page)
   - Core version, 0.33.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
-  - What's new: did nothing on screen
+  - What's new: opened another app or Android's own screen
   - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
   - Privacy: did nothing on screen
   - Plenty Software: opened another app or Android's own screen
