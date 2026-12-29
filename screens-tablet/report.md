@@ -309,34 +309,33 @@ The app's language: en-AU.
   - Time format, Region default: 12-hour: opened a dialog
 - `134.png` tablet: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `135.png` tablet: Settings › Format
-  - Format: opened Format
-- `136.png` tablet: Settings › Privacy and security
+  - Format: did nothing on screen
+- `135.png` tablet: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `137.png` tablet: Settings › Privacy and security › App lock, Off (a list of 16)
+- `136.png` tablet: Settings › Privacy and security › App lock, Off (a list of 16)
   - App lock, Off: opened a list of 16 choices
-- `138.png` tablet: Settings › Privacy and security › Hide from screenshots (switched)
+- `137.png` tablet: Settings › Privacy and security › Hide from screenshots (switched)
   - Hide from screenshots: switched on, then back
-- `139.png` tablet: Settings › Privacy and security › Offline mode (switched)
+- `138.png` tablet: Settings › Privacy and security › Offline mode (switched)
   - Offline mode: switched on, then back
-- `140.png` tablet: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+- `139.png` tablet: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
   - Use a proxy or Tor, Off: opened a dialog
-- `141.png` tablet: Settings › Privacy and security › What this app sent. Nothing this month
+- `140.png` tablet: Settings › Privacy and security › What this app sent. Nothing this month
   - What this app sent. Nothing this month: opened What this app sent
-- `142.png` tablet: Settings › Privacy and security › Share privately (switched)
+- `141.png` tablet: Settings › Privacy and security › Share privately (switched)
   - Share privately: switched on, then back
-- `143.png` tablet: Settings › Privacy and security › Plain file names (switched)
+- `142.png` tablet: Settings › Privacy and security › Plain file names (switched)
   - Plain file names: switched on, then back
-- `144.png` tablet: Settings › Help (over the page)
+- `143.png` tablet: Settings › Help (over the page)
   - Help: opened a dialog
-- `145.png` tablet: Settings › About
+- `144.png` tablet: Settings › About
   - About: opened About
-- `146.png` tablet: Settings › About › App version, 0.22.0 (over the page)
+- `145.png` tablet: Settings › About › App version, 0.22.0 (over the page)
   - App version, 0.22.0: changed the page
-- `147.png` tablet: Settings › About › Core version, 0.33.0 (over the page)
+- `146.png` tablet: Settings › About › Core version, 0.33.0 (over the page)
   - Core version, 0.33.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
   - What's new: opened another app or Android's own screen
   - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
-  - Privacy: did nothing on screen
+  - Privacy: opened another app or Android's own screen
   - Plenty Software: opened another app or Android's own screen
