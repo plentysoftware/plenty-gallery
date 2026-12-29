@@ -2,14 +2,33 @@
 
 - commit: 669d9e034258a8e144e2014f9173cdcb9f60c43b
 - ref: main
-- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/52546505876
-- time: 2026-12-29T15:59:19Z
+- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/52614044889
+- time: 2026-12-29T21:58:34Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+walk: sideways: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password
+walk: sideways: Settings › Your data
+walk: sideways: Settings › Your data › Choose what to export
+walk: sideways: Settings › Your data › Choose what to import
+walk: sideways: Settings › Your data › Transfer between devices
+walk: sideways: Settings › Your data › Favourites, folders and settings. A .json file Plenty Gallery (and 0.20.4) can bring back in
+walk: sideways: Settings › Your data › Bring in a file. Gallery's own .json, or a .zip of photos from another phone
+walk: sideways: Settings › Your data › What's stored
+walk: sideways: Settings › Recycle bin
+walk: sideways: Settings › Recycle bin › Use the recycle bin
+walk: sideways: Settings › Viewing photos
+walk: sideways: Settings › Viewing photos › Photos across, 4 across
+walk: sideways: Settings › Viewing photos › Memories. Photos from this day in earlier years
+walk: sideways: Settings › Viewing photos › Memories
+walk: sideways: Settings › Viewing photos › Fill the squares
+walk: sideways: Settings › Viewing photos › Show file names
+walk: sideways: Settings › Viewing photos › Black behind photos
+walk: sideways: Settings › Viewing photos › Full brightness for photos
+walk: sideways: Settings › Viewing photos › Hide the buttons when a photo opens
 walk: sideways: Settings › Viewing photos › Show details on photos
 walk: sideways: Settings › Viewing photos › Keep the screen on
 walk: sideways: Settings › Viewing photos › Turning the screen, Like the rest of the phone
@@ -28,7 +47,6 @@ walk: sideways: Settings › Videos and live photos › Tapping a video, Shows t
 walk: sideways: Settings › Videos and live photos › Play them when they open
 walk: sideways: Settings › Videos and live photos › Keep iPhone live videos with their photo
 walk: sideways: Settings › Editing
-walk: sideways: Settings › Editing › When you save an edit, Save a copy
 walk: sideways: Settings › Sharing
 walk: sideways: Settings › Sharing › Save them straight away. Into Pictures › Shared with me, with no tap
 walk: sideways: Settings › Sharing › Save them straight away
@@ -69,12 +87,6 @@ walk: sideways: Settings › Notifications › Photos from your family. Sent the
 walk: sideways: Settings › Notifications › Photos from your family
 walk: sideways: Settings › Notifications › Notification settings
 walk: sideways: Settings › Permissions
-walk: sideways: Settings › Permissions › Notifications, Allowed. To tell you when someone in your family sends you photos.
-walk: sideways: Settings › Permissions › Where photos were taken, Not allowed. To show where a photo was taken in its details, and to take the place out when you share it. Plenty Gallery never sends it anywhere by itself.
-walk: sideways: Settings › Permissions › Where photos were taken, Allowed. To show where a photo was taken in its details, and to take the place out when you share it. Plenty Gallery never sends it anywhere by itself.
-walk: sideways: Settings › Permissions › Change photos without asking, Not allowed. Lets Plenty Gallery move photos to the recycle bin, put them back and save edits without Android asking you each time.
-walk: sideways: Settings › Permissions › Camera, Not allowed. Only for scanning a code (Receive photos, joining Plenty Connect).
-walk: sideways: Settings › Permissions › App permissions
 walk: sideways: Settings › Make it yours
 walk: sideways: Settings › Make it yours › Add a folder widget
 walk: sideways: Settings › Make it yours › Widget style, Match the app
@@ -87,31 +99,19 @@ walk: sideways: Settings › Make it yours › Corners, Round
 walk: sideways: Settings › Make it yours › Spacing, Normal
 walk: sideways: Settings › Make it yours › Names under the tabs, Always
 walk: sideways: Settings › Accessibility
-walk: sideways: Settings › Accessibility › Text size, Normal
-walk: sideways: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
-walk: sideways: Settings › Accessibility › Bold text
-walk: sideways: Settings › Accessibility › High contrast
-walk: sideways: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia.
-walk: sideways: Settings › Accessibility › Easier reading spacing
-walk: sideways: Settings › Accessibility › Show ticks on switches
-walk: sideways: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized.
-walk: sideways: Settings › Accessibility › Bigger buttons
-walk: sideways: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead.
-walk: sideways: Settings › Accessibility › No swiping
-walk: sideways: Settings › Accessibility › Less motion
-walk: sideways: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer.
-walk: sideways: Settings › Accessibility › Messages stay longer
-walk: sideways: Settings › Accessibility › Phone's accessibility settings
 walk: sideways: Settings › Language and region
+walk: sideways: Settings › Language and region › Language, English
+walk: sideways: Settings › Language and region › Region, As the phone: Australia
+walk: sideways: Settings › Language and region › Format
+walk: sideways: Settings › Language and region › Format › Units, Region default: Metric
+walk: sideways: Settings › Language and region › Format › Temperature, Region default: Celsius (°C)
+walk: sideways: Settings › Language and region › Format › Currency, Region default: AUD
+walk: sideways: Settings › Language and region › Format › Thousands marks, $1,234.00
+walk: sideways: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
+walk: sideways: Settings › Language and region › Format › Date format, Region default: 29/12/2026
+walk: sideways: Settings › Language and region › Format › Time format, Region default: 12-hour
+walk: sideways: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: sideways: Settings › Format
-walk: sideways: Settings › Format › Units, Region default: Metric
-walk: sideways: Settings › Format › Temperature, Region default: Celsius (°C)
-walk: sideways: Settings › Format › Currency, Region default: AUD
-walk: sideways: Settings › Format › Thousands marks, $1,234.00
-walk: sideways: Settings › Format › Energy, Region default: Kilojoules (kJ)
-walk: sideways: Settings › Format › Date format, Region default: 29/12/2026
-walk: sideways: Settings › Format › Time format, Region default: 12-hour
-walk: sideways: Settings › Format › First day of the week, Region default: Monday
 walk: sideways: Settings › Privacy and security
 walk: sideways: Settings › Privacy and security › App lock, Off
 walk: sideways: Settings › Privacy and security › Hide from screenshots
@@ -129,5 +129,5 @@ walk: sideways: Settings › About › What's new
 walk: sideways: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: sideways: Settings › About › Privacy
 walk: sideways: Settings › Plenty Software
-125 screenshots, 0 problems: out/report.md
+104 screenshots, 0 problems: out/report.md
 ```
