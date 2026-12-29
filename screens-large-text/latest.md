@@ -2,20 +2,14 @@
 
 - commit: 669d9e034258a8e144e2014f9173cdcb9f60c43b
 - ref: main
-- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/52546505876
-- time: 2026-12-29T16:03:24Z
+- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/52614044889
+- time: 2026-12-29T22:10:28Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: large-text: Settings › Viewing photos › Photos across, 4 across
-walk: large-text: Settings › Viewing photos › Memories. Photos from this day in earlier years
-walk: large-text: Settings › Viewing photos › Memories
-walk: large-text: Settings › Viewing photos › Fill the squares
-walk: large-text: Settings › Viewing photos › Show file names
-walk: large-text: Settings › Viewing photos › Black behind photos
 walk: large-text: Settings › Viewing photos › Full brightness for photos
 walk: large-text: Settings › Viewing photos › Hide the buttons when a photo opens
 walk: large-text: Settings › Viewing photos › Show details on photos
@@ -36,8 +30,13 @@ walk: large-text: Settings › Videos and live photos › Tapping a video, Shows
 walk: large-text: Settings › Videos and live photos › Play them when they open
 walk: large-text: Settings › Videos and live photos › Keep iPhone live videos with their photo
 walk: large-text: Settings › Editing
-walk: large-text: Settings › Editing › When you save an edit, Save a copy
 walk: large-text: Settings › Sharing
+walk: large-text: Settings › Sharing › Save them straight away. Into Pictures › Shared with me, with no tap
+walk: large-text: Settings › Sharing › Save them straight away
+walk: large-text: Settings › Sharing › On mobile data too. Off: they wait for Wi-Fi
+walk: large-text: Settings › Sharing › On mobile data too
+walk: large-text: Settings › Sharing › Where they go, Pictures › Shared with me
+walk: large-text: Settings › Sharing › Take out where they were taken
 walk: large-text: Settings › Folders and albums
 walk: large-text: Settings › Folders and albums › Left out folders. 0
 walk: large-text: Settings › Folders and albums › Left out folders. 0 › Add a folder
@@ -61,6 +60,7 @@ walk: large-text: Settings › Folders and albums › Extra folders. 0
 walk: large-text: Settings › Folders and albums › Show hidden folders
 walk: large-text: Settings › Folders and albums › Keep the date when moving
 walk: large-text: Settings › Folders and albums › Use the recycle bin
+walk: large-text: Settings › Folders and albums › Turn off the bin
 walk: large-text: Settings › Hidden folders
 walk: large-text: Settings › Hidden folders › Hide a folder
 walk: large-text: Settings › Hidden folders › Lock hidden folders. Ask for a PIN, pattern or fingerprint before they show
@@ -129,5 +129,5 @@ walk: large-text: Settings › Privacy and security › Plain file names
 walk: large-text: Settings › Help
 walk: large-text: Settings › About
 walk: large-text: Settings › Plenty Software
-106 screenshots, 0 problems: out/report.md
+114 screenshots, 0 problems: out/report.md
 ```
