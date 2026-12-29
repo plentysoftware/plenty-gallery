@@ -2,21 +2,14 @@
 
 - commit: 669d9e034258a8e144e2014f9173cdcb9f60c43b
 - ref: main
-- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/52546505876
-- time: 2026-12-29T16:04:23Z
+- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/52614044889
+- time: 2026-12-29T22:09:56Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: small-phone: Settings › Videos and live photos › Tapping a video, Shows the buttons
-walk: small-phone: Settings › Videos and live photos › Play them when they open
-walk: small-phone: Settings › Videos and live photos › Keep iPhone live videos with their photo
-walk: small-phone: Settings › Editing
-walk: small-phone: Settings › Editing › When you save an edit, Save a copy
-walk: small-phone: Settings › Sharing
-walk: small-phone: Settings › Sharing › Save them straight away. Into Pictures › Shared with me, with no tap
 walk: small-phone: Settings › Sharing › Save them straight away
 walk: small-phone: Settings › Sharing › On mobile data too. Off: they wait for Wi-Fi
 walk: small-phone: Settings › Sharing › On mobile data too
@@ -120,6 +113,13 @@ walk: small-phone: Settings › Language and region › Format › Time format, 
 walk: small-phone: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: small-phone: Settings › Format
 walk: small-phone: Settings › Privacy and security
+walk: small-phone: Settings › Privacy and security › App lock, Off
+walk: small-phone: Settings › Privacy and security › Hide from screenshots
+walk: small-phone: Settings › Privacy and security › Offline mode
+walk: small-phone: Settings › Privacy and security › Use a proxy or Tor, Off
+walk: small-phone: Settings › Privacy and security › What this app sent. Nothing this month
+walk: small-phone: Settings › Privacy and security › Share privately
+walk: small-phone: Settings › Privacy and security › Plain file names
 walk: small-phone: Settings › Help
 walk: small-phone: Settings › About
 walk: small-phone: Settings › About › App version, 0.22.0
@@ -129,5 +129,5 @@ walk: small-phone: Settings › About › What's new
 walk: small-phone: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: small-phone: Settings › About › Privacy
 walk: small-phone: Settings › Plenty Software
-130 screenshots, 0 problems: out/report.md
+138 screenshots, 0 problems: out/report.md
 ```
