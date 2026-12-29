@@ -2,14 +2,24 @@
 
 - commit: 669d9e034258a8e144e2014f9173cdcb9f60c43b
 - ref: main
-- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/52546505876
-- time: 2026-12-29T15:59:45Z
+- run: https://github.com/plentysoftware/plenty-gallery/actions/runs/52614044889
+- time: 2026-12-29T22:06:52Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+walk: normal: Settings › Viewing photos › Sharpest when zoomed in
+walk: normal: Settings › Viewing photos › Zoom in all the way
+walk: normal: Settings › Viewing photos › Turn photos with two fingers
+walk: normal: Settings › Viewing photos › Slide for brightness on photos
+walk: normal: Settings › Viewing photos › Swipe down to close
+walk: normal: Settings › Videos and live photos
+walk: normal: Settings › Videos and live photos › Play videos when they open
+walk: normal: Settings › Videos and live photos › Play videos again when they end
+walk: normal: Settings › Videos and live photos › Pick up where you left off
+walk: normal: Settings › Videos and live photos › Slide for brightness and volume
 walk: normal: Settings › Videos and live photos › Tapping a video, Shows the buttons
 walk: normal: Settings › Videos and live photos › Play them when they open
 walk: normal: Settings › Videos and live photos › Keep iPhone live videos with their photo
@@ -80,16 +90,6 @@ walk: normal: Settings › Permissions › Change photos without asking, Not all
 walk: normal: Settings › Permissions › Camera, Not allowed. Only for scanning a code (Receive photos, joining Plenty Connect).
 walk: normal: Settings › Permissions › App permissions
 walk: normal: Settings › Make it yours
-walk: normal: Settings › Make it yours › Add a folder widget
-walk: normal: Settings › Make it yours › Widget style, Match the app
-walk: normal: Settings › Make it yours › Theme, Follow phone
-walk: normal: Settings › Make it yours › App colour
-walk: normal: Settings › Make it yours › Accent
-walk: normal: Settings › Make it yours › Same colours in every Plenty app
-walk: normal: Settings › Make it yours › Style, Plenty
-walk: normal: Settings › Make it yours › Corners, Round
-walk: normal: Settings › Make it yours › Spacing, Normal
-walk: normal: Settings › Make it yours › Names under the tabs, Always
 walk: normal: Settings › Accessibility
 walk: normal: Settings › Accessibility › Text size, Normal
 walk: normal: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
@@ -129,5 +129,5 @@ walk: normal: Settings › About › What's new
 walk: normal: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: normal: Settings › About › Privacy
 walk: normal: Settings › Plenty Software
-131 screenshots, 0 problems: out/report.md
+120 screenshots, 0 problems: out/report.md
 ```
